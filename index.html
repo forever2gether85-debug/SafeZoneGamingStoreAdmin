@@ -75,20 +75,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .hero-title {
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.4;
       font-weight: 800;
       background: linear-gradient(90deg, var(--accent-2), #a5b4fc, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     .pill-btn {
       padding: 6px 10px;
@@ -97,11 +103,12 @@
       background: var(--bg-card-2);
       color: var(--text-main);
       font-size: 11px;
-      line-height: 1.35;
+      line-height: 1.3;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .kpi-grid {
@@ -119,8 +126,16 @@
       min-width: 0;
     }
 
-    .kpi-lbl { font-size: 10.5px; line-height: 1.45; color: var(--text-muted); font-weight: 600; }
-    .kpi-val { font-size: 13px; line-height: 1.4; font-weight: 800; margin-top: 3px; word-break: break-word; }
+    .kpi-lbl {
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-val { font-size: 12.5px; line-height: 1.4; font-weight: 800; margin-top: 3px; word-break: break-word; }
 
     .alert-banner {
       display: none;
@@ -147,19 +162,20 @@
 
     .tab {
       position: relative;
-      padding: 8px 3px;
+      padding: 8px 4px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-muted);
       font-size: 10.5px;
-      line-height: 1.4;
+      line-height: 1.35;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
     .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
@@ -205,13 +221,29 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
       animation: sideBeamPulse 3.6s ease-in-out infinite;
     }
 
-    .card-title { font-size: 13.5px; line-height: 1.5; font-weight: 800; margin: 0 0 10px 0; }
+    .card-head-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 800;
+      margin: 0;
+      min-width: 0;
+    }
+
     .muted { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
-    .order-sub { color: var(--text-muted); font-size: 11.5px; line-height: 1.55; margin-top: 3px; }
+    .order-sub { color: var(--text-muted); font-size: 11.5px; line-height: 1.55; margin-top: 3px; word-break: break-word; }
 
     .guide-list {
       margin: 6px 0 0 0;
@@ -256,11 +288,13 @@
       background: var(--bg-card-2);
       color: var(--text-muted);
       font-size: 11.5px;
-      line-height: 1.4;
+      line-height: 1.35;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .flt-btn.active { background: var(--accent-2); color: #061224; border-color: var(--accent-2); }
 
@@ -269,9 +303,10 @@
       border: 1.5px solid var(--border);
       border-radius: 13px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       animation: sideBeamPulse 3.2s ease-in-out infinite;
     }
+    .order-card:last-child { margin-bottom: 0; }
 
     .order-head {
       display: flex;
@@ -344,13 +379,27 @@
       padding: 3px 0;
     }
 
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; line-height: 1.4; font-weight: 700; white-space: nowrap; }
+    .disc-preview-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      margin-bottom: 10px;
+    }
+    .disc-preview-main { font-size: 13px; font-weight: 800; color: var(--text-main); }
+    .disc-preview-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; line-height: 1.3; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
     .b-done { background: rgba(34, 197, 94, 0.2); color: var(--ok); }
     .b-reject { background: rgba(244, 63, 94, 0.2); color: var(--bad); }
 
     .field { margin-bottom: 10px; }
-    .label { display: block; font-size: 11.5px; line-height: 1.55; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .label { display: block; font-size: 11.5px; line-height: 1.5; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
     .ctrl {
       width: 100%;
       padding: 9px 11px;
@@ -359,7 +408,7 @@
       background: var(--bg-card-2);
       color: var(--text-main);
       font-size: 12.5px;
-      line-height: 1.55;
+      line-height: 1.5;
       font-family: inherit;
       outline: none;
     }
@@ -372,7 +421,7 @@
       border-radius: 10px;
       padding: 8px 11px;
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.35;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -382,14 +431,16 @@
       gap: 5px;
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 0;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-ok { background: var(--ok); color: #fff; }
     .btn-warn { background: var(--warn); color: #111; }
     .btn-bad { background: var(--bad); color: #fff; }
     .btn-sec { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-xs { padding: 3px 7px; font-size: 10.5px; border-radius: 7px; }
-    .btn-sm { padding: 6px 8px; font-size: 11px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 10.5px; border-radius: 7px; }
+    .btn-sm { padding: 6px 9px; font-size: 11px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
     .chat-box {
@@ -457,7 +508,7 @@
   <div class="wrap">
     <!-- Login Card -->
     <div id="loginCard" class="card">
-      <div class="card-title" data-t="loginTitle">Admin Login</div>
+      <div class="card-head-flex"><div class="card-title" data-t="loginTitle">Admin Login</div></div>
       <div class="field">
         <label class="label">Email</label>
         <input id="admEmail" type="email" class="ctrl" placeholder="admin@example.com" />
@@ -471,8 +522,8 @@
 
     <!-- Admin Content -->
     <div id="adminContent" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span id="admSessionInfo" class="muted" style="font-weight:700;"></span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <span id="admSessionInfo" class="muted" style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
         <button type="button" class="btn btn-sec btn-sm" onclick="adminLogout()" data-t="logoutBtn">Logout</button>
       </div>
 
@@ -516,13 +567,11 @@
       <!-- 1. ORDERS TAB -->
       <section id="panel-orders" class="panel active">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-            <div class="card-title" style="margin:0;" data-t="ordersHeading">Orders</div>
-            <div style="display:flex; gap:6px;">
+          <div class="card-head-flex">
+            <div class="card-title" data-t="ordersHeading">Orders</div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
               <button type="button" class="btn btn-sec btn-sm" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset 0</button>
-              <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">
-                Daily Slip -> Drive
-              </button>
+              <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Daily Slip -> Drive</button>
             </div>
           </div>
           <div id="dailySalesSummary" class="muted" style="margin-bottom:10px;"></div>
@@ -551,25 +600,26 @@
         </div>
       </section>
 
-      <!-- 2. SEPARATE INBOX + NEWS + TOP TICKER + BANNER IMAGE TAB -->
+      <!-- 2. TOP TICKER + BANNER IMAGE + NEWS + INBOX TAB -->
       <section id="panel-inbox" class="panel">
-        <!-- A. Top Banner Ticker Text (Customer Home Top Bar) -->
+        <!-- A. Top Banner Ticker Post & Delete -->
         <div class="card">
-          <div class="card-title" data-t="tickerSectionTitle">Top Banner ပြေးစာ (Customer Home)</div>
-          <div id="tickerLiveBox" class="status-box"></div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="tickerSectionTitle">Top Banner ပြေးစာ</div>
+          </div>
           <div class="field">
-            <label class="label" data-t="tickerTextLbl">ပြေးနေမည့် စာသား</label>
-            <input id="tickerTextInp" type="text" class="ctrl" placeholder="ဥပမာ - ၂၄ နာရီ Top-Up ဝန်ဆောင်မှု ရရှိပါပြီ • Server ချောမွေ့ပါသည်" />
+            <label class="label" data-t="tickerTextLbl">ပြေးမည့် စာသား</label>
+            <input id="tickerTextInp" type="text" class="ctrl" placeholder="ဥပမာ - ၂၄ နာရီ Top-Up ဝန်ဆောင်မှု ရရှိပါပြီ" />
           </div>
-          <div class="row-2">
-            <button type="button" class="btn btn-primary" onclick="saveTicker(true)" data-t="enableBtn">ဖွင့်မည်</button>
-            <button type="button" class="btn btn-sec" onclick="saveTicker(false)" data-t="disableBtn">ပိတ်မည်</button>
-          </div>
+          <button type="button" class="btn btn-primary btn-block" onclick="postTicker()" data-t="postBtn">Post တင်မည်</button>
+          <div id="tickerPostsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- B. Banner Image Only (Under Top Banner on Customer Home) -->
+        <!-- B. Banner Image Only -->
         <div class="card">
-          <div class="card-title" data-t="bannerSectionTitle">Banner ပုံ သီးသန့် (Top Banner အောက်)</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="bannerSectionTitle">Banner ပုံ သီးသန့်</div>
+          </div>
           <div id="bannerLiveBox" class="status-box"></div>
           <div class="field">
             <label class="label" data-t="bannerImgLbl">Banner ပုံ Link (Image URL)</label>
@@ -577,16 +627,18 @@
           </div>
           <div class="row-2">
             <button type="button" class="btn btn-ok" onclick="saveHomeBanner(true)" data-t="enableBtn">ဖွင့်မည်</button>
-            <button type="button" class="btn btn-sec" onclick="saveHomeBanner(false)" data-t="disableBtn">ပိတ်မည်</button>
+            <button type="button" class="btn btn-bad" onclick="clearHomeBanner()" data-t="delBtn">ဖျက်ရန်</button>
           </div>
         </div>
 
         <!-- C. News / Announcements Only -->
         <div class="card">
-          <div class="card-title" data-t="newsSectionTitle">News / ကြေညာချက် သီးသန့်</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="newsSectionTitle">News သီးသန့်</div>
+          </div>
           <div class="field">
             <label class="label" data-t="tagLbl">Tag</label>
-            <input id="annTag" type="text" class="ctrl" placeholder="NEWS / MAINTENANCE" />
+            <input id="annTag" type="text" class="ctrl" placeholder="NEWS" />
           </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
@@ -604,13 +656,17 @@
         </div>
 
         <div class="card">
-          <div class="card-title" data-t="publishedListTitle">တင်ထားသော News များ</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="publishedListTitle">တင်ထားသော News များ</div>
+          </div>
           <div id="annList"></div>
         </div>
 
-        <!-- D. Customer Inbox Notices Only -->
+        <!-- D. Customer Inbox Only -->
         <div class="card">
-          <div class="card-title" data-t="inboxSectionTitle">Customer Inbox စာသီးသန့်</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="inboxSectionTitle">Inbox သီးသန့်</div>
+          </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Inbox ခေါင်းစဉ်</label>
             <input id="inboxTitleInp" type="text" class="ctrl" placeholder="ငွေဖြည့် / Order သတိပေးချက်" />
@@ -623,22 +679,26 @@
           <div id="inboxItemsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- E. Clear & Practical Image Upload Guide -->
+        <!-- E. Practical Image Upload Guide -->
         <div class="card">
-          <div class="card-title" data-t="imgGuideTitle">GitHub မှ ပုံတင်ပြီး Link ယူနည်း (အပြည့်အစုံ)</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="imgGuideTitle">GitHub ပုံတင်နည်း</div>
+          </div>
           <ul class="guide-list">
-            <li data-t="guide1">GitHub Repo ထဲ ဝင်ပြီး <strong>Add file &gt; Upload files</strong> နှိပ်၍ ပုံဖိုင်တင်ပါ (ဖိုင်နာမည်ကို <code>banner.png</code> လို extension တစ်ခုတည်း ထားပါ)။</li>
-            <li data-t="guide2">Commit changes နှိပ်ပြီးနောက် တင်ထားသော ပုံကို ဖွင့်ပါ။ <code>/blob/main/...</code> link အစား <strong>Raw</strong> ခလုတ်ကို နှိပ်ပြီးရလာသော <code>https://raw.githubusercontent.com/...</code> link ကို ကူးပါ။</li>
-            <li data-t="guide3">Repo ကို <strong>Public</strong> ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စသော direct link ကိုသာ အသုံးပြုပါ။</li>
+            <li data-t="guide1">GitHub Repo ထဲတွင် <strong>Add file &gt; Upload files</strong> နှိပ်ပြီး <code>banner.png</code> လို extension တစ်ခုတည်းပါသော ပုံဖိုင်တင်ပါ။</li>
+            <li data-t="guide2">Commit ပြီးနောက် ပုံကိုဖွင့်ပြီး <strong>Raw</strong> ခလုတ်နှိပ်၍ <code>https://raw.githubusercontent.com/...</code> link ကို ကူးယူပါ (<code>/blob/</code> page link မသုံးပါနှင့်)။</li>
+            <li data-t="guide3">Repo ကို <strong>Public</strong> ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စသော link ကိုသာ ထည့်ပါ။</li>
           </ul>
         </div>
       </section>
 
-      <!-- 3. SEPARATE POPUP & DISCOUNT TAB -->
+      <!-- 3. POPUP & DISCOUNT TAB -->
       <section id="panel-promo" class="panel">
-        <!-- Popup Dedicated Section -->
+        <!-- Popup Dedicated Card -->
         <div class="card">
-          <div class="card-title" data-t="popTitle">Popup သီးသန့်</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="popTitle">Popup သီးသန့်</div>
+          </div>
           <div id="popupLiveBox" class="status-box"></div>
           <div class="field">
             <label class="label" data-t="tagLbl">Tag</label>
@@ -662,28 +722,35 @@
           </div>
         </div>
 
-        <!-- Discount Dedicated Section -->
+        <!-- Discount Dedicated Card -->
         <div class="card">
-          <div class="card-title" data-t="discTitle">Discount သီးသန့်</div>
-          <div id="discountLiveBox" class="status-box"></div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="discTitle">Discount သီးသန့်</div>
+          </div>
+          <div id="discountLiveBox" class="disc-preview-pill"></div>
           <div class="row-2">
             <div class="field">
               <label class="label" data-t="pctLbl">ရာခိုင်နှုန်း (%)</label>
-              <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" />
+              <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" oninput="renderDiscountStatus()" />
             </div>
             <div class="field">
               <label class="label" data-t="amtLbl">ငွေပမာဏ (MMK)</label>
-              <input id="discAmt" type="number" class="ctrl" min="0" value="0" />
+              <input id="discAmt" type="number" class="ctrl" min="0" value="0" oninput="renderDiscountStatus()" />
             </div>
           </div>
-          <button type="button" class="btn btn-ok btn-block" onclick="saveDiscount()" data-t="saveBtn">သိမ်းမည်</button>
+          <div class="row-2">
+            <button type="button" class="btn btn-ok" onclick="saveDiscount()" data-t="saveBtn">သိမ်းမည်</button>
+            <button type="button" class="btn btn-sec" onclick="clearDiscount()" data-t="resetZeroBtn">0 ကစရန်</button>
+          </div>
         </div>
       </section>
 
-      <!-- 4. GIVEAWAY DEDICATED TAB -->
+      <!-- 4. GIVEAWAY TAB (WITH SCHEDULE AUTO START & AUTO END) -->
       <section id="panel-giveaway" class="panel">
         <div class="card">
-          <div class="card-title" data-t="gaCreateTitle">Giveaway သီးသန့်</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="gaCreateTitle">Giveaway သီးသန့်</div>
+          </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
             <input id="gaTitle" type="text" class="ctrl" />
@@ -696,11 +763,23 @@
             <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
             <input id="gaImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../giveaway.png" />
           </div>
+          <div class="row-2">
+            <div class="field">
+              <label class="label" data-t="gaStartLbl">စတင်မည့် အချိန် (Auto Start)</label>
+              <input id="gaStartAt" type="datetime-local" class="ctrl" />
+            </div>
+            <div class="field">
+              <label class="label" data-t="gaEndLbl">ပိတ်မည့် အချိန် (Auto End)</label>
+              <input id="gaEndAt" type="datetime-local" class="ctrl" />
+            </div>
+          </div>
           <button type="button" class="btn btn-primary btn-block" onclick="addGiveaway()" data-t="publishBtn">Giveaway တင်မည်</button>
         </div>
 
         <div class="card">
-          <div class="card-title" data-t="gaActiveTitle">တင်ထားသော Giveaway များ</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="gaActiveTitle">တင်ထားသော Giveaway များ</div>
+          </div>
           <div id="gaList"></div>
         </div>
       </section>
@@ -708,7 +787,9 @@
       <!-- 5. CHAT TAB -->
       <section id="panel-chat" class="panel">
         <div class="card">
-          <div class="card-title" data-t="tabChat">Chat</div>
+          <div class="card-head-flex">
+            <div class="card-title" data-t="tabChat">Chat</div>
+          </div>
           <div class="field">
             <label class="label" data-t="custLbl">Customer</label>
             <select id="chatThreadSelect" class="ctrl" onchange="selectThread(this.value)"></select>
@@ -747,16 +828,8 @@
     const db = getDatabase(app);
 
     const QUICK_REJECT_REASONS = {
-      my: [
-        "Slip Ref မမှန်ပါ",
-        "Player ID / Server မှားနေပါသည်",
-        "ငွေလွှဲမဝင်သေးပါ"
-      ],
-      en: [
-        "Invalid Slip Reference",
-        "Wrong Player ID / Server",
-        "Payment Not Received"
-      ]
+      my: ["Slip Ref မမှန်ပါ", "Player ID / Server မှားနေပါသည်", "ငွေလွှဲမဝင်သေးပါ"],
+      en: ["Invalid Slip Reference", "Wrong Player ID / Server", "Payment Not Received"]
     };
 
     const TXT = {
@@ -780,23 +853,26 @@
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
-        tickerSectionTitle: "Top Banner ပြေးစာ (Customer Home)",
-        tickerTextLbl: "ပြေးနေမည့် စာသား",
-        bannerSectionTitle: "Banner ပုံ သီးသန့် (Top Banner အောက်)",
+        tickerSectionTitle: "Top Banner ပြေးစာ",
+        tickerTextLbl: "ပြေးမည့် စာသား",
+        postBtn: "Post တင်မည်",
+        bannerSectionTitle: "Banner ပုံ သီးသန့်",
         bannerImgLbl: "Banner ပုံ Link (Image URL)",
-        newsSectionTitle: "News / ကြေညာချက် သီးသန့်",
+        newsSectionTitle: "News သီးသန့်",
         publishNewsBtn: "News တင်မည်",
-        inboxSectionTitle: "Customer Inbox စာသီးသန့်",
+        inboxSectionTitle: "Inbox သီးသန့်",
         sendInboxBtn: "Inbox သို့ ပို့မည်",
         tagLbl: "အမျိုးအစား (Tag)",
         titleLbl: "ခေါင်းစဉ်",
         descLbl: "အသေးစိတ်",
         imgUrlLbl: "ပုံ Link (Image URL)",
         publishBtn: "Giveaway တင်မည်",
-        imgGuideTitle: "GitHub မှ ပုံတင်ပြီး Link ယူနည်း (အပြည့်အစုံ)",
-        guide1: "GitHub Repo ထဲ ဝင်ပြီး Add file > Upload files နှိပ်၍ ပုံဖိုင်တင်ပါ (ဖိုင်နာမည်ကို banner.png လို extension တစ်ခုတည်း ထားပါ)။",
-        guide2: "Commit changes နှိပ်ပြီးနောက် တင်ထားသော ပုံကို ဖွင့်ပါ။ /blob/main/... link အစား Raw ခလုတ်ကို နှိပ်ပြီးရလာသော https://raw.githubusercontent.com/... link ကို ကူးပါ။",
-        guide3: "Repo ကို Public ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ https:// ဖြင့် စသော direct link ကိုသာ အသုံးပြုပါ။",
+        gaStartLbl: "စတင်မည့် အချိန် (Auto Start)",
+        gaEndLbl: "ပိတ်မည့် အချိန် (Auto End)",
+        imgGuideTitle: "GitHub ပုံတင်နည်း",
+        guide1: "GitHub Repo ထဲတွင် <strong>Add file &gt; Upload files</strong> နှိပ်ပြီး <code>banner.png</code> လို extension တစ်ခုတည်းပါသော ပုံဖိုင်တင်ပါ။",
+        guide2: "Commit ပြီးနောက် ပုံကိုဖွင့်ပြီး <strong>Raw</strong> ခလုတ်နှိပ်၍ <code>https://raw.githubusercontent.com/...</code> link ကို ကူးယူပါ (<code>/blob/</code> page link မသုံးပါနှင့်)။",
+        guide3: "Repo ကို <strong>Public</strong> ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စသော link ကိုသာ ထည့်ပါ။",
         publishedListTitle: "တင်ထားသော News များ",
         discTitle: "Discount သီးသန့်",
         pctLbl: "ရာခိုင်နှုန်း (%)",
@@ -849,23 +925,26 @@
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
-        tickerSectionTitle: "Top Banner Ticker Text (Customer Home)",
-        tickerTextLbl: "Scrolling Ticker Text",
-        bannerSectionTitle: "Banner Image Only (Below Top Banner)",
+        tickerSectionTitle: "Top Banner Ticker",
+        tickerTextLbl: "Ticker Text",
+        postBtn: "Post",
+        bannerSectionTitle: "Banner Image Only",
         bannerImgLbl: "Banner Image URL",
-        newsSectionTitle: "News / Announcements Only",
-        publishNewsBtn: "Publish News",
-        inboxSectionTitle: "Customer Inbox Only",
-        sendInboxBtn: "Send to Inbox",
+        newsSectionTitle: "News Only",
+        publishNewsBtn: "Post News",
+        inboxSectionTitle: "Inbox Only",
+        sendInboxBtn: "Post Inbox",
         tagLbl: "Tag",
         titleLbl: "Title",
         descLbl: "Description",
         imgUrlLbl: "Image URL",
-        publishBtn: "Publish Giveaway",
-        imgGuideTitle: "GitHub Image Upload & Direct Link Guide",
-        guide1: "Open your GitHub repo, tap Add file > Upload files, and upload your image with a single extension like banner.png.",
-        guide2: "After Commit changes, open the image and tap Raw (avoid /blob/main/ page URLs) to copy the https://raw.githubusercontent.com/... direct link.",
-        guide3: "Keep the repo Public, remove leading/trailing spaces, and use a direct https:// image URL.",
+        publishBtn: "Post Giveaway",
+        gaStartLbl: "Start Time (Auto Start)",
+        gaEndLbl: "End Time (Auto End)",
+        imgGuideTitle: "GitHub Upload Guide",
+        guide1: "Open your repo, tap <strong>Add file &gt; Upload files</strong>, and upload with a single extension like <code>banner.png</code>.",
+        guide2: "After Commit, open the image and tap <strong>Raw</strong> to copy the <code>https://raw.githubusercontent.com/...</code> link (not <code>/blob/</code>).",
+        guide3: "Keep repo <strong>Public</strong>, remove spaces, and use a direct <code>https://</code> image URL.",
         publishedListTitle: "Published News",
         discTitle: "Discount Only",
         pctLbl: "Percent (%)",
@@ -920,8 +999,9 @@
     let firstChatLoad = true;
     let currentDiscount = { percent: 0, amount: 0 };
     let currentPopup = { active: false, tag: "", title: "", description: "", imageUrl: "" };
-    let currentTicker = { active: false, text: "" };
     let currentBanner = { active: false, imageUrl: "" };
+    let tickerPosts = [];
+    let giveawaysList = [];
 
     function isAllowedAdmin(user) {
       const email = String(user?.email || "").trim().toLowerCase();
@@ -1016,27 +1096,32 @@
       } catch (_) {}
     }
 
-    function renderTickerStatus() {
-      const box = document.getElementById("tickerLiveBox");
+    function renderTickerList() {
+      const box = document.getElementById("tickerPostsList");
       if (!box) return;
-      const on = Boolean(currentTicker?.active);
-      box.innerHTML = `
-        <div class="status-line">
-          <span><strong>${esc(currentTicker?.text || "-")}</strong></span>
-          <span class="badge ${on ? "b-done" : "b-reject"}">${on ? "ON" : "OFF"}</span>
+      if (!tickerPosts.length) {
+        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော ပြေးစာ မရှိပါ။" : "No posted ticker text."}</div>`;
+        return;
+      }
+      box.innerHTML = tickerPosts.map(item => `
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="font-weight:700; word-break:break-word;">${esc(item.text || item.title || "")}</div>
+            <button type="button" class="btn btn-bad btn-sm" onclick="deleteTickerPost('${escAttr(item.id)}')">${esc(t("delBtn"))}</button>
+          </div>
         </div>
-      `;
+      `).join("");
     }
 
     function renderBannerStatus() {
       const box = document.getElementById("bannerLiveBox");
       if (!box) return;
-      const on = Boolean(currentBanner?.active);
+      const on = Boolean(currentBanner?.active && currentBanner?.imageUrl);
       const url = currentBanner?.imageUrl || "";
       box.innerHTML = `
         <div class="status-line">
-          <span><strong>Banner:</strong> ${esc(url || "-")}</span>
-          <span class="badge ${on ? "b-done" : "b-reject"}">${on ? "ON" : "OFF"}</span>
+          <span style="overflow:hidden; text-overflow:ellipsis;"><strong>Banner:</strong> ${esc(url || "-")}</span>
+          <span class="badge ${on ? "b-done" : "b-reject"}">${on ? "ACTIVE" : "OFF"}</span>
         </div>
         ${url ? `<img class="preview-thumb" src="${escAttr(url)}" alt="" />` : ""}
       `;
@@ -1059,15 +1144,60 @@
     function renderDiscountStatus() {
       const box = document.getElementById("discountLiveBox");
       if (!box) return;
-      const pct = Number(currentDiscount?.percent || 0);
-      const amt = Number(currentDiscount?.amount || 0);
+      const pctInp = document.getElementById("discPct");
+      const amtInp = document.getElementById("discAmt");
+      const pct = pctInp && document.activeElement === pctInp ? Number(pctInp.value || 0) : Number(currentDiscount?.percent || 0);
+      const amt = amtInp && document.activeElement === amtInp ? Number(amtInp.value || 0) : Number(currentDiscount?.amount || 0);
       const active = pct > 0 || amt > 0;
       box.innerHTML = `
-        <div class="status-line">
-          <span><strong>${pct}% / ${amt.toLocaleString()} MMK</strong></span>
-          <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "ACTIVE" : "NONE"}</span>
+        <div>
+          <div class="disc-preview-main">${pct}%  •  ${amt.toLocaleString()} MMK</div>
+          <div class="disc-preview-sub">${lang === "my" ? "Customer ဘက်သို့ တိုက်ရိုက် ချိတ်ဆက်ပြီးသား" : "Synced live to Customer storefront"}</div>
         </div>
+        <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "ACTIVE" : "0"}</span>
       `;
+    }
+
+    function getGiveawayScheduleState(g, nowMs = Date.now()) {
+      const startMs = g.startAt ? Number(g.startAt) : 0;
+      const endMs = g.endAt ? Number(g.endAt) : 0;
+      if (startMs > 0 && nowMs < startMs) return "scheduled";
+      if (endMs > 0 && nowMs > endMs) return "ended";
+      return "live";
+    }
+
+    function fmtDateTime(ms) {
+      if (!ms) return "-";
+      const d = new Date(Number(ms));
+      if (Number.isNaN(d.getTime())) return "-";
+      return d.toLocaleString([], { month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function renderGiveawayList() {
+      const box = document.getElementById("gaList");
+      if (!box) return;
+      const nowMs = Date.now();
+      box.innerHTML = giveawaysList.map(g => {
+        const st = getGiveawayScheduleState(g, nowMs);
+        const badgeCls = st === "live" ? "b-done" : (st === "scheduled" ? "b-pending" : "b-reject");
+        const badgeLbl = st === "live" ? "LIVE" : (st === "scheduled" ? "SCHEDULED" : "ENDED");
+        return `
+          <div class="order-card" data-ga-start="${escAttr(g.startAt || "")}" data-ga-end="${escAttr(g.endAt || "")}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="min-width:0;">
+                <div style="font-weight:700;">${esc(g.title || "Giveaway")}</div>
+                <div class="order-sub">${esc(g.detail || "")}</div>
+                <div class="order-sub">${esc(fmtDateTime(g.startAt))} -> ${esc(fmtDateTime(g.endAt))}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <span class="badge ${badgeCls}">${badgeLbl}</span>
+                <button type="button" class="btn btn-bad btn-sm" onclick="delGiveaway('${escAttr(g.id)}')">${esc(t("delBtn"))}</button>
+              </div>
+            </div>
+            ${g.imageUrl ? `<img class="preview-thumb" src="${escAttr(g.imageUrl)}" alt="" />` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
     function applyAdminLang() {
@@ -1083,10 +1213,11 @@
       renderSearchQuickMatches();
       renderOrdersView();
       recomputeProfitAndUsers();
-      renderTickerStatus();
+      renderTickerList();
       renderBannerStatus();
       renderPopupStatus();
       renderDiscountStatus();
+      renderGiveawayList();
       rebuildChatThreadDropdown();
     }
 
@@ -1222,16 +1353,8 @@
     function orderMatchesQuery(o, q) {
       if (!q) return true;
       const hay = [
-        o.orderId,
-        getCustomerName(o),
-        o.userEmail,
-        o.packageName,
-        o.playerId,
-        o.serverId,
-        o.ign,
-        o.slipRef,
-        o.rejectReason,
-        o.paymentMethod
+        o.orderId, getCustomerName(o), o.userEmail, o.packageName,
+        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod
       ].map(x => String(x || "").toLowerCase()).join(" ");
       return hay.includes(q);
     }
@@ -1266,10 +1389,7 @@
 
     window.pickQuickRejectReason = function(orderId, reasonText) {
       const inp = document.getElementById(`rejectInput-${orderId}`);
-      if (inp) {
-        inp.value = reasonText;
-        inp.focus();
-      }
+      if (inp) { inp.value = reasonText; inp.focus(); }
     };
 
     function parseCsvLine(line) {
@@ -1278,18 +1398,12 @@
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
         if (ch === '"') {
-          if (q && line[i + 1] === '"') {
-            cur += '"';
-            i += 1;
-          } else {
-            q = !q;
-          }
+          if (q && line[i + 1] === '"') { cur += '"'; i += 1; }
+          else { q = !q; }
         } else if (ch === "," && !q) {
           res.push(cur.trim());
           cur = "";
-        } else {
-          cur += ch;
-        }
+        } else { cur += ch; }
       }
       res.push(cur.trim());
       return res;
@@ -1310,21 +1424,10 @@
         const lines = (await r.text()).split(/\r?\n/).filter(x => x.trim());
         if (lines.length < 2) return;
         const headers = parseCsvLine(lines[0]).map(x => String(x || "").trim().toLowerCase());
-
-        let pIdx = headers.findIndex(x =>
-          x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title")
-        );
-        const cIdx = headers.findIndex(x =>
-          x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း")
-        );
-
+        let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title"));
+        const cIdx = headers.findIndex(x => x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
         if (pIdx < 0) pIdx = 0;
-        if (cIdx < 0) {
-          sheetCostMap = new Map();
-          recomputeProfitAndUsers();
-          return;
-        }
-
+        if (cIdx < 0) { sheetCostMap = new Map(); recomputeProfitAndUsers(); return; }
         const map = new Map();
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
@@ -1355,10 +1458,7 @@
 
     function estimateOrderCost(order) {
       if (Array.isArray(order.items) && order.items.length > 0) {
-        return order.items.reduce((sum, it) => {
-          const unitCost = lookupCostForName(it.name || "");
-          return sum + unitCost * (Number(it.qty) || 1);
-        }, 0);
+        return order.items.reduce((sum, it) => sum + (lookupCostForName(it.name || "") * (Number(it.qty) || 1)), 0);
       }
       return lookupCostForName(order.packageName || "");
     }
@@ -1392,8 +1492,7 @@
       if (elUsers) elUsers.textContent = String(totalUsers);
 
       const confirmedOrders = getConfirmedAccountingOrders();
-      let doneSales = 0;
-      let doneCost = 0;
+      let doneSales = 0, doneCost = 0;
       confirmedOrders.forEach(o => {
         doneSales += Number(o.price || 0);
         doneCost += estimateOrderCost(o);
@@ -1434,14 +1533,9 @@
       const filtered = allOrders.filter(o => {
         if (!orderMatchesQuery(o, searchQuery)) return false;
         if (searchQuery) return true;
-
-        if (orderFilter === "pending") {
-          if (isDoneOrder(o.status) || isRejectOrder(o.status)) return false;
-        } else if (orderFilter === "reject") {
-          if (!isRejectOrder(o.status)) return false;
-        } else if (orderFilter === "done") {
-          if (!isDoneOrder(o.status)) return false;
-        }
+        if (orderFilter === "pending" && (isDoneOrder(o.status) || isRejectOrder(o.status))) return false;
+        if (orderFilter === "reject" && !isRejectOrder(o.status)) return false;
+        if (orderFilter === "done" && !isDoneOrder(o.status)) return false;
         return true;
       });
 
@@ -1508,13 +1602,7 @@
             <div id="rejectBox-${escAttr(o.orderId)}" class="reject-box ${isRejectOpen ? "show" : ""}">
               <label class="label" style="color:var(--bad);">${esc(t("rejectReasonLbl"))}</label>
               <div class="quick-reasons">${quickButtonsHtml}</div>
-              <input
-                id="rejectInput-${escAttr(o.orderId)}"
-                type="text"
-                class="ctrl"
-                placeholder="${escAttr(t("rejectReasonPh"))}"
-                value="${escAttr(o.rejectReason || "")}"
-              />
+              <input id="rejectInput-${escAttr(o.orderId)}" type="text" class="ctrl" placeholder="${escAttr(t("rejectReasonPh"))}" value="${escAttr(o.rejectReason || "")}" />
               <div class="row-2" style="margin-top:8px;">
                 <button type="button" class="btn btn-bad btn-sm" onclick="confirmRejectOrder('${escAttr(o.orderId)}')">${esc(t("confirmRejectBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-sm" onclick="cancelRejectPrompt()">${esc(t("cancelBtn"))}</button>
@@ -1528,44 +1616,31 @@
     window.markOrderDone = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          status: "Done",
-          rejectReason: "",
-          doneAt: Date.now()
-        });
+        await update(ref(db, `orders/${orderId}`), { status: "Done", rejectReason: "", doneAt: Date.now() });
         openRejectOrderId = null;
         orderFilter = "done";
         document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "done"));
         renderOrdersView();
         pushNotification(`${t("doneDoneToast")} (#${orderId})`);
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.markOrderPending = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          status: "Pending",
-          rejectReason: ""
-        });
+        await update(ref(db, `orders/${orderId}`), { status: "Pending", rejectReason: "" });
         openRejectOrderId = null;
         orderFilter = "pending";
         document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "pending"));
         renderOrdersView();
         showToast(`#${orderId} -> Pending`);
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.openRejectPrompt = function(orderId) {
       openRejectOrderId = (openRejectOrderId === orderId) ? null : orderId;
       renderOrdersView();
-      if (openRejectOrderId) {
-        setTimeout(() => document.getElementById(`rejectInput-${orderId}`)?.focus(), 40);
-      }
+      if (openRejectOrderId) setTimeout(() => document.getElementById(`rejectInput-${orderId}`)?.focus(), 40);
     };
 
     window.cancelRejectPrompt = function() {
@@ -1577,21 +1652,14 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById(`rejectInput-${orderId}`);
       const reason = inp?.value.trim() || (lang === "my" ? "အချက်အလက် မကိုက်ညီပါ။" : "Order details could not be verified.");
-
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          status: "Reject",
-          rejectReason: reason,
-          rejectedAt: Date.now()
-        });
+        await update(ref(db, `orders/${orderId}`), { status: "Reject", rejectReason: reason, rejectedAt: Date.now() });
         openRejectOrderId = null;
         orderFilter = "reject";
         document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
         renderOrdersView();
         pushNotification(`${t("rejectSentToast")} (#${orderId})`);
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.deleteOrder = async function(orderId) {
@@ -1602,20 +1670,16 @@
         await remove(ref(db, `orders/${orderId}`));
         knownOrderIds.delete(orderId);
         showToast(t("orderDeletedToast"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.exportDailySalesSlip = async function(manual = false) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const todayKey = new Date().toISOString().slice(0, 10);
       const confirmedOrders = getConfirmedAccountingOrders();
-
       const totalSales = confirmedOrders.reduce((s, o) => s + Number(o.price || 0), 0);
       const totalCost = confirmedOrders.reduce((s, o) => s + estimateOrderCost(o), 0);
       const totalProfit = totalSales - totalCost;
-
       const lines = [
         `SafeZone Daily Sales Slip (${todayKey})`,
         `Confirmed Done Orders: ${confirmedOrders.length}`,
@@ -1625,19 +1689,14 @@
         `----------------------------------------`,
         ...confirmedOrders.map(o => `${o.orderId} | ${getCustomerName(o)} | ${o.packageName} | ${Number(o.price || 0).toLocaleString()} MMK`)
       ];
-
       const slipText = lines.join("\n");
       const slipBase64 = btoa(unescape(encodeURIComponent(slipText)));
-
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "daily_slip",
-            date: todayKey,
-            fileName: `SafeZone_Daily_Slip_${todayKey}.txt`,
-            slipBase64,
-            slipMimeType: "text/plain",
+            action: "daily_slip", date: todayKey, fileName: `SafeZone_Daily_Slip_${todayKey}.txt`,
+            slipBase64, slipMimeType: "text/plain",
             summary: { date: todayKey, orders: confirmedOrders.length, totalSales, totalCost, totalProfit }
           })
         });
@@ -1646,9 +1705,7 @@
         localStorage.setItem("sz_last_daily_slip", todayKey);
         recomputeProfitAndUsers();
         if (manual) showToast(t("dailyExported"));
-      } catch (e) {
-        if (manual) showToast("Drive export error: " + e.message);
-      }
+      } catch (e) { if (manual) showToast("Drive export error: " + e.message); }
     };
 
     onValue(ref(db, "users"), snap => {
@@ -1664,7 +1721,6 @@
     onValue(ref(db, "orders"), snap => {
       const v = snap.val() || {};
       const list = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
       let newArrivedCount = 0;
       list.forEach(o => {
         if (o.orderId && !knownOrderIds.has(o.orderId)) {
@@ -1673,12 +1729,10 @@
         }
       });
       firstOrderLoad = false;
-
       if (newArrivedCount > 0) {
         playAlertBeep();
         pushNotification(`${t("newOrderAlert")} (+${newArrivedCount})`, "orders");
       }
-
       allOrders = list;
       recomputeProfitAndUsers();
       renderSearchQuickMatches();
@@ -1690,24 +1744,37 @@
       }
     });
 
-    // Dedicated Ticker listener
-    onValue(ref(db, "ticker"), snap => {
-      currentTicker = snap.val() || { active: false, text: "" };
-      const inp = document.getElementById("tickerTextInp");
-      if (inp && document.activeElement !== inp) inp.value = currentTicker.text || "";
-      renderTickerStatus();
-    });
-
-    window.saveTicker = async function(active) {
+    // Top Banner Ticker Posts (Synced to both topTickers & announcements with tag TICKER so Customer reads it reliably)
+    window.postTicker = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const text = document.getElementById("tickerTextInp")?.value.trim() || "";
-      await set(ref(db, "ticker"), { active: Boolean(active), text, updatedAt: Date.now() });
+      if (!text) return;
+      const now = Date.now();
+      const newRef = push(ref(db, "topTickers"));
+      const annRef = push(ref(db, "announcements"));
+      await set(newRef, { text, annId: annRef.key, createdAt: now });
+      await set(annRef, { tag: "TICKER", type: "ticker", title: text, description: text, tickerId: newRef.key, createdAt: now });
+      document.getElementById("tickerTextInp").value = "";
       showToast("✓");
     };
 
-    // Dedicated Home Banner Image listener
+    window.deleteTickerPost = async function(id) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const item = tickerPosts.find(x => x.id === id);
+      await remove(ref(db, `topTickers/${id}`));
+      if (item?.annId) await remove(ref(db, `announcements/${item.annId}`));
+      showToast("✓");
+    };
+
+    onValue(ref(db, "topTickers"), snap => {
+      const v = snap.val() || {};
+      tickerPosts = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderTickerList();
+    });
+
+    // Banner Image Only (Synced to both banner & announcements with tag BANNER)
     onValue(ref(db, "banner"), snap => {
-      currentBanner = snap.val() || { active: false, imageUrl: "" };
+      currentBanner = snap.val() || { active: false, imageUrl: "", annId: "" };
       const inp = document.getElementById("bannerImgInp");
       if (inp && document.activeElement !== inp) inp.value = currentBanner.imageUrl || "";
       renderBannerStatus();
@@ -1716,11 +1783,31 @@
     window.saveHomeBanner = async function(active) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const imageUrl = document.getElementById("bannerImgInp")?.value.trim() || "";
-      await set(ref(db, "banner"), { active: Boolean(active), imageUrl, updatedAt: Date.now() });
+      const now = Date.now();
+      let annId = currentBanner.annId || "";
+      if (active && imageUrl) {
+        if (!annId) {
+          const r = push(ref(db, "announcements"));
+          annId = r.key;
+        }
+        await set(ref(db, `announcements/${annId}`), {
+          tag: "BANNER", type: "banner", title: "Home Banner", description: "", imageUrl, createdAt: now
+        });
+      }
+      await set(ref(db, "banner"), { active: Boolean(active && imageUrl), imageUrl, annId, updatedAt: now });
       showToast("✓");
     };
 
-    // Dedicated News / Announcements
+    window.clearHomeBanner = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      if (currentBanner.annId) await remove(ref(db, `announcements/${currentBanner.annId}`));
+      await set(ref(db, "banner"), { active: false, imageUrl: "", annId: "", updatedAt: Date.now() });
+      const inp = document.getElementById("bannerImgInp");
+      if (inp) inp.value = "";
+      showToast("✓");
+    };
+
+    // News / Announcements Only
     window.addAnnouncement = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tag = document.getElementById("annTag").value.trim() || "NEWS";
@@ -1728,7 +1815,7 @@
       const description = document.getElementById("annDesc").value.trim();
       const imageUrl = document.getElementById("annImg").value.trim();
       if (!title && !description && !imageUrl) return;
-      await push(ref(db, "announcements"), { tag, title, description, imageUrl, createdAt: Date.now() });
+      await push(ref(db, "announcements"), { tag, type: "news", title, description, imageUrl, createdAt: Date.now() });
       document.getElementById("annTitle").value = "";
       document.getElementById("annDesc").value = "";
       document.getElementById("annImg").value = "";
@@ -1742,13 +1829,16 @@
 
     onValue(ref(db, "announcements"), snap => {
       const v = snap.val() || {};
-      const items = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const items = Object.entries(v)
+        .map(([id, x]) => ({ id, ...x }))
+        .filter(x => x.type !== "ticker" && x.type !== "banner" && x.tag !== "TICKER" && x.tag !== "BANNER")
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       const box = document.getElementById("annList");
       if (!box) return;
       box.innerHTML = items.map(it => `
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
+            <div style="min-width:0;">
               <span class="badge b-done">${esc(it.tag || "NEWS")}</span>
               <div style="font-weight:700; margin-top:4px;">${esc(it.title || "")}</div>
               <div class="order-sub">${esc(it.description || "")}</div>
@@ -1760,13 +1850,17 @@
       `).join("");
     });
 
-    // Dedicated Customer Inbox Items
+    // Customer Inbox Only
     window.sendInboxItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const title = document.getElementById("inboxTitleInp")?.value.trim() || "";
       const body = document.getElementById("inboxBodyInp")?.value.trim() || "";
       if (!title && !body) return;
-      await push(ref(db, "inboxNotices"), { title, body, createdAt: Date.now() });
+      const now = Date.now();
+      const inbRef = push(ref(db, "inboxNotices"));
+      const annRef = push(ref(db, "announcements"));
+      await set(inbRef, { title, body, annId: annRef.key, createdAt: now });
+      await set(annRef, { tag: "INBOX", type: "inbox", title, description: body, inboxId: inbRef.key, createdAt: now });
       document.getElementById("inboxTitleInp").value = "";
       document.getElementById("inboxBodyInp").value = "";
       showToast("✓");
@@ -1774,7 +1868,9 @@
 
     window.delInboxItem = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const snapVal = (await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")).get;
       await remove(ref(db, `inboxNotices/${id}`));
+      showToast("✓");
     };
 
     onValue(ref(db, "inboxNotices"), snap => {
@@ -1785,7 +1881,7 @@
       box.innerHTML = items.map(it => `
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
+            <div style="min-width:0;">
               <div style="font-weight:700;">${esc(it.title || "Inbox")}</div>
               <div class="order-sub">${esc(it.body || "")}</div>
             </div>
@@ -1795,7 +1891,7 @@
       `).join("");
     });
 
-    // Dedicated Discount & Popup listeners
+    // Discount & Popup
     onValue(ref(db, "discount"), snap => {
       currentDiscount = snap.val() || { percent: 0, amount: 0 };
       const pctEl = document.getElementById("discPct");
@@ -1818,6 +1914,12 @@
       showToast("✓");
     };
 
+    window.clearDiscount = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      await set(ref(db, "discount"), { percent: 0, amount: 0 });
+      showToast("✓");
+    };
+
     window.savePopup = async function(active) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tag = document.getElementById("popTag").value.trim() || "POPUP";
@@ -1828,16 +1930,23 @@
       showToast("✓");
     };
 
+    // Giveaway with Auto Start & Auto End Schedule
     window.addGiveaway = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const title = document.getElementById("gaTitle").value.trim();
       const detail = document.getElementById("gaDetail").value.trim();
       const imageUrl = document.getElementById("gaImg").value.trim();
+      const startStr = document.getElementById("gaStartAt")?.value || "";
+      const endStr = document.getElementById("gaEndAt")?.value || "";
+      const startAt = startStr ? new Date(startStr).getTime() : 0;
+      const endAt = endStr ? new Date(endStr).getTime() : 0;
       if (!title && !detail) return;
-      await push(ref(db, "giveaways"), { title, detail, imageUrl, createdAt: Date.now() });
+      await push(ref(db, "giveaways"), { title, detail, imageUrl, startAt, endAt, createdAt: Date.now() });
       document.getElementById("gaTitle").value = "";
       document.getElementById("gaDetail").value = "";
       document.getElementById("gaImg").value = "";
+      document.getElementById("gaStartAt").value = "";
+      document.getElementById("gaEndAt").value = "";
       showToast("✓");
     };
 
@@ -1848,22 +1957,13 @@
 
     onValue(ref(db, "giveaways"), snap => {
       const v = snap.val() || {};
-      const items = Object.entries(v).map(([id, x]) => ({ id, ...x })).reverse();
-      const box = document.getElementById("gaList");
-      if (!box) return;
-      box.innerHTML = items.map(g => `
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div>
-              <div style="font-weight:700;">${esc(g.title || "Giveaway")}</div>
-              <div class="order-sub">${esc(g.detail || "")}</div>
-            </div>
-            <button type="button" class="btn btn-bad btn-sm" onclick="delGiveaway('${escAttr(g.id)}')">${esc(t("delBtn"))}</button>
-          </div>
-          ${g.imageUrl ? `<img class="preview-thumb" src="${escAttr(g.imageUrl)}" alt="" />` : ""}
-        </div>
-      `).join("");
+      giveawaysList = Object.entries(v).map(([id, x]) => ({ id, ...x })).reverse();
+      renderGiveawayList();
     });
+
+    setInterval(() => {
+      if (giveawaysList.length) renderGiveawayList();
+    }, 30000);
 
     function resolveThreadCustomerName(threadKey, threadObj) {
       if (usersMap[threadKey]?.displayName && usersMap[threadKey].displayName.trim()) {
