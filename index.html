@@ -221,9 +221,7 @@
 
     .card-title { font-size: 13px; line-height: 1.45; font-weight: 800; margin: 0; min-width: 0; }
     .muted { color: var(--text-muted); font-size: 11px; line-height: 1.55; }
-    .order-sub { color: var(--text-muted); font-size: 10.5px; line-height: 1.5; margin-top: 2px; word-break: break-word; }
 
-    /* Compact synced post items */
     .synced-item {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
@@ -310,7 +308,17 @@
       border-bottom: 1px solid var(--border);
       font-size: 12px;
     }
-    .order-user-line { font-size: 11px; font-weight: 700; color: var(--accent-2); margin-top: 6px; }
+    .order-user-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
     .order-pkg-line { font-size: 11.5px; font-weight: 700; margin-top: 3px; }
 
     .detail-box {
@@ -426,7 +434,7 @@
     .btn-block { width: 100%; }
 
     .chat-box {
-      height: 245px;
+      height: 230px;
       overflow-y: auto;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
@@ -444,6 +452,27 @@
 
     .chat-send-row { display: flex; gap: 8px; align-items: center; }
     .chat-send-btn { min-width: 76px; height: 40px; flex-shrink: 0; }
+
+    /* Ban Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(4, 7, 17, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+    }
 
     .toast {
       position: fixed;
@@ -476,6 +505,26 @@
   </header>
 
   <div id="toast" class="toast"></div>
+
+  <!-- Ban User Modal -->
+  <div id="banModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-head-flex" style="margin-bottom:8px;">
+        <div class="card-title" style="color:var(--bad);" data-t="banModalTitle">Ban Customer Account</div>
+        <button type="button" class="btn btn-sec btn-xs" onclick="closeBanModal()">✕</button>
+      </div>
+      <div id="banTargetSummary" class="muted" style="margin-bottom:9px; font-weight:700;"></div>
+      <div class="quick-reasons" id="banQuickReasons"></div>
+      <div class="field">
+        <label class="label" data-t="banReasonLbl">Ban Reason</label>
+        <input id="banReasonInput" type="text" class="ctrl" placeholder="Unpaid fake order / spam / abuse..." />
+      </div>
+      <div class="row-2">
+        <button type="button" class="btn btn-bad btn-sm" onclick="confirmBanUser()" data-t="confirmBanBtn">Confirm Ban</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="closeBanModal()" data-t="cancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <div class="wrap">
     <!-- Login Card -->
@@ -574,7 +623,6 @@
 
       <!-- 2. TOP BANNER TICKER + BANNER IMAGE ONLY + INBOX ONLY -->
       <section id="panel-inbox" class="panel">
-        <!-- A. Top Banner Ticker -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="tickerSectionTitle">Top Header Ticker</div>
@@ -587,7 +635,6 @@
           <div id="tickerPostsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- B. Banner Image Only (Image Only — no text overlaid on customer banner) -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="bannerSectionTitle">Storefront Banner Image</div>
@@ -605,7 +652,6 @@
           <div id="homeBannerList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- C. Inbox Only -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="inboxSectionTitle">Customer Inbox</div>
@@ -626,7 +672,6 @@
           <div id="inboxItemsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- D. GitHub Image Guide -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="imgGuideTitle">Image Hosting Guide</div>
@@ -726,11 +771,12 @@
         </div>
       </section>
 
-      <!-- 5. CHAT TAB -->
+      <!-- 5. CHAT & BANNED USERS TAB -->
       <section id="panel-chat" class="panel">
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="tabChat">Customer Support</div>
+            <button type="button" class="btn btn-bad btn-xs" onclick="openBanFromActiveThread()" data-t="banThreadUserBtn">Ban Thread User</button>
           </div>
           <div class="field">
             <label class="label" data-t="custLbl">Customer Thread</label>
@@ -741,6 +787,14 @@
             <input id="chatInput" type="text" class="ctrl" style="flex:1;" placeholder="Write a reply..." />
             <button type="button" class="btn btn-primary chat-send-btn" onclick="sendAdminMsg()" data-t="sendBtn">Send</button>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-flex">
+            <div class="card-title" style="color:var(--bad);" data-t="bannedListTitle">Banned Users</div>
+            <span id="bannedCountBadge" class="badge b-reject">0</span>
+          </div>
+          <div id="bannedUsersList"></div>
         </div>
       </section>
     </div>
@@ -774,6 +828,11 @@
       en: ["Invalid Slip Reference", "Incorrect Player ID or Server", "Payment Not Yet Verified"]
     };
 
+    const QUICK_BAN_REASONS = {
+      my: ["Order တင်ပြီး ငွေမလွှဲဘဲ အချိန်ဆွဲခြင်း", "Chat တွင် ရိုင်းစိုင်းစွာ ပြောဆိုခြင်း", "Spam / မှားယွင်း Order များ ထပ်ခါတလဲလဲ တင်ခြင်း"],
+      en: ["Unpaid / Fake Orders", "Abusive or Disruptive Chat", "Repeated Spam / Abuse"]
+    };
+
     const TXT = {
       my: {
         loginTitle: "Admin Portal ဝင်ရောက်ရန်",
@@ -783,55 +842,65 @@
         totalUsersLbl: "အသုံးပြုသူများ",
         profitLbl: "အသားတင် အမြတ်",
         costLbl: "စုစုပေါင်း အရင်း",
-        tabOrders: "အော်ဒါများ",
-        tabInbox: "စာဝင်ပုံး နှင့် ဘန်နာ",
-        tabPromo: "ပေါ့ပ်အပ် နှင့် ပရိုမို",
-        tabGiveaway: "ဆုကြေး",
-        tabChat: "ပံ့ပိုးမှု",
+        tabOrders: "Orders",
+        tabInbox: "Inbox & Banner",
+        tabPromo: "Popup & Promo",
+        tabGiveaway: "Giveaway",
+        tabChat: "Support",
         ordersHeading: "မှာယူမှု စီမံခန့်ခွဲမှု",
         resetZeroBtn: "စာရင်းပြန်စရန်",
-        exportDailyBtn: "နေ့စဉ် စလစ် ထုတ်ရန်",
-        searchPh: "အော်ဒါ အိုင်ဒီ, ပလေယာ အိုင်ဒီ, နာမည် သို့မဟုတ် Ref ရှာရန်...",
-        fltPending: "ဆိုင်းငံ့ထားသည်",
-        fltReject: "ငြင်းပယ်သည်",
-        fltDone: "အောင်မြင်သည်",
-        tickerSectionTitle: "ခေါင်းစီး",
+        exportDailyBtn: "နေ့စဉ် Slip ထုတ်ရန်",
+        searchPh: "Order ID, Player ID, နာမည် သို့မဟုတ် Ref ရှာရန်...",
+        fltPending: "Pending",
+        fltReject: "Rejected",
+        fltDone: "Completed",
+        tickerSectionTitle: "Top Header ပြေးစာ",
         tickerTextLbl: "ကြေညာချက် စာသား",
         postBtn: "တင်မည်",
-        bannerSectionTitle: "မျက်နှာစာ ပုံ",
-        bannerTitleLbl: "ခေါင်းစဉ်",
-        bannerImgLbl: "ပုံ URL ",
-        addBannerBtn: "ဘန်နာ ထည့်မည်",
-        inboxSectionTitle: "ဝယ်သူ စာတိုက်ပုံး",
-        sendInboxBtn: "ယခု ပို့စ်တင်မည်",
+        bannerSectionTitle: "Storefront Banner ပုံ",
+        bannerTitleLbl: "Title",
+        bannerImgLbl: "Image URL",
+        addBannerBtn: "Banner ထည့်မည်",
+        inboxSectionTitle: "Customer Inbox",
+        sendInboxBtn: "Post Now",
         tagLbl: "Tag",
         titleLbl: "ခေါင်းစဉ်",
         descLbl: "အကြောင်းအရာ",
-        imgUrlLbl: "ပုံ URL",
-        publishBtn: "ဆုကြေး တင်မည်",
-        addPopupBtn: "ပေါ့ပ်အပ် ထည့်မည်",
+        imgUrlLbl: "Image URL",
+        publishBtn: "Giveaway တင်မည်",
+        addPopupBtn: "Popup ထည့်မည်",
         gaStartLbl: "စတင်ချိန်",
         gaEndLbl: "ပြီးဆုံးချိန်",
-        imgGuideTitle: "ပုံ လင့် ထည့်သွင်းရန် လမ်းညွှန်",
+        imgGuideTitle: "ပုံ Link ထည့်သွင်းရန် လမ်းညွှန်",
         guide1: "Public ဖြစ်သော GitHub Repository ထဲသို့ ပုံဖိုင် (ဥပမာ <code>banner1.png</code>) ကို တိုက်ရိုက် Upload တင်ပါ။",
         guide2: "တင်ပြီးနောက် ပုံကိုဖွင့်၍ <strong>Raw</strong> ခလုတ်မှ <code>https://raw.githubusercontent.com/...</code> link ကို ကူးယူပါ (<code>/blob/</code> link မသုံးပါနှင့်)။",
         guide3: "Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စတင်သော link အပြည့်အစုံကို ထည့်သွင်းပါ။",
-        discTitle: "ဆိုင် လျော့ဈေး သတ်မှတ်ချက်",
+        discTitle: "Store Discount သတ်မှတ်ချက်",
         pctLbl: "လျှော့ဈေး (%)",
         amtLbl: "လျှော့ဈေး (MMK)",
-        popTitle: "ပရိုမိုးရှင်း ပေါ့ပ်အပ်",
-        gaCreateTitle: "ဆုကြေးငွေ လှုပ်ရှားမှု",
-        gaActiveTitle: "စီစဉ်ထားသော ဆုကြေး များ",
-        custLbl: "ဝယ်သူ ဆွေးနွေးမှု",
+        popTitle: "Promotional Popup",
+        gaCreateTitle: "Giveaway Campaign",
+        gaActiveTitle: "စီစဉ်ထားသော Giveaway များ",
+        custLbl: "Customer ဆွေးနွေးမှု",
         saveBtn: "သိမ်းဆည်းမည်",
         sendBtn: "ပို့မည်",
         chatPh: "ပြန်ကြားစာ ရေးသားပါ...",
         delBtn: "ဖျက်မည်",
-        copyIdBtn: "ID ကူးယူမည်",
-        copySrvBtn: "Server ကူးယူမည်",
-        copyAllBtn: "အချက်အလက်အားလုံး ကူးယူမည်",
+        banBtn: "Ban User",
+        unbanBtn: "Unban",
+        banThreadUserBtn: "ဤ User ကို Ban မည်",
+        bannedListTitle: "Ban ထားသော User များ",
+        banModalTitle: "Customer Account Ban လုပ်ရန်",
+        banReasonLbl: "Ban လုပ်ရသည့် အကြောင်းပြချက်",
+        confirmBanBtn: "Ban အတည်ပြုမည်",
+        userBannedToast: "Customer account ကို Ban လုပ်ပြီးပါပြီ။",
+        userUnbannedToast: "Customer account ၏ Ban ကို ပြန်လည်ဖြေလျှော့ပြီးပါပြီ။",
+        noUidBanErr: "ဤ Account အတွက် UID မတွေ့ရှိပါ (Guest သို့မဟုတ် UID မပါပါ)။",
+        copyIdBtn: "Copy ID",
+        copySrvBtn: "Copy Server",
+        copyAllBtn: "Copy All Info",
         copiedToast: "Clipboard သို့ ကူးယူပြီးပါပြီ။",
-        notAdminToast: "ဤ Account သည် Admin မှအပဝင်ရောက်ခွင့် မရှိပါ။",
+        notAdminToast: "ဤ Account သည် Admin ဝင်ရောက်ခွင့် မရှိပါ။",
         confirmDelOrder: "ဤ Order ကို အပြီးဖျက်ရန် သေချာပါသလား?",
         orderDeletedToast: "Order ကို စနစ်ထဲမှ ဖယ်ရှားပြီးပါပြီ။",
         rejectReasonLbl: "Order တွင် မှတ်တမ်းတင်မည့် Reject အကြောင်းပြချက်",
@@ -849,8 +918,8 @@
         newOrderAlert: "မှာယူမှုအသစ် ဝင်ရောက်လာပါသည်။",
         newChatToast: "Customer ထံမှ မက်ဆေ့ချ်အသစ် ရောက်ရှိလာပါသည်။",
         dailyExported: "နေ့စဉ် Sales Slip ကို သိမ်းဆည်းပြီး စာရင်းကို 0 မှ ပြန်စတင်ပြီးပါပြီ။",
-        tickerPublished: "ခေါင်းစီးကို Customer Storefront သို့ ပို့ပေးပြီးပါပြီ။",
-        tickerDeleted: "ခေါင်းစီး ကို ဖယ်ရှားပြီးပါပြီ။",
+        tickerPublished: "Top Header ပြေးစာကို Customer Storefront သို့ ပို့ပေးပြီးပါပြီ။",
+        tickerDeleted: "Top Header ပြေးစာကို ဖယ်ရှားပြီးပါပြီ။",
         bannerPublished: "Storefront Banner ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။",
         bannerDeleted: "Storefront Banner ကို ဖယ်ရှားပြီးပါပြီ။",
         inboxPublished: "Inbox ကြေညာချက်ကို ပို့ပေးပြီးပါပြီ။ နောက်ထပ် post ထပ်မံတင်နိုင်ပါသည်။",
@@ -915,6 +984,16 @@
         sendBtn: "Send",
         chatPh: "Write a reply...",
         delBtn: "Delete",
+        banBtn: "Ban User",
+        unbanBtn: "Unban",
+        banThreadUserBtn: "Ban Thread User",
+        bannedListTitle: "Banned Users",
+        banModalTitle: "Ban Customer Account",
+        banReasonLbl: "Ban Reason",
+        confirmBanBtn: "Confirm Ban",
+        userBannedToast: "Customer account has been banned.",
+        userUnbannedToast: "Customer ban has been lifted.",
+        noUidBanErr: "No UID found for this user (guest or unlinked account).",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All Info",
@@ -958,6 +1037,7 @@
     let orderFilter = "pending";
     let openRejectOrderId = null;
     let pendingConfirmAction = null;
+    let pendingBanTarget = null;
     let searchQuery = "";
     let accountingStartAt = Number(localStorage.getItem("sz_acct_start_at") || "0");
     let allOrders = [];
@@ -1028,6 +1108,115 @@
     window.dismissNotiBanner = function() {
       document.getElementById("notiBanner")?.classList.remove("show");
     };
+
+    // Ban System
+    function renderBanQuickReasons() {
+      const box = document.getElementById("banQuickReasons");
+      if (!box) return;
+      const list = QUICK_BAN_REASONS[lang] || QUICK_BAN_REASONS.my;
+      box.innerHTML = list.map(r =>
+        `<button type="button" class="btn btn-sec btn-xs" onclick="pickBanReason('${escAttr(r)}')">${esc(r)}</button>`
+      ).join("");
+    }
+
+    window.pickBanReason = function(txtReason) {
+      const inp = document.getElementById("banReasonInput");
+      if (inp) { inp.value = txtReason; inp.focus(); }
+    };
+
+    window.openBanModal = function(uid, name, email) {
+      const cleanUid = String(uid || "").trim();
+      if (!cleanUid || cleanUid === "guest_thread") {
+        showToast(t("noUidBanErr"));
+        return;
+      }
+      pendingBanTarget = { uid: cleanUid, name: name || "Customer", email: email || "" };
+      const sum = document.getElementById("banTargetSummary");
+      if (sum) {
+        sum.textContent = `${pendingBanTarget.name}${pendingBanTarget.email ? ` (${pendingBanTarget.email})` : ""} • UID: ${pendingBanTarget.uid}`;
+      }
+      const inp = document.getElementById("banReasonInput");
+      if (inp) inp.value = usersMap[cleanUid]?.banReason || "";
+      renderBanQuickReasons();
+      document.getElementById("banModal")?.classList.add("show");
+      setTimeout(() => inp?.focus(), 50);
+    };
+
+    window.closeBanModal = function() {
+      pendingBanTarget = null;
+      document.getElementById("banModal")?.classList.remove("show");
+    };
+
+    window.openBanFromActiveThread = function() {
+      if (!activeThread || activeThread === "guest_thread") {
+        showToast(t("noUidBanErr"));
+        return;
+      }
+      const th = chatsObj[activeThread] || {};
+      const name = resolveThreadCustomerName(activeThread, th);
+      const msgs = Object.values(th);
+      const email = msgs.find(m => m && m.userEmail)?.userEmail || usersMap[activeThread]?.email || "";
+      openBanModal(activeThread, name, email);
+    };
+
+    window.confirmBanUser = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      if (!pendingBanTarget?.uid) return;
+      const reason = document.getElementById("banReasonInput")?.value.trim() ||
+        (lang === "my" ? "စည်းကမ်းချိုးဖောက်မှုကြောင့် Ban လုပ်ထားပါသည်။" : "Banned for policy or order violation.");
+      try {
+        await update(ref(db, `users/${pendingBanTarget.uid}`), {
+          banned: true,
+          banReason: reason,
+          bannedAt: Date.now()
+        });
+        closeBanModal();
+        pushNotification(`${t("userBannedToast")} (${pendingBanTarget.name})`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.unbanUser = async function(uid) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      if (!uid) return;
+      try {
+        await update(ref(db, `users/${uid}`), {
+          banned: false,
+          banReason: "",
+          unbannedAt: Date.now()
+        });
+        pushNotification(t("userUnbannedToast"));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    function renderBannedUsersList() {
+      const box = document.getElementById("bannedUsersList");
+      const badge = document.getElementById("bannedCountBadge");
+      const bannedEntries = Object.entries(usersMap || {}).filter(([, u]) => Boolean(u && u.banned));
+      if (badge) badge.textContent = String(bannedEntries.length);
+      if (!box) return;
+      if (!bannedEntries.length) {
+        box.innerHTML = `<div class="muted">${lang === "my" ? "Ban ထားသော User မရှိပါ။" : "No banned users."}</div>`;
+        return;
+      }
+      box.innerHTML = bannedEntries.map(([uid, u]) => {
+        const display = u.displayName || u.name || u.email || uid;
+        return `
+          <div class="synced-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="min-width:0;">
+                <div class="synced-title">${esc(display)}</div>
+                <div class="synced-sub">${esc(u.email || uid)}${u.banReason ? ` • ${esc(u.banReason)}` : ""}</div>
+              </div>
+              <button type="button" class="btn btn-ok btn-xs" onclick="unbanUser('${escAttr(uid)}')">${esc(t("unbanBtn"))}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     window.copyVal = function(val) {
       if (!val || val === "-") return;
@@ -1232,6 +1421,8 @@
       renderPopupList();
       renderDiscountStatus();
       renderGiveawayList();
+      renderBannedUsersList();
+      renderBanQuickReasons();
       rebuildChatThreadDropdown();
     }
 
@@ -1274,7 +1465,7 @@
     }
 
     function recalculateChatUnreadTotals(notifyNew = false) {
-      let newAlertCount = 0, unreadSum = 0, latestSender = "", latestText = "";
+      let newAlertCount = 0, unreadSum = 0, latestSender = "";
       const chatPanelActive = document.getElementById("panel-chat")?.classList.contains("active");
 
       Object.entries(chatsObj).forEach(([tid, th]) => {
@@ -1288,7 +1479,6 @@
           const diff = custCount - prevSeen;
           const lastM = custMsgs[custMsgs.length - 1];
           latestSender = lastM?.senderName || resolveThreadCustomerName(tid, th);
-          latestText = lastM?.text || "";
           if (chatPanelActive && tid === activeThread) seenThreadMsgCounts[tid] = custCount;
           else { newAlertCount += diff; unreadSum += diff; }
         } else if (custCount < prevSeen) {
@@ -1545,6 +1735,7 @@
         const cls = done ? "b-done" : rej ? "b-reject" : "b-pending";
         const dispStatus = done ? "Completed" : rej ? "Rejected" : "Pending";
         const custName = getCustomerName(o);
+        const isBanned = Boolean(o.userUid && usersMap[o.userUid]?.banned);
         const amt = Number(o.price || 0).toLocaleString() + " MMK";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
@@ -1566,7 +1757,15 @@
               </div>
             </div>
 
-            <div class="order-user-line">${esc(custName)}${o.userEmail ? ` • ${esc(o.userEmail)}` : ""}</div>
+            <div class="order-user-line">
+              <span>${esc(custName)}${o.userEmail ? ` • ${esc(o.userEmail)}` : ""}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
+              ${o.userUid ? (
+                isBanned
+                  ? `<button type="button" class="btn btn-ok btn-xs" onclick="unbanUser('${escAttr(o.userUid)}')">${esc(t("unbanBtn"))}</button>`
+                  : `<button type="button" class="btn btn-bad btn-xs" onclick="openBanModal('${escAttr(o.userUid)}', '${escAttr(custName)}', '${escAttr(o.userEmail || "")}')">${esc(t("banBtn"))}</button>`
+              ) : ""}
+            </div>
+
             <div class="order-pkg-line">${esc(o.packageName || "")} — <span style="color:var(--ok);">${esc(amt)}</span></div>
 
             <div class="detail-box">
@@ -1742,6 +1941,7 @@
       recomputeProfitAndUsers();
       renderSearchQuickMatches();
       renderOrdersView();
+      renderBannedUsersList();
       rebuildChatThreadDropdown();
     });
 
@@ -1771,7 +1971,7 @@
       }
     });
 
-    // 1. Top Header Ticker (Strictly separate from Banner Image; no text overlaid on banner images)
+    // 1. Top Header Ticker
     window.postTicker = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById("tickerTextInp");
@@ -1811,7 +2011,7 @@
       renderTickerList();
     });
 
-    // 2. Storefront Banner Image Only (Image only in customer banner; no overlaid text)
+    // 2. Storefront Banner Image Only
     window.addHomeBanner = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const titleInp = document.getElementById("bannerTitleInp");
@@ -2067,7 +2267,8 @@
         const labelName = resolveThreadCustomerName(k, chatsObj[k]);
         const unread = getThreadUnreadCount(k);
         const unreadTag = unread > 0 ? ` (${unread})` : "";
-        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName + unreadTag)}</option>`;
+        const bannedTag = usersMap[k]?.banned ? " [BANNED]" : "";
+        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName + unreadTag + bannedTag)}</option>`;
       }).join("");
     }
 
