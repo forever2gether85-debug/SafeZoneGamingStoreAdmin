@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SafeZone Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #090b14;
+      --bg-surface: #111627;
+      --bg-card: #171d33;
+      --bg-card-2: #1f2744;
+      --text-main: #eef2ff;
+      --text-muted: #9aa5c4;
+      --accent-primary: #6366f1;
+      --accent-sky: #38bdf8;
+      --accent-secondary: #22c55e;
+      --accent-warm: #f59e0b;
+      --accent-danger: #f43f5e;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(99, 102, 241, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 32px;
+    }
+
+    .admin-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(17, 22, 39, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.22);
+      color: #a5b4fc;
+    }
+
+    .conn-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-warm);
+    }
+    .conn-badge.online {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+
+    .tab-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.15s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 11px;
+    }
+
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .muted { color: var(--text-muted); font-size: 12px; }
+    .field { margin-bottom: 10px; }
+    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .ctrl {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .ctrl:focus { border-color: var(--accent-sky); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent-primary); color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-warn { background: #d97706; color: #fff; }
+    .btn-danger { background: #e11d48; color: #fff; }
+    .btn-secondary { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border-subtle); }
+    .btn-sm { padding: 6px 8px; font-size: 11px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .item-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 9px;
+    }
+
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .st-pending { background: rgba(245, 158, 11, 0.2); color: var(--accent-warm); }
+    .st-approved { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .st-rejected { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+
+    .chat-box {
+      height: 270px;
+      overflow-y: auto;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 12px;
+      word-break: break-word;
+    }
+    .msg.admin { align-self: flex-end; background: var(--accent-primary); color: #fff; }
+    .msg.customer { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .msg-meta { font-size: 10px; opacity: 0.72; margin-top: 2px; }
+
+    .toast {
+      position: fixed;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--accent-sky);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 90;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-title">
+      <span>SafeZone Admin</span>
+      <span class="admin-pill">ADMIN APP</span>
+    </div>
+    <span id="dbConnBadge" class="conn-badge">Connecting...</span>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="admin-wrap">
+    <!-- Admin Auth Gate -->
+    <div id="adminLoginCard" class="card">
+      <div class="sec-title">Admin Account Login</div>
+      <div class="muted" style="margin-bottom:10px;">
+        Admin Firebase Email & Password ဖြင့် ဝင်ရောက်ပါ။
+      </div>
+      <div class="field">
+        <label class="label">Admin Email</label>
+        <input id="admEmail" type="email" class="ctrl" placeholder="admin@example.com" />
+      </div>
+      <div class="field">
+        <label class="label">Password</label>
+        <input id="admPass" type="password" class="ctrl" placeholder="••••••••" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="adminLogin()">Admin Login</button>
+    </div>
+
+    <!-- Main Admin Workspace -->
+    <div id="adminMainBox" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span id="admUserLabel" class="muted" style="font-weight:700;"></span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="adminLogout()">Logout</button>
+      </div>
+
+      <div class="tab-strip">
+        <button type="button" class="tab-btn active" data-tab="orders" onclick="switchAdminTab('orders')">Orders</button>
+        <button type="button" class="tab-btn" data-tab="inbox" onclick="switchAdminTab('inbox')">Inbox/News</button>
+        <button type="button" class="tab-btn" data-tab="promo" onclick="switchAdminTab('promo')">Popup/Disc</button>
+        <button type="button" class="tab-btn" data-tab="giveaway" onclick="switchAdminTab('giveaway')">Giveaway</button>
+        <button type="button" class="tab-btn" data-tab="chat" onclick="switchAdminTab('chat')">Chat</button>
+      </div>
+
+      <!-- 1. ORDERS PANEL -->
+      <section id="panel-orders" class="panel active">
+        <div class="card">
+          <div class="sec-title">
+            <span>Customer Orders</span>
+            <span id="orderCountPill" class="admin-pill">0</span>
+          </div>
+          <div id="adminOrdersList"></div>
+        </div>
+      </section>
+
+      <!-- 2. INBOX / ANNOUNCEMENTS PANEL (Top-Up & Server Maintenance) -->
+      <section id="panel-inbox" class="panel">
+        <div class="card">
+          <div class="sec-title">ငွေဖြည့်မှု & Server Maintenance ပို့ရန်</div>
+          <div class="field">
+            <label class="label">Category Tag (Top-Up / Maintenance)</label>
+            <input id="annTag" type="text" class="ctrl" placeholder="Top-Up / Server Maintenance" />
+          </div>
+          <div class="field">
+            <label class="label">ခေါင်းစဉ် (Title)</label>
+            <input id="annTitle" type="text" class="ctrl" placeholder="ဥပမာ - KBZPay/WavePay Top-Up သတိပေးချက် သို့မဟုတ် Server Maintenance" />
+          </div>
+          <div class="field">
+            <label class="label">အသေးစိတ် (Description)</label>
+            <textarea id="annDesc" rows="2" class="ctrl" style="resize:none;" placeholder="ငွေဖြည့်မှု အချက်အလက် သို့မဟုတ် Server ပြုပြင်ထိန်းသိမ်းမှု အချိန်/အခြေအနေ"></textarea>
+          </div>
+          <div class="field">
+            <label class="label">Banner Image URL (Optional)</label>
+            <input id="annImg" type="text" class="ctrl" placeholder="https://..." />
+          </div>
+          <button type="button" class="btn btn-primary btn-block" onclick="addAnnouncement()">Publish to Customer Inbox & Strip</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">Published Notices</div>
+          <div id="adminAnnList"></div>
+        </div>
+      </section>
+
+      <!-- 3. POPUP & DISCOUNT PANEL -->
+      <section id="panel-promo" class="panel">
+        <div class="card">
+          <div class="sec-title">Cart Discount Settings</div>
+          <div class="row-2">
+            <div class="field">
+              <label class="label">Discount (%)</label>
+              <input id="discPercent" type="number" class="ctrl" min="0" max="100" value="0" />
+            </div>
+            <div class="field">
+              <label class="label">Discount (MMK)</label>
+              <input id="discAmount" type="number" class="ctrl" min="0" value="0" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-success btn-block" onclick="saveDiscount()">Save Discount</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">Entry Popup Banner</div>
+          <div class="field">
+            <label class="label">Tag</label>
+            <input id="popTagInp" type="text" class="ctrl" placeholder="MAINTENANCE / TOP-UP" />
+          </div>
+          <div class="field">
+            <label class="label">Title</label>
+            <input id="popTitleInp" type="text" class="ctrl" placeholder="Popup Title" />
+          </div>
+          <div class="field">
+            <label class="label">Description</label>
+            <textarea id="popDescInp" rows="2" class="ctrl" style="resize:none;" placeholder="Popup message..."></textarea>
+          </div>
+          <div class="field">
+            <label class="label">Image URL (Optional)</label>
+            <input id="popImgInp" type="text" class="ctrl" placeholder="https://..." />
+          </div>
+          <div class="row-2">
+            <button type="button" class="btn btn-primary" onclick="savePopup(true)">Activate Popup</button>
+            <button type="button" class="btn btn-secondary" onclick="savePopup(false)">Disable Popup</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GIVEAWAY PANEL -->
+      <section id="panel-giveaway" class="panel">
+        <div class="card">
+          <div class="sec-title">Create Giveaway</div>
+          <div class="field">
+            <label class="label">Giveaway Title</label>
+            <input id="gaTitle" type="text" class="ctrl" placeholder="86 Diamonds Giveaway" />
+          </div>
+          <div class="field">
+            <label class="label">Details / Rules</label>
+            <textarea id="gaDetail" rows="2" class="ctrl" style="resize:none;" placeholder="အသေးစိတ် အချက်အလက်..."></textarea>
+          </div>
+          <div class="field">
+            <label class="label">Image URL (Optional)</label>
+            <input id="gaImg" type="text" class="ctrl" placeholder="https://..." />
+          </div>
+          <button type="button" class="btn btn-primary btn-block" onclick="addGiveaway()">Publish Giveaway</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">Active Giveaways</div>
+          <div id="adminGaList"></div>
+        </div>
+      </section>
+
+      <!-- 5. CHAT PANEL -->
+      <section id="panel-chat" class="panel">
+        <div class="card">
+          <div class="sec-title">Customer Support Chat</div>
+          <div class="field">
+            <label class="label">Select Thread (User UID or guest_thread)</label>
+            <select id="chatThreadSelect" class="ctrl" onchange="selectChatThread(this.value)">
+              <option value="guest_thread">guest_thread</option>
+            </select>
+          </div>
+          <div id="admChatBox" class="chat-box"></div>
+          <div style="display:flex; gap:8px;">
+            <input id="admChatInput" type="text" class="ctrl" placeholder="Reply to customer..." />
+            <button type="button" class="btn btn-primary" onclick="sendAdminReply()">Send</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      update,
+      push,
+      set,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBUEwgRmtusopMstEQQPwW3mD9GoLfA75g",
+      authDomain: "safezone-topup-v1.firebaseapp.com",
+      databaseURL: "https://safezone-topup-v1-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "safezone-topup-v1",
+      storageBucket: "safezone-topup-v1.firebasestorage.app",
+      messagingSenderId: "211664000412",
+      appId: "1:211664000412:web:3356cf5c9f363cfecd2459"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let activeThread = "guest_thread";
+    let threadUnsub = null;
+    let allChats = {};
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escAttr(s) {
+      return String(s || "").replace(/"/g, "&quot;");
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    onValue(ref(db, ".info/connected"), snap => {
+      const ok = Boolean(snap.val());
+      const badge = document.getElementById("dbConnBadge");
+      if (badge) {
+        badge.textContent = ok ? "DB Connected" : "Offline";
+        badge.classList.toggle("online", ok);
+      }
+    });
+
+    window.adminLogin = async function() {
+      const email = document.getElementById("admEmail").value.trim();
+      const pass = document.getElementById("admPass").value;
+      if (!email || !pass) return;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("Admin Login Success ✓");
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.adminLogout = async function() {
+      await signOut(auth);
+      showToast("Logged out");
+    };
+
+    window.switchAdminTab = function(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tabName));
+    };
+
+    window.setOrderStatus = async function(orderId, status) {
+      try {
+        await update(ref(db, `orders/${orderId}`), { status });
+        showToast(`${orderId} -> ${status}`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    onValue(ref(db, "orders"), snap => {
+      const v = snap.val() || {};
+      const list = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const cntEl = document.getElementById("orderCountPill");
+      if (cntEl) cntEl.textContent = String(list.length);
+
+      const box = document.getElementById("adminOrdersList");
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = `<div class="muted">No orders yet.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(o => {
+        const s = (o.status || "Pending").toLowerCase();
+        const cls = s.includes("approv") ? "st-approved" : s.includes("reject") ? "st-rejected" : "st-pending";
+        return `
+          <div class="item-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong>#${esc(o.orderId || "")}</strong>
+              <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
+            </div>
+            <div style="font-size:12.5px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${esc(o.priceText || (Number(o.price || 0).toLocaleString() + " MMK"))}</strong></div>
+            <div class="muted">ID: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</div>
+            <div class="muted">Pay: ${esc(o.paymentMethod || "")} ${o.slipRef ? `• Ref: ${esc(o.slipRef)}` : ""} • ${esc(o.userEmail || "")}</div>
+            ${o.slipUrl ? `<div style="margin-top:6px;"><a href="${escAttr(o.slipUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Slip</a></div>` : ""}
+            <div class="row-3">
+              <button type="button" class="btn btn-success btn-sm" onclick="setOrderStatus('${escAttr(o.orderId)}', 'Approved')">Approve</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="setOrderStatus('${escAttr(o.orderId)}', 'Rejected')">Reject</button>
+              <button type="button" class="btn btn-warn btn-sm" onclick="setOrderStatus('${escAttr(o.orderId)}', 'Pending')">Pending</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    });
+
+    window.addAnnouncement = async function() {
+      const tag = document.getElementById("annTag").value.trim() || "Notice";
+      const title = document.getElementById("annTitle").value.trim();
+      const description = document.getElementById("annDesc").value.trim();
+      const imageUrl = document.getElementById("annImg").value.trim();
+      if (!title && !description) return showToast("Enter title or description");
+
+      await push(ref(db, "announcements"), {
+        tag,
+        title,
+        description,
+        imageUrl,
+        createdAt: Date.now()
+      });
+      document.getElementById("annTitle").value = "";
+      document.getElementById("annDesc").value = "";
+      document.getElementById("annImg").value = "";
+      showToast("Published ✓");
+    };
+
+    window.deleteAnnouncement = async function(id) {
+      await remove(ref(db, `announcements/${id}`));
+      showToast("Deleted");
+    };
+
+    onValue(ref(db, "announcements"), snap => {
+      const v = snap.val() || {};
+      const items = Object.entries(v).map(([id, item]) => ({ id, ...item })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const box = document.getElementById("adminAnnList");
+      if (!box) return;
+      if (!items.length) {
+        box.innerHTML = `<div class="muted">No notices yet.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="item-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <span class="admin-pill">${esc(it.tag || "Notice")}</span>
+            <div style="font-weight:700; margin-top:4px;">${esc(it.title || "")}</div>
+            <div class="muted">${esc(it.description || "")}</div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${escAttr(it.id)}')">Del</button>
+        </div>
+      `).join("");
+    });
+
+    window.saveDiscount = async function() {
+      const percent = Number(document.getElementById("discPercent").value || 0);
+      const amount = Number(document.getElementById("discAmount").value || 0);
+      await set(ref(db, "discount"), { percent, amount });
+      showToast("Discount Saved ✓");
+    };
+
+    onValue(ref(db, "discount"), snap => {
+      const d = snap.val() || {};
+      const pEl = document.getElementById("discPercent");
+      const aEl = document.getElementById("discAmount");
+      if (pEl && document.activeElement !== pEl) pEl.value = d.percent || 0;
+      if (aEl && document.activeElement !== aEl) aEl.value = d.amount || 0;
+    });
+
+    window.savePopup = async function(active) {
+      const tag = document.getElementById("popTagInp").value.trim() || "UPDATE";
+      const title = document.getElementById("popTitleInp").value.trim();
+      const description = document.getElementById("popDescInp").value.trim();
+      const imageUrl = document.getElementById("popImgInp").value.trim();
+      await set(ref(db, "popup"), {
+        id: "pop_" + Date.now(),
+        active,
+        tag,
+        title,
+        description,
+        imageUrl
+      });
+      showToast(active ? "Popup Enabled ✓" : "Popup Disabled");
+    };
+
+    window.addGiveaway = async function() {
+      const title = document.getElementById("gaTitle").value.trim();
+      const detail = document.getElementById("gaDetail").value.trim();
+      const imageUrl = document.getElementById("gaImg").value.trim();
+      if (!title && !detail) return showToast("Enter giveaway title");
+      await push(ref(db, "giveaways"), {
+        title,
+        detail,
+        imageUrl,
+        createdAt: Date.now()
+      });
+      document.getElementById("gaTitle").value = "";
+      document.getElementById("gaDetail").value = "";
+      document.getElementById("gaImg").value = "";
+      showToast("Giveaway Added ✓");
+    };
+
+    window.deleteGiveaway = async function(id) {
+      await remove(ref(db, `giveaways/${id}`));
+      showToast("Deleted");
+    };
+
+    onValue(ref(db, "giveaways"), snap => {
+      const v = snap.val() || {};
+      const list = Object.entries(v).map(([id, g]) => ({ id, ...g })).reverse();
+      const box = document.getElementById("adminGaList");
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = `<div class="muted">No giveaways.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(g => `
+        <div class="item-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-weight:700;">${esc(g.title || "Giveaway")}</div>
+            <div class="muted">${esc(g.detail || "")}</div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteGiveaway('${escAttr(g.id)}')">Del</button>
+        </div>
+      `).join("");
+    });
+
+    function renderThreadMessages(threadObj) {
+      const box = document.getElementById("admChatBox");
+      if (!box) return;
+      const msgs = Object.values(threadObj || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      box.innerHTML = msgs.map(m => {
+        const tm = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+        const isAdm = m.sender === "admin";
+        return `
+          <div class="msg ${isAdm ? "admin" : "customer"}">
+            <div>${esc(m.text || "")}</div>
+            <div class="msg-meta">${esc(isAdm ? "Admin" : (m.senderName || m.userEmail || "Customer"))} ${tm ? "• " + tm : ""}</div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.selectChatThread = function(tid) {
+      activeThread = tid || "guest_thread";
+      if (typeof threadUnsub === "function") threadUnsub();
+      threadUnsub = onValue(ref(db, `chats/${activeThread}`), snap => {
+        renderThreadMessages(snap.val() || {});
+      });
+    };
+
+    window.sendAdminReply = async function() {
+      const inp = document.getElementById("admChatInput");
+      const text = inp?.value.trim() || "";
+      if (!text) return;
+      inp.value = "";
+      await push(ref(db, `chats/${activeThread}`), {
+        sender: "admin",
+        text,
+        createdAt: Date.now()
+      });
+    };
+
+    onValue(ref(db, "chats"), snap => {
+      allChats = snap.val() || {};
+      const sel = document.getElementById("chatThreadSelect");
+      if (!sel) return;
+      const keys = Object.keys(allChats);
+      if (!keys.includes("guest_thread")) keys.unshift("guest_thread");
+      sel.innerHTML = keys.map(k => `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(k)}</option>`).join("");
+      renderThreadMessages(allChats[activeThread] || {});
+    });
+
+    onAuthStateChanged(auth, u => {
+      const loginCard = document.getElementById("adminLoginCard");
+      const mainBox = document.getElementById("adminMainBox");
+      const lbl = document.getElementById("admUserLabel");
+      if (u) {
+        loginCard.style.display = "none";
+        mainBox.style.display = "block";
+        if (lbl) lbl.textContent = u.email || u.uid;
+        selectChatThread(activeThread);
+      } else {
+        loginCard.style.display = "block";
+        mainBox.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
