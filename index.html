@@ -577,6 +577,9 @@
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, onValue, update, push, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
+    // သတ်မှတ်ထားသော Admin Email တစ်ခုတည်းသာ ဝင်ခွင့်ရမည်
+    const ALLOWED_ADMIN_EMAIL = "thettunzawthargyi@gmail.com";
+
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
@@ -642,6 +645,7 @@
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copiedToast: "ကူးယူပြီးပါပြီ ✓",
+        notAdminToast: "ဒီ Email သည် Admin ဝင်ခွင့် မရှိပါ။",
         confirmDelOrder: "ဒီ Order ကို ဖျက်မှာ သေချာလား?",
         orderDeletedToast: "Order ဖျက်ပြီးပါပြီ ✓",
         newOrderAlert: "Order အသစ် ဝင်လာပါပြီ!",
@@ -695,6 +699,7 @@
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copiedToast: "Copied ✓",
+        notAdminToast: "This email is not authorized as Admin.",
         confirmDelOrder: "Delete this order?",
         orderDeletedToast: "Order deleted ✓",
         newOrderAlert: "New order arrived!",
@@ -718,6 +723,11 @@
     let chatsObj = {};
     let lastChatCount = 0;
     let firstChatLoad = true;
+
+    function isAllowedAdmin(user) {
+      const email = String(user?.email || "").trim().toLowerCase();
+      return Boolean(email) && email === String(ALLOWED_ADMIN_EMAIL || "").trim().toLowerCase();
+    }
 
     function t(k) { return TXT[lang]?.[k] || TXT.my[k] || k; }
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
@@ -785,8 +795,19 @@
       const e = document.getElementById("admEmail").value.trim();
       const p = document.getElementById("admPass").value;
       if (!e || !p) return;
-      try { await signInWithEmailAndPassword(auth, e, p); }
-      catch (err) { showToast(err.message); }
+      if (e.toLowerCase() !== String(ALLOWED_ADMIN_EMAIL || "").trim().toLowerCase()) {
+        showToast(t("notAdminToast"));
+        return;
+      }
+      try {
+        const cred = await signInWithEmailAndPassword(auth, e, p);
+        if (!isAllowedAdmin(cred.user)) {
+          await signOut(auth);
+          showToast(t("notAdminToast"));
+        }
+      } catch (err) {
+        showToast(err.message);
+      }
     };
 
     window.adminLogout = async function() { await signOut(auth); };
@@ -991,6 +1012,7 @@
     }
 
     window.setOrderStatus = async function(orderId, status) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
         await update(ref(db, `orders/${orderId}`), { status });
         showToast(`${orderId} -> ${status}`);
@@ -1000,6 +1022,7 @@
     };
 
     window.deleteOrder = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       if (!orderId) return;
       if (!confirm(`${t("confirmDelOrder")} (#${orderId})`)) return;
       try {
@@ -1012,6 +1035,7 @@
     };
 
     window.exportDailySalesSlip = async function(manual = false) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const todayKey = new Date().toISOString().slice(0, 10);
       const todayOrders = allOrders.filter(o => {
         const d = new Date(o.createdAt || Date.now()).toISOString().slice(0, 10);
@@ -1096,12 +1120,13 @@
       renderOrdersView();
 
       const todayKey = new Date().toISOString().slice(0, 10);
-      if (localStorage.getItem("sz_last_daily_slip") !== todayKey && allOrders.length > 0) {
+      if (isAllowedAdmin(auth.currentUser) && localStorage.getItem("sz_last_daily_slip") !== todayKey && allOrders.length > 0) {
         exportDailySalesSlip(false);
       }
     });
 
     window.addAnnouncement = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tag = document.getElementById("annTag").value.trim() || "Notice";
       const title = document.getElementById("annTitle").value.trim();
       const description = document.getElementById("annDesc").value.trim();
@@ -1115,6 +1140,7 @@
     };
 
     window.delAnnouncement = async function(id) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       await remove(ref(db, `announcements/${id}`));
     };
 
@@ -1139,6 +1165,7 @@
     });
 
     window.saveDiscount = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const percent = Number(document.getElementById("discPct").value || 0);
       const amount = Number(document.getElementById("discAmt").value || 0);
       await set(ref(db, "discount"), { percent, amount });
@@ -1146,6 +1173,7 @@
     };
 
     window.savePopup = async function(active) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tag = document.getElementById("popTag").value.trim() || "UPDATE";
       const title = document.getElementById("popTitle").value.trim();
       const description = document.getElementById("popDesc").value.trim();
@@ -1155,6 +1183,7 @@
     };
 
     window.addGiveaway = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const title = document.getElementById("gaTitle").value.trim();
       const detail = document.getElementById("gaDetail").value.trim();
       const imageUrl = document.getElementById("gaImg").value.trim();
@@ -1167,6 +1196,7 @@
     };
 
     window.delGiveaway = async function(id) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       await remove(ref(db, `giveaways/${id}`));
     };
 
@@ -1216,6 +1246,7 @@
     };
 
     window.sendAdminMsg = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById("chatInput");
       const text = inp?.value.trim() || "";
       if (!text) return;
@@ -1256,12 +1287,21 @@
       renderChatThread(chatsObj[activeThread] || {});
     });
 
-    onAuthStateChanged(auth, u => {
-      document.getElementById("loginCard").style.display = u ? "none" : "block";
-      document.getElementById("adminContent").style.display = u ? "block" : "none";
+    onAuthStateChanged(auth, async u => {
+      if (u && !isAllowedAdmin(u)) {
+        await signOut(auth);
+        showToast(t("notAdminToast"));
+        document.getElementById("loginCard").style.display = "block";
+        document.getElementById("adminContent").style.display = "none";
+        return;
+      }
+
+      const authed = Boolean(u) && isAllowedAdmin(u);
+      document.getElementById("loginCard").style.display = authed ? "none" : "block";
+      document.getElementById("adminContent").style.display = authed ? "block" : "none";
       const info = document.getElementById("admSessionInfo");
-      if (info) info.textContent = u ? (u.email || u.uid) : "";
-      if (u) {
+      if (info) info.textContent = authed ? (u.email || u.uid) : "";
+      if (authed) {
         loadSheetCosts();
         selectThread(activeThread);
       }
