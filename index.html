@@ -184,7 +184,6 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Animated Light Side-Lines */
     @keyframes sideBeamPulse {
       0% {
         border-color: rgba(56, 189, 248, 0.25);
@@ -212,15 +211,16 @@
 
     .card-title { font-size: 13.5px; line-height: 1.5; font-weight: 800; margin: 0 0 10px 0; }
     .muted { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+    .order-sub { color: var(--text-muted); font-size: 11.5px; line-height: 1.55; margin-top: 3px; }
 
     .guide-list {
       margin: 6px 0 0 0;
       padding-left: 18px;
       color: var(--text-muted);
       font-size: 12px;
-      line-height: 1.65;
+      line-height: 1.7;
     }
-    .guide-list li { margin-bottom: 4px; }
+    .guide-list li { margin-bottom: 6px; }
 
     .search-box-wrap { position: relative; margin-bottom: 7px; display: flex; gap: 6px; align-items: center; }
 
@@ -334,6 +334,7 @@
       padding: 10px;
       font-size: 12px;
       line-height: 1.6;
+      margin-bottom: 10px;
     }
     .status-line {
       display: flex;
@@ -413,7 +414,7 @@
 
     .preview-thumb {
       width: 100%;
-      max-height: 145px;
+      max-height: 155px;
       object-fit: cover;
       border-radius: 9px;
       margin-top: 7px;
@@ -538,7 +539,6 @@
             <button type="button" class="btn btn-sec btn-sm" onclick="clearOrderSearch()">✕</button>
           </div>
 
-          <!-- Instant matches directly under search -->
           <div id="searchQuickResults" class="search-results-box"></div>
 
           <div class="filter-row">
@@ -551,13 +551,42 @@
         </div>
       </section>
 
-      <!-- 2. INBOX / ANNOUNCEMENTS TAB -->
+      <!-- 2. SEPARATE INBOX + NEWS + TOP TICKER + BANNER IMAGE TAB -->
       <section id="panel-inbox" class="panel">
+        <!-- A. Top Banner Ticker Text (Customer Home Top Bar) -->
         <div class="card">
-          <div class="card-title" data-t="inboxPostTitle">ငွေဖြည့်မှု & Server Maintenance ပို့ရန်</div>
+          <div class="card-title" data-t="tickerSectionTitle">Top Banner ပြေးစာ (Customer Home)</div>
+          <div id="tickerLiveBox" class="status-box"></div>
+          <div class="field">
+            <label class="label" data-t="tickerTextLbl">ပြေးနေမည့် စာသား</label>
+            <input id="tickerTextInp" type="text" class="ctrl" placeholder="ဥပမာ - ၂၄ နာရီ Top-Up ဝန်ဆောင်မှု ရရှိပါပြီ • Server ချောမွေ့ပါသည်" />
+          </div>
+          <div class="row-2">
+            <button type="button" class="btn btn-primary" onclick="saveTicker(true)" data-t="enableBtn">ဖွင့်မည်</button>
+            <button type="button" class="btn btn-sec" onclick="saveTicker(false)" data-t="disableBtn">ပိတ်မည်</button>
+          </div>
+        </div>
+
+        <!-- B. Banner Image Only (Under Top Banner on Customer Home) -->
+        <div class="card">
+          <div class="card-title" data-t="bannerSectionTitle">Banner ပုံ သီးသန့် (Top Banner အောက်)</div>
+          <div id="bannerLiveBox" class="status-box"></div>
+          <div class="field">
+            <label class="label" data-t="bannerImgLbl">Banner ပုံ Link (Image URL)</label>
+            <input id="bannerImgInp" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../banner.png" />
+          </div>
+          <div class="row-2">
+            <button type="button" class="btn btn-ok" onclick="saveHomeBanner(true)" data-t="enableBtn">ဖွင့်မည်</button>
+            <button type="button" class="btn btn-sec" onclick="saveHomeBanner(false)" data-t="disableBtn">ပိတ်မည်</button>
+          </div>
+        </div>
+
+        <!-- C. News / Announcements Only -->
+        <div class="card">
+          <div class="card-title" data-t="newsSectionTitle">News / ကြေညာချက် သီးသန့်</div>
           <div class="field">
             <label class="label" data-t="tagLbl">Tag</label>
-            <input id="annTag" type="text" class="ctrl" placeholder="Top-Up / Server Maintenance" />
+            <input id="annTag" type="text" class="ctrl" placeholder="NEWS / MAINTENANCE" />
           </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
@@ -568,54 +597,52 @@
             <textarea id="annDesc" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
           <div class="field">
-            <label class="label" data-t="imgUrlLbl">Image URL (ပုံ Link)</label>
-            <input id="annImg" type="url" class="ctrl" placeholder="https://example.com/banner.jpg" />
+            <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
+            <input id="annImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../news.png" />
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="addAnnouncement()" data-t="publishBtn">Publish</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="addAnnouncement()" data-t="publishNewsBtn">News တင်မည်</button>
         </div>
 
         <div class="card">
-          <div class="card-title" data-t="imgGuideTitle">Customer ဘက်မှာ ပုံအမှန်ထွက်ရန် လမ်းညွှန်</div>
-          <ul class="guide-list">
-            <li data-t="guide1">https:// ဖြင့် စပြီး ပုံဖိုင်ကို တိုက်ရိုက်ညွှန်းသော direct image URL (.jpg, .png, .webp) ကိုသာ ထည့်ပါ။</li>
-            <li data-t="guide2">Google Drive မှ /view page link အစား ပုံကို တိုက်ရိုက်မြင်ရသော link ကို သုံးပါ။</li>
-            <li data-t="guide3">Link ရှေ့နောက် space မထားပါနဲ့။ ပုံမပါဘဲ တင်လိုပါက အကွက်ကို လွတ်ထားနိုင်ပါသည်။</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="card-title" data-t="publishedListTitle">Published Notices</div>
+          <div class="card-title" data-t="publishedListTitle">တင်ထားသော News များ</div>
           <div id="annList"></div>
+        </div>
+
+        <!-- D. Customer Inbox Notices Only -->
+        <div class="card">
+          <div class="card-title" data-t="inboxSectionTitle">Customer Inbox စာသီးသန့်</div>
+          <div class="field">
+            <label class="label" data-t="titleLbl">Inbox ခေါင်းစဉ်</label>
+            <input id="inboxTitleInp" type="text" class="ctrl" placeholder="ငွေဖြည့် / Order သတိပေးချက်" />
+          </div>
+          <div class="field">
+            <label class="label" data-t="descLbl">Inbox စာကိုယ်</label>
+            <textarea id="inboxBodyInp" rows="2" class="ctrl" style="resize:none;"></textarea>
+          </div>
+          <button type="button" class="btn btn-ok btn-block" onclick="sendInboxItem()" data-t="sendInboxBtn">Inbox သို့ ပို့မည်</button>
+          <div id="inboxItemsList" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- E. Clear & Practical Image Upload Guide -->
+        <div class="card">
+          <div class="card-title" data-t="imgGuideTitle">GitHub မှ ပုံတင်ပြီး Link ယူနည်း (အပြည့်အစုံ)</div>
+          <ul class="guide-list">
+            <li data-t="guide1">GitHub Repo ထဲ ဝင်ပြီး <strong>Add file &gt; Upload files</strong> နှိပ်၍ ပုံဖိုင်တင်ပါ (ဖိုင်နာမည်ကို <code>banner.png</code> လို extension တစ်ခုတည်း ထားပါ)။</li>
+            <li data-t="guide2">Commit changes နှိပ်ပြီးနောက် တင်ထားသော ပုံကို ဖွင့်ပါ။ <code>/blob/main/...</code> link အစား <strong>Raw</strong> ခလုတ်ကို နှိပ်ပြီးရလာသော <code>https://raw.githubusercontent.com/...</code> link ကို ကူးပါ။</li>
+            <li data-t="guide3">Repo ကို <strong>Public</strong> ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စသော direct link ကိုသာ အသုံးပြုပါ။</li>
+          </ul>
         </div>
       </section>
 
-      <!-- 3. POPUP & DISCOUNT TAB -->
+      <!-- 3. SEPARATE POPUP & DISCOUNT TAB -->
       <section id="panel-promo" class="panel">
+        <!-- Popup Dedicated Section -->
         <div class="card">
-          <div class="card-title" data-t="liveStatusTitle">လက်ရှိ ဖွင့်ထားသော Discount & Popup အခြေအနေ</div>
-          <div id="promoLiveStatus" class="status-box"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title" data-t="discTitle">Discount</div>
-          <div class="row-2">
-            <div class="field">
-              <label class="label" data-t="pctLbl">Percent (%)</label>
-              <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" />
-            </div>
-            <div class="field">
-              <label class="label" data-t="amtLbl">Amount (MMK)</label>
-              <input id="discAmt" type="number" class="ctrl" min="0" value="0" />
-            </div>
-          </div>
-          <button type="button" class="btn btn-ok btn-block" onclick="saveDiscount()" data-t="saveBtn">Save</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title" data-t="popTitle">Popup</div>
+          <div class="card-title" data-t="popTitle">Popup သီးသန့်</div>
+          <div id="popupLiveBox" class="status-box"></div>
           <div class="field">
             <label class="label" data-t="tagLbl">Tag</label>
-            <input id="popTag" type="text" class="ctrl" placeholder="MAINTENANCE" />
+            <input id="popTag" type="text" class="ctrl" placeholder="POPUP" />
           </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
@@ -626,20 +653,37 @@
             <textarea id="popDesc" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
           <div class="field">
-            <label class="label" data-t="imgUrlLbl">Image URL (ပုံ Link)</label>
-            <input id="popImg" type="url" class="ctrl" placeholder="https://example.com/popup.jpg" />
+            <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
+            <input id="popImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../popup.png" />
           </div>
           <div class="row-2">
-            <button type="button" class="btn btn-primary" onclick="savePopup(true)" data-t="enableBtn">Enable</button>
-            <button type="button" class="btn btn-sec" onclick="savePopup(false)" data-t="disableBtn">Disable</button>
+            <button type="button" class="btn btn-primary" onclick="savePopup(true)" data-t="enableBtn">ဖွင့်မည်</button>
+            <button type="button" class="btn btn-sec" onclick="savePopup(false)" data-t="disableBtn">ပိတ်မည်</button>
           </div>
+        </div>
+
+        <!-- Discount Dedicated Section -->
+        <div class="card">
+          <div class="card-title" data-t="discTitle">Discount သီးသန့်</div>
+          <div id="discountLiveBox" class="status-box"></div>
+          <div class="row-2">
+            <div class="field">
+              <label class="label" data-t="pctLbl">ရာခိုင်နှုန်း (%)</label>
+              <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" />
+            </div>
+            <div class="field">
+              <label class="label" data-t="amtLbl">ငွေပမာဏ (MMK)</label>
+              <input id="discAmt" type="number" class="ctrl" min="0" value="0" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-ok btn-block" onclick="saveDiscount()" data-t="saveBtn">သိမ်းမည်</button>
         </div>
       </section>
 
-      <!-- 4. GIVEAWAY TAB -->
+      <!-- 4. GIVEAWAY DEDICATED TAB -->
       <section id="panel-giveaway" class="panel">
         <div class="card">
-          <div class="card-title" data-t="gaCreateTitle">Giveaway</div>
+          <div class="card-title" data-t="gaCreateTitle">Giveaway သီးသန့်</div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
             <input id="gaTitle" type="text" class="ctrl" />
@@ -649,14 +693,14 @@
             <textarea id="gaDetail" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
           <div class="field">
-            <label class="label" data-t="imgUrlLbl">Image URL (ပုံ Link)</label>
-            <input id="gaImg" type="url" class="ctrl" placeholder="https://example.com/giveaway.jpg" />
+            <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
+            <input id="gaImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../giveaway.png" />
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="addGiveaway()" data-t="publishBtn">Publish</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="addGiveaway()" data-t="publishBtn">Giveaway တင်မည်</button>
         </div>
 
         <div class="card">
-          <div class="card-title" data-t="gaActiveTitle">Active Giveaways</div>
+          <div class="card-title" data-t="gaActiveTitle">တင်ထားသော Giveaway များ</div>
           <div id="gaList"></div>
         </div>
       </section>
@@ -736,25 +780,31 @@
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
-        inboxPostTitle: "ငွေဖြည့်မှု & Server Maintenance ပို့ရန်",
+        tickerSectionTitle: "Top Banner ပြေးစာ (Customer Home)",
+        tickerTextLbl: "ပြေးနေမည့် စာသား",
+        bannerSectionTitle: "Banner ပုံ သီးသန့် (Top Banner အောက်)",
+        bannerImgLbl: "Banner ပုံ Link (Image URL)",
+        newsSectionTitle: "News / ကြေညာချက် သီးသန့်",
+        publishNewsBtn: "News တင်မည်",
+        inboxSectionTitle: "Customer Inbox စာသီးသန့်",
+        sendInboxBtn: "Inbox သို့ ပို့မည်",
         tagLbl: "အမျိုးအစား (Tag)",
         titleLbl: "ခေါင်းစဉ်",
         descLbl: "အသေးစိတ်",
         imgUrlLbl: "ပုံ Link (Image URL)",
-        publishBtn: "တင်မည်",
-        imgGuideTitle: "Customer ဘက်မှာ ပုံအမှန်ထွက်ရန် လမ်းညွှန်",
-        guide1: "https:// ဖြင့် စပြီး ပုံဖိုင်ကို တိုက်ရိုက်ညွှန်းသော direct image URL (.jpg, .png, .webp) ကိုသာ ထည့်ပါ။",
-        guide2: "Google Drive မှ /view page link အစား ပုံကို တိုက်ရိုက်မြင်ရသော link ကို သုံးပါ။",
-        guide3: "Link ရှေ့နောက် space မထားပါနဲ့။ ပုံမပါဘဲ တင်လိုပါက အကွက်ကို လွတ်ထားနိုင်ပါသည်။",
-        publishedListTitle: "တင်ထားသော စာများ",
-        liveStatusTitle: "လက်ရှိ ဖွင့်ထားသော Discount & Popup အခြေအနေ",
-        discTitle: "လျှော့ဈေး (Discount)",
+        publishBtn: "Giveaway တင်မည်",
+        imgGuideTitle: "GitHub မှ ပုံတင်ပြီး Link ယူနည်း (အပြည့်အစုံ)",
+        guide1: "GitHub Repo ထဲ ဝင်ပြီး Add file > Upload files နှိပ်၍ ပုံဖိုင်တင်ပါ (ဖိုင်နာမည်ကို banner.png လို extension တစ်ခုတည်း ထားပါ)။",
+        guide2: "Commit changes နှိပ်ပြီးနောက် တင်ထားသော ပုံကို ဖွင့်ပါ။ /blob/main/... link အစား Raw ခလုတ်ကို နှိပ်ပြီးရလာသော https://raw.githubusercontent.com/... link ကို ကူးပါ။",
+        guide3: "Repo ကို Public ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ https:// ဖြင့် စသော direct link ကိုသာ အသုံးပြုပါ။",
+        publishedListTitle: "တင်ထားသော News များ",
+        discTitle: "Discount သီးသန့်",
         pctLbl: "ရာခိုင်နှုန်း (%)",
         amtLbl: "ငွေပမာဏ (MMK)",
-        popTitle: "အဖွင့် Popup ကြေညာချက်",
+        popTitle: "Popup သီးသန့်",
         enableBtn: "ဖွင့်မည်",
         disableBtn: "ပိတ်မည်",
-        gaCreateTitle: "Giveaway အသစ်တင်ရန်",
+        gaCreateTitle: "Giveaway သီးသန့်",
         gaActiveTitle: "တင်ထားသော Giveaway များ",
         custLbl: "ဝယ်ယူသူ (Customer)",
         saveBtn: "သိမ်းမည်",
@@ -799,25 +849,31 @@
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
-        inboxPostTitle: "Post Top-Up & Server Maintenance",
+        tickerSectionTitle: "Top Banner Ticker Text (Customer Home)",
+        tickerTextLbl: "Scrolling Ticker Text",
+        bannerSectionTitle: "Banner Image Only (Below Top Banner)",
+        bannerImgLbl: "Banner Image URL",
+        newsSectionTitle: "News / Announcements Only",
+        publishNewsBtn: "Publish News",
+        inboxSectionTitle: "Customer Inbox Only",
+        sendInboxBtn: "Send to Inbox",
         tagLbl: "Tag",
         titleLbl: "Title",
         descLbl: "Description",
         imgUrlLbl: "Image URL",
-        publishBtn: "Publish",
-        imgGuideTitle: "Image Guidelines for Customer View",
-        guide1: "Use a direct image URL starting with https:// pointing directly to an image (.jpg, .png, .webp).",
-        guide2: "Avoid Google Drive /view page links; use a direct image link instead.",
-        guide3: "Do not leave leading/trailing spaces. Leave blank if no image is needed.",
-        publishedListTitle: "Published Notices",
-        liveStatusTitle: "Current Discount & Popup Status",
-        discTitle: "Discount",
+        publishBtn: "Publish Giveaway",
+        imgGuideTitle: "GitHub Image Upload & Direct Link Guide",
+        guide1: "Open your GitHub repo, tap Add file > Upload files, and upload your image with a single extension like banner.png.",
+        guide2: "After Commit changes, open the image and tap Raw (avoid /blob/main/ page URLs) to copy the https://raw.githubusercontent.com/... direct link.",
+        guide3: "Keep the repo Public, remove leading/trailing spaces, and use a direct https:// image URL.",
+        publishedListTitle: "Published News",
+        discTitle: "Discount Only",
         pctLbl: "Percent (%)",
         amtLbl: "Amount (MMK)",
-        popTitle: "Entry Popup",
+        popTitle: "Popup Only",
         enableBtn: "Enable",
         disableBtn: "Disable",
-        gaCreateTitle: "Create Giveaway",
+        gaCreateTitle: "Giveaway Only",
         gaActiveTitle: "Active Giveaways",
         custLbl: "Customer",
         saveBtn: "Save",
@@ -864,6 +920,8 @@
     let firstChatLoad = true;
     let currentDiscount = { percent: 0, amount: 0 };
     let currentPopup = { active: false, tag: "", title: "", description: "", imageUrl: "" };
+    let currentTicker = { active: false, text: "" };
+    let currentBanner = { active: false, imageUrl: "" };
 
     function isAllowedAdmin(user) {
       const email = String(user?.email || "").trim().toLowerCase();
@@ -958,31 +1016,57 @@
       } catch (_) {}
     }
 
-    function renderPromoLiveStatus() {
-      const box = document.getElementById("promoLiveStatus");
+    function renderTickerStatus() {
+      const box = document.getElementById("tickerLiveBox");
+      if (!box) return;
+      const on = Boolean(currentTicker?.active);
+      box.innerHTML = `
+        <div class="status-line">
+          <span><strong>${esc(currentTicker?.text || "-")}</strong></span>
+          <span class="badge ${on ? "b-done" : "b-reject"}">${on ? "ON" : "OFF"}</span>
+        </div>
+      `;
+    }
+
+    function renderBannerStatus() {
+      const box = document.getElementById("bannerLiveBox");
+      if (!box) return;
+      const on = Boolean(currentBanner?.active);
+      const url = currentBanner?.imageUrl || "";
+      box.innerHTML = `
+        <div class="status-line">
+          <span><strong>Banner:</strong> ${esc(url || "-")}</span>
+          <span class="badge ${on ? "b-done" : "b-reject"}">${on ? "ON" : "OFF"}</span>
+        </div>
+        ${url ? `<img class="preview-thumb" src="${escAttr(url)}" alt="" />` : ""}
+      `;
+    }
+
+    function renderPopupStatus() {
+      const box = document.getElementById("popupLiveBox");
+      if (!box) return;
+      const popActive = Boolean(currentPopup?.active);
+      box.innerHTML = `
+        <div class="status-line">
+          <span><strong>${esc(currentPopup?.title || currentPopup?.tag || "-")}</strong></span>
+          <span class="badge ${popActive ? "b-done" : "b-reject"}">${popActive ? "ON" : "OFF"}</span>
+        </div>
+        ${currentPopup?.description ? `<div class="muted" style="margin-top:4px;">${esc(currentPopup.description)}</div>` : ""}
+        ${currentPopup?.imageUrl ? `<img class="preview-thumb" src="${escAttr(currentPopup.imageUrl)}" alt="" />` : ""}
+      `;
+    }
+
+    function renderDiscountStatus() {
+      const box = document.getElementById("discountLiveBox");
       if (!box) return;
       const pct = Number(currentDiscount?.percent || 0);
       const amt = Number(currentDiscount?.amount || 0);
-      const popActive = Boolean(currentPopup?.active);
-
-      const discLabel = lang === "my"
-        ? `လျှော့ဈေး: ${pct}% / ${amt.toLocaleString()} MMK`
-        : `Discount: ${pct}% / ${amt.toLocaleString()} MMK`;
-      const popStatusText = popActive
-        ? (lang === "my" ? "ဖွင့်ထားသည် (ON)" : "Enabled (ON)")
-        : (lang === "my" ? "ပိတ်ထားသည် (OFF)" : "Disabled (OFF)");
-      const popBadgeCls = popActive ? "b-done" : "b-reject";
-
+      const active = pct > 0 || amt > 0;
       box.innerHTML = `
         <div class="status-line">
-          <span><strong>${esc(discLabel)}</strong></span>
-          <span class="badge ${(pct > 0 || amt > 0) ? "b-done" : "b-pending"}">${(pct > 0 || amt > 0) ? "ACTIVE" : "NONE"}</span>
+          <span><strong>${pct}% / ${amt.toLocaleString()} MMK</strong></span>
+          <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "ACTIVE" : "NONE"}</span>
         </div>
-        <div class="status-line" style="margin-top:4px;">
-          <span><strong>Popup:</strong> ${esc(currentPopup?.title || currentPopup?.tag || "-")}</span>
-          <span class="badge ${popBadgeCls}">${esc(popStatusText)}</span>
-        </div>
-        ${currentPopup?.description ? `<div class="muted" style="margin-top:4px;">${esc(currentPopup.description)}</div>` : ""}
       `;
     }
 
@@ -990,7 +1074,7 @@
       document.documentElement.setAttribute("lang", lang);
       document.querySelectorAll("[data-t]").forEach(el => {
         const k = el.getAttribute("data-t");
-        if (TXT[lang]?.[k]) el.textContent = TXT[lang][k];
+        if (TXT[lang]?.[k]) el.innerHTML = TXT[lang][k];
       });
       const chatInp = document.getElementById("chatInput");
       if (chatInp) chatInp.placeholder = t("chatPh");
@@ -999,7 +1083,10 @@
       renderSearchQuickMatches();
       renderOrdersView();
       recomputeProfitAndUsers();
-      renderPromoLiveStatus();
+      renderTickerStatus();
+      renderBannerStatus();
+      renderPopupStatus();
+      renderDiscountStatus();
       rebuildChatThreadDropdown();
     }
 
@@ -1222,23 +1309,29 @@
         if (!r.ok) return;
         const lines = (await r.text()).split(/\r?\n/).filter(x => x.trim());
         if (lines.length < 2) return;
-        const headers = parseCsvLine(lines[0]).map(x => x.toLowerCase());
+        const headers = parseCsvLine(lines[0]).map(x => String(x || "").trim().toLowerCase());
 
-        let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item") || x.includes("title"));
-        let cIdx = headers.findIndex(x => x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
+        let pIdx = headers.findIndex(x =>
+          x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title")
+        );
+        const cIdx = headers.findIndex(x =>
+          x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း")
+        );
 
-        if (cIdx < 0) {
-          cIdx = headers.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("ဈေး"));
-        }
         if (pIdx < 0) pIdx = 0;
-        if (cIdx < 0) return;
+        if (cIdx < 0) {
+          sheetCostMap = new Map();
+          recomputeProfitAndUsers();
+          return;
+        }
 
         const map = new Map();
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
-          const rawName = (cols[pIdx] || "").trim();
-          const costVal = Number(String(cols[cIdx] || "0").replace(/[^0-9.]/g, "")) || 0;
-          if (!rawName || costVal <= 0) continue;
+          const rawName = String(cols[pIdx] || "").trim();
+          const rawCostStr = String(cols[cIdx] || "").replace(/[^0-9.]/g, "");
+          const costVal = rawCostStr ? Number(rawCostStr) : 0;
+          if (!rawName || !Number.isFinite(costVal) || costVal <= 0) continue;
           map.set(rawName.toLowerCase(), costVal);
           const norm = normalizePkgKey(rawName);
           if (norm) map.set(norm, costVal);
@@ -1250,7 +1343,7 @@
 
     function lookupCostForName(nameStr) {
       const low = String(nameStr || "").trim().toLowerCase();
-      if (!low) return 0;
+      if (!low || !sheetCostMap || sheetCostMap.size === 0) return 0;
       if (sheetCostMap.has(low)) return sheetCostMap.get(low);
       const norm = normalizePkgKey(low);
       if (norm && sheetCostMap.has(norm)) return sheetCostMap.get(norm);
@@ -1491,7 +1584,6 @@
           rejectReason: reason,
           rejectedAt: Date.now()
         });
-
         openRejectOrderId = null;
         orderFilter = "reject";
         document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
@@ -1598,27 +1690,44 @@
       }
     });
 
-    onValue(ref(db, "discount"), snap => {
-      currentDiscount = snap.val() || { percent: 0, amount: 0 };
-      const pctEl = document.getElementById("discPct");
-      const amtEl = document.getElementById("discAmt");
-      if (pctEl && document.activeElement !== pctEl) pctEl.value = currentDiscount.percent ?? 0;
-      if (amtEl && document.activeElement !== amtEl) amtEl.value = currentDiscount.amount ?? 0;
-      renderPromoLiveStatus();
+    // Dedicated Ticker listener
+    onValue(ref(db, "ticker"), snap => {
+      currentTicker = snap.val() || { active: false, text: "" };
+      const inp = document.getElementById("tickerTextInp");
+      if (inp && document.activeElement !== inp) inp.value = currentTicker.text || "";
+      renderTickerStatus();
     });
 
-    onValue(ref(db, "popup"), snap => {
-      currentPopup = snap.val() || { active: false, tag: "", title: "", description: "", imageUrl: "" };
-      renderPromoLiveStatus();
+    window.saveTicker = async function(active) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const text = document.getElementById("tickerTextInp")?.value.trim() || "";
+      await set(ref(db, "ticker"), { active: Boolean(active), text, updatedAt: Date.now() });
+      showToast("✓");
+    };
+
+    // Dedicated Home Banner Image listener
+    onValue(ref(db, "banner"), snap => {
+      currentBanner = snap.val() || { active: false, imageUrl: "" };
+      const inp = document.getElementById("bannerImgInp");
+      if (inp && document.activeElement !== inp) inp.value = currentBanner.imageUrl || "";
+      renderBannerStatus();
     });
 
+    window.saveHomeBanner = async function(active) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const imageUrl = document.getElementById("bannerImgInp")?.value.trim() || "";
+      await set(ref(db, "banner"), { active: Boolean(active), imageUrl, updatedAt: Date.now() });
+      showToast("✓");
+    };
+
+    // Dedicated News / Announcements
     window.addAnnouncement = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const tag = document.getElementById("annTag").value.trim() || "Notice";
+      const tag = document.getElementById("annTag").value.trim() || "NEWS";
       const title = document.getElementById("annTitle").value.trim();
       const description = document.getElementById("annDesc").value.trim();
       const imageUrl = document.getElementById("annImg").value.trim();
-      if (!title && !description) return;
+      if (!title && !description && !imageUrl) return;
       await push(ref(db, "announcements"), { tag, title, description, imageUrl, createdAt: Date.now() });
       document.getElementById("annTitle").value = "";
       document.getElementById("annDesc").value = "";
@@ -1640,7 +1749,7 @@
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
-              <span class="badge b-done">${esc(it.tag || "Notice")}</span>
+              <span class="badge b-done">${esc(it.tag || "NEWS")}</span>
               <div style="font-weight:700; margin-top:4px;">${esc(it.title || "")}</div>
               <div class="order-sub">${esc(it.description || "")}</div>
             </div>
@@ -1649,6 +1758,56 @@
           ${it.imageUrl ? `<img class="preview-thumb" src="${escAttr(it.imageUrl)}" alt="" />` : ""}
         </div>
       `).join("");
+    });
+
+    // Dedicated Customer Inbox Items
+    window.sendInboxItem = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const title = document.getElementById("inboxTitleInp")?.value.trim() || "";
+      const body = document.getElementById("inboxBodyInp")?.value.trim() || "";
+      if (!title && !body) return;
+      await push(ref(db, "inboxNotices"), { title, body, createdAt: Date.now() });
+      document.getElementById("inboxTitleInp").value = "";
+      document.getElementById("inboxBodyInp").value = "";
+      showToast("✓");
+    };
+
+    window.delInboxItem = async function(id) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      await remove(ref(db, `inboxNotices/${id}`));
+    };
+
+    onValue(ref(db, "inboxNotices"), snap => {
+      const v = snap.val() || {};
+      const items = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const box = document.getElementById("inboxItemsList");
+      if (!box) return;
+      box.innerHTML = items.map(it => `
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div style="font-weight:700;">${esc(it.title || "Inbox")}</div>
+              <div class="order-sub">${esc(it.body || "")}</div>
+            </div>
+            <button type="button" class="btn btn-bad btn-sm" onclick="delInboxItem('${escAttr(it.id)}')">${esc(t("delBtn"))}</button>
+          </div>
+        </div>
+      `).join("");
+    });
+
+    // Dedicated Discount & Popup listeners
+    onValue(ref(db, "discount"), snap => {
+      currentDiscount = snap.val() || { percent: 0, amount: 0 };
+      const pctEl = document.getElementById("discPct");
+      const amtEl = document.getElementById("discAmt");
+      if (pctEl && document.activeElement !== pctEl) pctEl.value = currentDiscount.percent ?? 0;
+      if (amtEl && document.activeElement !== amtEl) amtEl.value = currentDiscount.amount ?? 0;
+      renderDiscountStatus();
+    });
+
+    onValue(ref(db, "popup"), snap => {
+      currentPopup = snap.val() || { active: false, tag: "", title: "", description: "", imageUrl: "" };
+      renderPopupStatus();
     });
 
     window.saveDiscount = async function() {
@@ -1661,7 +1820,7 @@
 
     window.savePopup = async function(active) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const tag = document.getElementById("popTag").value.trim() || "UPDATE";
+      const tag = document.getElementById("popTag").value.trim() || "POPUP";
       const title = document.getElementById("popTitle").value.trim();
       const description = document.getElementById("popDesc").value.trim();
       const imageUrl = document.getElementById("popImg").value.trim();
