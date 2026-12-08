@@ -347,6 +347,15 @@
       border-top: 1px dashed var(--border);
     }
 
+    .quick-reply-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
     .confirm-action-box {
       display: none;
       margin-top: 9px;
@@ -405,6 +414,7 @@
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+    .stock-add-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
 
     .btn {
       border: none;
@@ -453,12 +463,11 @@
     .chat-send-row { display: flex; gap: 8px; align-items: center; }
     .chat-send-btn { min-width: 76px; height: 40px; flex-shrink: 0; }
 
-    /* Ban Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 110;
-      background: rgba(4, 7, 17, 0.72);
+      background: rgba(4, 7, 17, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -467,11 +476,22 @@
     .modal-backdrop.show { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 14px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .slip-zoom-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      display: block;
     }
 
     .toast {
@@ -487,7 +507,7 @@
       font-size: 11.5px;
       line-height: 1.45;
       font-weight: 700;
-      z-index: 95;
+      z-index: 120;
       display: none;
       max-width: 92%;
       text-align: center;
@@ -523,6 +543,17 @@
         <button type="button" class="btn btn-bad btn-sm" onclick="confirmBanUser()" data-t="confirmBanBtn">Confirm Ban</button>
         <button type="button" class="btn btn-sec btn-sm" onclick="closeBanModal()" data-t="cancelBtn">Cancel</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Slip Zoom Modal -->
+  <div id="slipModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-head-flex" style="margin-bottom:8px;">
+        <div class="card-title" data-t="slipPreviewTitle">Payment Slip Preview</div>
+        <button type="button" class="btn btn-sec btn-xs" onclick="closeSlipModal()">✕</button>
+      </div>
+      <img id="slipPreviewImg" class="slip-zoom-img" src="" alt="Payment Slip" />
     </div>
   </div>
 
@@ -684,7 +715,7 @@
         </div>
       </section>
 
-      <!-- 3. POPUP ONLY & DISCOUNT ONLY -->
+      <!-- 3. POPUP ONLY, DISCOUNT ONLY & OUT-OF-STOCK PACKAGES -->
       <section id="panel-promo" class="panel">
         <div class="card">
           <div class="card-head-flex">
@@ -729,6 +760,18 @@
             <button type="button" class="btn btn-ok" onclick="saveDiscount()" data-t="saveBtn">Save Discount</button>
             <button type="button" class="btn btn-sec" onclick="clearDiscount()" data-t="resetZeroBtn">Reset to 0</button>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-flex">
+            <div class="card-title" data-t="stockTitle">Out-of-Stock Packages</div>
+            <span id="stockCountBadge" class="badge b-pending">0</span>
+          </div>
+          <div class="stock-add-row">
+            <input id="oosPkgInp" type="text" class="ctrl" style="flex:1;" placeholder="e.g. 86 Diamonds / 60 UC" />
+            <button type="button" class="btn btn-warn btn-sm" onclick="addOutOfStockPkg()" data-t="markOosBtn">Mark OOS</button>
+          </div>
+          <div id="oosPkgList"></div>
         </div>
       </section>
 
@@ -833,6 +876,19 @@
       en: ["Unpaid / Fake Orders", "Abusive or Disruptive Chat", "Repeated Spam / Abuse"]
     };
 
+    const QUICK_CHAT_TEMPLATES = {
+      my: [
+        { label: "Top-up ပြီးပါပြီ", msg: "Top-up ထည့်ပေးပြီးပါပြီခင်ဗျာ။ Game ထဲ ဝင်စစ်ကြည့်ပေးပါဦး။" },
+        { label: "Slip ပြန်ပို့ပါ", msg: "ငွေလွှဲ Slip ကို ကြည်လင်စွာ သို့မဟုတ် Transaction Ref နှင့်တကွ ပြန်ပို့ပေးပါခင်ဗျာ။" },
+        { label: "ID / Server စစ်ပါ", msg: "Player ID နဲ့ Server ID ကို သေချာပြန်စစ်ပြီး အတည်ပြုပေးပါခင်ဗျာ။" }
+      ],
+      en: [
+        { label: "Top-Up Sent", msg: "Your top-up has been completed. Please check your in-game balance." },
+        { label: "Resend Slip", msg: "Please resend a clear payment slip or transaction reference." },
+        { label: "Check ID/Server", msg: "Please double-check your Player ID and Server ID." }
+      ]
+    };
+
     const TXT = {
       my: {
         loginTitle: "Admin Portal ဝင်ရောက်ရန်",
@@ -878,6 +934,10 @@
         discTitle: "Store Discount သတ်မှတ်ချက်",
         pctLbl: "လျှော့ဈေး (%)",
         amtLbl: "လျှော့ဈေး (MMK)",
+        stockTitle: "Out-of-Stock Package များ",
+        markOosBtn: "OOS သတ်မှတ်မည်",
+        oosAddedToast: "Out-of-Stock Package စာရင်းထဲ ထည့်ပြီးပါပြီ။",
+        oosRemovedToast: "Package ကို ပြန်ဖွင့်ပေးပြီးပါပြီ။",
         popTitle: "Promotional Popup",
         gaCreateTitle: "Giveaway Campaign",
         gaActiveTitle: "စီစဉ်ထားသော Giveaway များ",
@@ -893,6 +953,10 @@
         banModalTitle: "Customer Account Ban လုပ်ရန်",
         banReasonLbl: "Ban လုပ်ရသည့် အကြောင်းပြချက်",
         confirmBanBtn: "Ban အတည်ပြုမည်",
+        slipPreviewTitle: "Payment Slip ကြည့်ရန်",
+        viewSlipBtn: "ကြည့်မည်",
+        quickReplySentToast: "Quick Reply ကို Customer Chat ထဲ ပို့ပြီးပါပြီ။",
+        noThreadQuickErr: "ဤ Order အတွက် Chat Thread မရှိသေးပါ။",
         userBannedToast: "Customer account ကို Ban လုပ်ပြီးပါပြီ။",
         userUnbannedToast: "Customer account ၏ Ban ကို ပြန်လည်ဖြေလျှော့ပြီးပါပြီ။",
         noUidBanErr: "ဤ Account အတွက် UID မတွေ့ရှိပါ (Guest သို့မဟုတ် UID မပါပါ)။",
@@ -976,6 +1040,10 @@
         discTitle: "Store Discount",
         pctLbl: "Discount (%)",
         amtLbl: "Discount (MMK)",
+        stockTitle: "Out-of-Stock Packages",
+        markOosBtn: "Mark OOS",
+        oosAddedToast: "Added package to Out-of-Stock list.",
+        oosRemovedToast: "Package is back in stock.",
         popTitle: "Promotional Popup",
         gaCreateTitle: "Giveaway Campaign",
         gaActiveTitle: "Scheduled Giveaways",
@@ -991,6 +1059,10 @@
         banModalTitle: "Ban Customer Account",
         banReasonLbl: "Ban Reason",
         confirmBanBtn: "Confirm Ban",
+        slipPreviewTitle: "Payment Slip Preview",
+        viewSlipBtn: "View Slip",
+        quickReplySentToast: "Quick reply sent to customer chat.",
+        noThreadQuickErr: "No chat thread found for this order.",
         userBannedToast: "Customer account has been banned.",
         userUnbannedToast: "Customer ban has been lifted.",
         noUidBanErr: "No UID found for this user (guest or unlinked account).",
@@ -1058,6 +1130,7 @@
     let inboxItemsList = [];
     let tickerPosts = [];
     let giveawaysList = [];
+    let oosPackagesList = [];
 
     function isAllowedAdmin(user) {
       const email = String(user?.email || "").trim().toLowerCase();
@@ -1108,6 +1181,91 @@
     window.dismissNotiBanner = function() {
       document.getElementById("notiBanner")?.classList.remove("show");
     };
+
+    // Slip Preview Modal
+    window.openSlipModal = function(url) {
+      if (!url) return;
+      const img = document.getElementById("slipPreviewImg");
+      if (img) img.src = url;
+      document.getElementById("slipModal")?.classList.add("show");
+    };
+
+    window.closeSlipModal = function() {
+      document.getElementById("slipModal")?.classList.remove("show");
+      const img = document.getElementById("slipPreviewImg");
+      if (img) img.src = "";
+    };
+
+    // Order Quick Reply to Customer Chat
+    window.sendOrderQuickReply = async function(orderId, tplIdx) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const o = allOrders.find(x => x.orderId === orderId);
+      const list = QUICK_CHAT_TEMPLATES[lang] || QUICK_CHAT_TEMPLATES.my;
+      const tpl = list[tplIdx];
+      if (!o || !tpl) return;
+      const tid = o.userUid || "guest_thread";
+      try {
+        await push(ref(db, `chats/${tid}`), {
+          sender: "admin",
+          text: `#${o.orderId}: ${tpl.msg}`,
+          createdAt: Date.now()
+        });
+        showToast(`${t("quickReplySentToast")} (${tpl.label})`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    // Out-of-Stock Packages
+    function renderOosPackagesList() {
+      const badge = document.getElementById("stockCountBadge");
+      if (badge) badge.textContent = String(oosPackagesList.length);
+      const box = document.getElementById("oosPkgList");
+      if (!box) return;
+      if (!oosPackagesList.length) {
+        box.innerHTML = `<div class="muted">${lang === "my" ? "Out-of-Stock သတ်မှတ်ထားသော Package မရှိပါ။" : "No packages marked out of stock."}</div>`;
+        return;
+      }
+      box.innerHTML = oosPackagesList.map(p => `
+        <div class="synced-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="synced-title">${esc(p.name || p.id)}</div>
+            <button type="button" class="btn btn-ok btn-xs" onclick="removeOutOfStockPkg('${escAttr(p.id)}')">${lang === "my" ? "ပြန်ဖွင့်မည်" : "In Stock"}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.addOutOfStockPkg = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const inp = document.getElementById("oosPkgInp");
+      const name = inp?.value.trim() || "";
+      if (!name) return showToast(t("emptyInputErr"));
+      try {
+        const pRef = push(ref(db, "outOfStockPackages"));
+        await set(pRef, { name, active: true, createdAt: Date.now() });
+        inp.value = "";
+        pushNotification(t("oosAddedToast"));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.removeOutOfStockPkg = async function(id) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      try {
+        await remove(ref(db, `outOfStockPackages/${id}`));
+        pushNotification(t("oosRemovedToast"));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    onValue(ref(db, "outOfStockPackages"), snap => {
+      const v = snap.val() || {};
+      oosPackagesList = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderOosPackagesList();
+    });
 
     // Ban System
     function renderBanQuickReasons() {
@@ -1420,6 +1578,7 @@
       renderInboxList();
       renderPopupList();
       renderDiscountStatus();
+      renderOosPackagesList();
       renderGiveawayList();
       renderBannedUsersList();
       renderBanQuickReasons();
@@ -1728,6 +1887,7 @@
       }
 
       const presets = QUICK_REJECT_REASONS[lang] || QUICK_REJECT_REASONS.my;
+      const quickTpls = QUICK_CHAT_TEMPLATES[lang] || QUICK_CHAT_TEMPLATES.my;
 
       box.innerHTML = filtered.map(o => {
         const done = isDoneOrder(o.status);
@@ -1745,6 +1905,10 @@
 
         const quickButtonsHtml = presets.map(rText =>
           `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`
+        ).join("");
+
+        const quickReplyHtml = quickTpls.map((qt, idx) =>
+          `<button type="button" class="btn btn-sec btn-xs" onclick="sendOrderQuickReply('${escAttr(o.orderId)}', ${idx})">${esc(qt.label)}</button>`
         ).join("");
 
         return `
@@ -1783,8 +1947,10 @@
 
               <div class="detail-actions">
                 <button type="button" class="btn btn-primary btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
-                ${o.slipUrl ? `<a href="${escAttr(o.slipUrl)}" target="_blank" rel="noopener" class="btn btn-sec btn-xs">View Slip</a>` : ""}
+                ${o.slipUrl ? `<button type="button" class="btn btn-sec btn-xs" onclick="openSlipModal('${escAttr(o.slipUrl)}')">${esc(t("viewSlipBtn"))}</button>` : ""}
               </div>
+
+              <div class="quick-reply-row">${quickReplyHtml}</div>
             </div>
 
             <div class="row-3">
@@ -1853,7 +2019,7 @@
     async function markOrderPending(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
-        await update(ref(db, `orders/${orderId}`), { status: "Pending", rejectReason: "" });
+        await update(ref(db, `orders/${orderId}`), { status: "Pending", rejectReason: "", doneAt: 0, refundedAt: Date.now() });
         openRejectOrderId = null;
         orderFilter = "pending";
         document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "pending"));
@@ -1879,7 +2045,7 @@
       const inp = document.getElementById(`rejectInput-${orderId}`);
       const reason = inp?.value.trim() || (lang === "my" ? "အချက်အလက် မကိုက်ညီပါ။" : "Order details could not be verified.");
       try {
-        await update(ref(db, `orders/${orderId}`), { status: "Reject", rejectReason: reason, rejectedAt: Date.now() });
+        await update(ref(db, `orders/${orderId}`), { status: "Reject", rejectReason: reason, doneAt: 0, rejectedAt: Date.now() });
         openRejectOrderId = null;
         orderFilter = "reject";
         document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
