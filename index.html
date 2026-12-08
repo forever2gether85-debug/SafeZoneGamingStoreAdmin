@@ -258,6 +258,14 @@
       gap: 6px;
       padding: 2px 0;
     }
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
 
     .reject-box {
       display: none;
@@ -268,6 +276,29 @@
       border: 1px solid rgba(244, 63, 94, 0.4);
     }
     .reject-box.show { display: block; }
+
+    .quick-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .status-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 0;
+    }
 
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; line-height: 1.4; font-weight: 700; white-space: nowrap; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
@@ -459,7 +490,6 @@
             />
           </div>
 
-          <!-- Pending / Reject / Done only -->
           <div class="filter-row">
             <button type="button" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
             <button type="button" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')" data-t="fltReject">Reject</button>
@@ -510,6 +540,11 @@
 
       <!-- 3. POPUP & DISCOUNT TAB -->
       <section id="panel-promo" class="panel">
+        <div class="card">
+          <div class="card-title" data-t="liveStatusTitle">လက်ရှိ ဖွင့်ထားသော Discount & Popup အခြေအနေ</div>
+          <div id="promoLiveStatus" class="status-box"></div>
+        </div>
+
         <div class="card">
           <div class="card-title" data-t="discTitle">Discount</div>
           <div class="row-2">
@@ -616,6 +651,19 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const QUICK_REJECT_REASONS = {
+      my: [
+        "Slip Ref မမှန်ပါ",
+        "Player ID / Server မှားနေပါသည်",
+        "ငွေလွှဲမဝင်သေးပါ"
+      ],
+      en: [
+        "Invalid Slip Reference",
+        "Wrong Player ID / Server",
+        "Payment Not Received"
+      ]
+    };
+
     const TXT = {
       my: {
         loginTitle: "Admin Login",
@@ -647,6 +695,7 @@
         guide2: "Google Drive မှ /view page link အစား ပုံကို တိုက်ရိုက်မြင်ရသော link ကို သုံးပါ။",
         guide3: "Link ရှေ့နောက် space မထားပါနဲ့။ ပုံမပါဘဲ တင်လိုပါက အကွက်ကို လွတ်ထားနိုင်ပါသည်။",
         publishedListTitle: "တင်ထားသော စာများ",
+        liveStatusTitle: "လက်ရှိ ဖွင့်ထားသော Discount & Popup အခြေအနေ",
         discTitle: "လျှော့ဈေး (Discount)",
         pctLbl: "ရာခိုင်နှုန်း (%)",
         amtLbl: "ငွေပမာဏ (MMK)",
@@ -662,12 +711,13 @@
         delBtn: "ဖျက်ရန်",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
+        copyAllBtn: "Copy All Info",
         copiedToast: "ကူးယူပြီးပါပြီ ✓",
         notAdminToast: "ဒီ Email သည် Admin ဝင်ခွင့် မရှိပါ။",
         confirmDelOrder: "ဒီ Order ကို ဖျက်မှာ သေချာလား?",
         orderDeletedToast: "Order ဖျက်ပြီးပါပြီ ✓",
-        rejectReasonLbl: "Customer ဘက်သို့ ပို့မည့် Reject အကြောင်းပြချက်",
-        rejectReasonPh: "ဥပမာ - Slip Ref မမှန်ပါ / ID မှားနေပါသည်",
+        rejectReasonLbl: "Customer ဘက်သို့ ပို့မည့် Reject အကြောင်းပြချက် (တစ်ချက်နှိပ်ရွေးပါ သို့မဟုတ် ရိုက်ထည့်ပါ)",
+        rejectReasonPh: "အကြောင်းပြချက် ရေးပါ...",
         confirmRejectBtn: "Reject လုပ်ပြီး Customer ထံ ပို့မည်",
         cancelBtn: "မလုပ်တော့ပါ",
         rejectSentToast: "Reject လုပ်ပြီး Customer ဘက်သို့ ပို့ပြီးပါပြီ ✓",
@@ -706,6 +756,7 @@
         guide2: "Avoid Google Drive /view page links; use a direct image link instead.",
         guide3: "Do not leave leading/trailing spaces. Leave blank if no image is needed.",
         publishedListTitle: "Published Notices",
+        liveStatusTitle: "Current Discount & Popup Status",
         discTitle: "Discount",
         pctLbl: "Percent (%)",
         amtLbl: "Amount (MMK)",
@@ -721,12 +772,13 @@
         delBtn: "Delete",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
+        copyAllBtn: "Copy All Info",
         copiedToast: "Copied ✓",
         notAdminToast: "This email is not authorized as Admin.",
         confirmDelOrder: "Delete this order?",
         orderDeletedToast: "Order deleted ✓",
-        rejectReasonLbl: "Reject Reason to Send to Customer",
-        rejectReasonPh: "e.g., Invalid slip reference / wrong ID",
+        rejectReasonLbl: "Reject Reason to Send to Customer (Tap preset or type)",
+        rejectReasonPh: "Enter reject reason...",
         confirmRejectBtn: "Confirm Reject & Send",
         cancelBtn: "Cancel",
         rejectSentToast: "Order rejected and reason sent to customer ✓",
@@ -751,8 +803,11 @@
     let activeThread = "guest_thread";
     let threadUnsub = null;
     let chatsObj = {};
-    let lastChatCount = 0;
+    let seenThreadMsgCounts = {};
+    let totalUnreadChats = 0;
     let firstChatLoad = true;
+    let currentDiscount = { percent: 0, amount: 0 };
+    let currentPopup = { active: false, tag: "", title: "", description: "", imageUrl: "" };
 
     function isAllowedAdmin(user) {
       const email = String(user?.email || "").trim().toLowerCase();
@@ -785,12 +840,18 @@
           badge.textContent = String((Number(badge.textContent || "0")) + 1);
           badge.classList.add("show");
         }
-      } else if (badgeType === "chat") {
-        const cBadge = document.getElementById("chatAlertBadge");
-        if (cBadge) {
-          cBadge.textContent = String((Number(cBadge.textContent || "0")) + 1);
-          cBadge.classList.add("show");
-        }
+      }
+    }
+
+    function syncChatUnreadBadge() {
+      const cBadge = document.getElementById("chatAlertBadge");
+      if (!cBadge) return;
+      if (totalUnreadChats > 0) {
+        cBadge.textContent = String(totalUnreadChats);
+        cBadge.classList.add("show");
+      } else {
+        cBadge.textContent = "0";
+        cBadge.classList.remove("show");
       }
     }
 
@@ -803,6 +864,25 @@
       navigator.clipboard?.writeText(String(val))
         .then(() => showToast(`${t("copiedToast")} (${val})`))
         .catch(() => showToast(`${t("copiedToast")} (${val})`));
+    };
+
+    window.copyOrderAll = function(orderId) {
+      const o = allOrders.find(x => x.orderId === orderId);
+      if (!o) return;
+      const parts = [
+        `Order: #${o.orderId || "-"}`,
+        `Package: ${o.packageName || "-"}`,
+        `Player ID: ${o.playerId || "-"}`,
+        (o.serverId && o.serverId !== "-") ? `Server: ${o.serverId}` : "",
+        o.ign ? `IGN: ${o.ign}` : "",
+        `Amount: ${Number(o.price || 0).toLocaleString()} MMK`,
+        o.paymentMethod ? `Payment: ${o.paymentMethod}` : "",
+        o.slipRef ? `Ref: ${o.slipRef}` : ""
+      ].filter(Boolean);
+      const combined = parts.join(" | ");
+      navigator.clipboard?.writeText(combined)
+        .then(() => showToast(`${t("copiedToast")} (${o.orderId})`))
+        .catch(() => showToast(`${t("copiedToast")} (${o.orderId})`));
     };
 
     function playAlertBeep() {
@@ -822,6 +902,34 @@
       } catch (_) {}
     }
 
+    function renderPromoLiveStatus() {
+      const box = document.getElementById("promoLiveStatus");
+      if (!box) return;
+      const pct = Number(currentDiscount?.percent || 0);
+      const amt = Number(currentDiscount?.amount || 0);
+      const popActive = Boolean(currentPopup?.active);
+
+      const discLabel = lang === "my"
+        ? `လျှော့ဈေး: ${pct}% / ${amt.toLocaleString()} MMK`
+        : `Discount: ${pct}% / ${amt.toLocaleString()} MMK`;
+      const popStatusText = popActive
+        ? (lang === "my" ? "ဖွင့်ထားသည် (ON)" : "Enabled (ON)")
+        : (lang === "my" ? "ပိတ်ထားသည် (OFF)" : "Disabled (OFF)");
+      const popBadgeCls = popActive ? "b-done" : "b-reject";
+
+      box.innerHTML = `
+        <div class="status-line">
+          <span><strong>${esc(discLabel)}</strong></span>
+          <span class="badge ${(pct > 0 || amt > 0) ? "b-done" : "b-pending"}">${(pct > 0 || amt > 0) ? "ACTIVE" : "NONE"}</span>
+        </div>
+        <div class="status-line" style="margin-top:4px;">
+          <span><strong>Popup:</strong> ${esc(currentPopup?.title || currentPopup?.tag || "-")}</span>
+          <span class="badge ${popBadgeCls}">${esc(popStatusText)}</span>
+        </div>
+        ${currentPopup?.description ? `<div class="muted" style="margin-top:4px;">${esc(currentPopup.description)}</div>` : ""}
+      `;
+    }
+
     function applyAdminLang() {
       document.documentElement.setAttribute("lang", lang);
       document.querySelectorAll("[data-t]").forEach(el => {
@@ -834,6 +942,8 @@
       if (searchInp) searchInp.placeholder = t("searchPh");
       renderOrdersView();
       recomputeProfitAndUsers();
+      renderPromoLiveStatus();
+      rebuildChatThreadDropdown();
     }
 
     window.toggleLang = function() {
@@ -869,6 +979,48 @@
 
     window.adminLogout = async function() { await signOut(auth); };
 
+    function markThreadAsRead(tid) {
+      if (!tid) return;
+      const msgs = Object.values(chatsObj[tid] || {});
+      const custCount = msgs.filter(m => m && m.sender !== "admin").length;
+      seenThreadMsgCounts[tid] = custCount;
+    }
+
+    function recalculateChatUnreadTotals(notifyNew = false) {
+      let newAlertCount = 0;
+      let unreadSum = 0;
+      const chatPanelActive = document.getElementById("panel-chat")?.classList.contains("active");
+
+      Object.entries(chatsObj).forEach(([tid, th]) => {
+        const custCount = Object.values(th || {}).filter(m => m && m.sender !== "admin").length;
+        if (firstChatLoad) {
+          seenThreadMsgCounts[tid] = custCount;
+          return;
+        }
+        const prevSeen = seenThreadMsgCounts[tid] ?? custCount;
+        if (custCount > prevSeen) {
+          const diff = custCount - prevSeen;
+          if (chatPanelActive && tid === activeThread) {
+            seenThreadMsgCounts[tid] = custCount;
+          } else {
+            newAlertCount += diff;
+            unreadSum += diff;
+          }
+        } else if (custCount < prevSeen) {
+          seenThreadMsgCounts[tid] = custCount;
+        }
+      });
+
+      totalUnreadChats = unreadSum;
+      syncChatUnreadBadge();
+
+      if (!firstChatLoad && notifyNew && newAlertCount > 0) {
+        playAlertBeep();
+        showToast(`${t("newChatToast")} (+${newAlertCount})`);
+      }
+      firstChatLoad = false;
+    }
+
     window.switchTab = function(name) {
       document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
@@ -877,8 +1029,9 @@
         if (badge) { badge.textContent = "0"; badge.classList.remove("show"); }
       }
       if (name === "chat") {
-        const cBadge = document.getElementById("chatAlertBadge");
-        if (cBadge) { cBadge.textContent = "0"; cBadge.classList.remove("show"); }
+        markThreadAsRead(activeThread);
+        recalculateChatUnreadTotals(false);
+        rebuildChatThreadDropdown();
       }
     };
 
@@ -892,6 +1045,14 @@
     window.onOrderSearchInput = function(val) {
       searchQuery = String(val || "").trim().toLowerCase();
       renderOrdersView();
+    };
+
+    window.pickQuickRejectReason = function(orderId, reasonText) {
+      const inp = document.getElementById(`rejectInput-${orderId}`);
+      if (inp) {
+        inp.value = reasonText;
+        inp.focus();
+      }
     };
 
     function parseCsvLine(line) {
@@ -1029,6 +1190,8 @@
         return;
       }
 
+      const presets = QUICK_REJECT_REASONS[lang] || QUICK_REJECT_REASONS.my;
+
       box.innerHTML = filtered.map(o => {
         const done = isDoneOrder(o.status);
         const rej = isRejectOrder(o.status);
@@ -1039,6 +1202,10 @@
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
         const isRejectOpen = openRejectOrderId === o.orderId;
+
+        const quickButtonsHtml = presets.map(rText =>
+          `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`
+        ).join("");
 
         return `
           <div class="order-card">
@@ -1065,9 +1232,12 @@
               ${o.ign ? `<div class="detail-row"><span><strong>IGN:</strong> ${esc(o.ign)}</span></div>` : ""}
               <div class="detail-row"><span><strong>Payment:</strong> ${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}</span></div>
               ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reject Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
-            </div>
 
-            ${o.slipUrl ? `<div style="margin-top:8px;"><a href="${escAttr(o.slipUrl)}" target="_blank" rel="noopener" class="btn btn-sec btn-sm">View Slip</a></div>` : ""}
+              <div class="detail-actions">
+                <button type="button" class="btn btn-primary btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
+                ${o.slipUrl ? `<a href="${escAttr(o.slipUrl)}" target="_blank" rel="noopener" class="btn btn-sec btn-xs">View Slip</a>` : ""}
+              </div>
+            </div>
 
             <div class="row-3">
               <button type="button" class="btn btn-ok btn-sm" onclick="markOrderDone('${escAttr(o.orderId)}')">Done</button>
@@ -1077,6 +1247,7 @@
 
             <div id="rejectBox-${escAttr(o.orderId)}" class="reject-box ${isRejectOpen ? "show" : ""}">
               <label class="label" style="color:var(--bad);">${esc(t("rejectReasonLbl"))}</label>
+              <div class="quick-reasons">${quickButtonsHtml}</div>
               <input
                 id="rejectInput-${escAttr(o.orderId)}"
                 type="text"
@@ -1269,6 +1440,20 @@
       }
     });
 
+    onValue(ref(db, "discount"), snap => {
+      currentDiscount = snap.val() || { percent: 0, amount: 0 };
+      const pctEl = document.getElementById("discPct");
+      const amtEl = document.getElementById("discAmt");
+      if (pctEl && document.activeElement !== pctEl) pctEl.value = currentDiscount.percent ?? 0;
+      if (amtEl && document.activeElement !== amtEl) amtEl.value = currentDiscount.amount ?? 0;
+      renderPromoLiveStatus();
+    });
+
+    onValue(ref(db, "popup"), snap => {
+      currentPopup = snap.val() || { active: false, tag: "", title: "", description: "", imageUrl: "" };
+      renderPromoLiveStatus();
+    });
+
     window.addAnnouncement = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tag = document.getElementById("annTag").value.trim() || "Notice";
@@ -1380,6 +1565,12 @@
       return threadKey === "guest_thread" ? "Guest Customer" : threadKey;
     }
 
+    function getThreadUnreadCount(threadKey) {
+      const custCount = Object.values(chatsObj[threadKey] || {}).filter(m => m && m.sender !== "admin").length;
+      const seen = seenThreadMsgCounts[threadKey] ?? custCount;
+      return Math.max(0, custCount - seen);
+    }
+
     function rebuildChatThreadDropdown() {
       const sel = document.getElementById("chatThreadSelect");
       if (!sel) return;
@@ -1387,7 +1578,9 @@
       if (!keys.includes("guest_thread")) keys.unshift("guest_thread");
       sel.innerHTML = keys.map(k => {
         const labelName = resolveThreadCustomerName(k, chatsObj[k]);
-        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName)}</option>`;
+        const unread = getThreadUnreadCount(k);
+        const unreadTag = unread > 0 ? ` (${unread} unread)` : "";
+        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName + unreadTag)}</option>`;
       }).join("");
     }
 
@@ -1411,9 +1604,18 @@
 
     window.selectThread = function(tid) {
       activeThread = tid || "guest_thread";
+      markThreadAsRead(activeThread);
+      recalculateChatUnreadTotals(false);
+      rebuildChatThreadDropdown();
+
       if (typeof threadUnsub === "function") threadUnsub();
       threadUnsub = onValue(ref(db, `chats/${activeThread}`), snap => {
-        renderChatThread(snap.val() || {});
+        const data = snap.val() || {};
+        if (document.getElementById("panel-chat")?.classList.contains("active")) {
+          markThreadAsRead(activeThread);
+          recalculateChatUnreadTotals(false);
+        }
+        renderChatThread(data);
       });
     };
 
@@ -1424,24 +1626,13 @@
       if (!text) return;
       inp.value = "";
       await push(ref(db, `chats/${activeThread}`), { sender: "admin", text, createdAt: Date.now() });
+      markThreadAsRead(activeThread);
+      recalculateChatUnreadTotals(false);
     };
 
     onValue(ref(db, "chats"), snap => {
       chatsObj = snap.val() || {};
-      let customerMsgCount = 0;
-      Object.values(chatsObj).forEach(th => {
-        Object.values(th || {}).forEach(m => {
-          if (m && m.sender !== "admin") customerMsgCount += 1;
-        });
-      });
-
-      if (!firstChatLoad && customerMsgCount > lastChatCount) {
-        playAlertBeep();
-        pushNotification(t("newChatToast"), "chat");
-      }
-      firstChatLoad = false;
-      lastChatCount = customerMsgCount;
-
+      recalculateChatUnreadTotals(true);
       rebuildChatThreadDropdown();
       renderChatThread(chatsObj[activeThread] || {});
     });
