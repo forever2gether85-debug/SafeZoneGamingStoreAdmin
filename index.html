@@ -206,14 +206,14 @@
 
     .search-box-wrap { position: relative; margin-bottom: 9px; }
 
-    .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .flt-btn {
-      padding: 7px 6px;
+      padding: 8px 6px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 11.5px;
       line-height: 1.4;
       font-weight: 700;
       cursor: pointer;
@@ -224,29 +224,50 @@
 
     .order-card {
       background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
-    .order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .order-user-line { font-size: 12px; font-weight: 700; color: var(--accent-2); margin-top: 4px; }
-    .order-meta { font-size: 12.5px; line-height: 1.55; margin-top: 4px; }
-    .order-sub { font-size: 11.5px; line-height: 1.55; color: var(--text-muted); margin-top: 3px; }
-
-    .id-copy-row {
+    .order-head {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-      padding: 7px 8px;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .order-user-line { font-size: 12px; font-weight: 700; color: var(--accent-2); margin-top: 7px; }
+    .order-pkg-line { font-size: 12.5px; font-weight: 700; margin-top: 4px; }
+
+    .detail-box {
+      margin-top: 7px;
+      padding: 8px 9px;
       border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       font-size: 11.5px;
+      line-height: 1.6;
     }
+    .detail-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 0;
+    }
+
+    .reject-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px;
+      border-radius: 10px;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+    .reject-box.show { display: block; }
 
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; line-height: 1.4; font-weight: 700; white-space: nowrap; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
@@ -269,7 +290,7 @@
     }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
 
     .btn {
       border: none;
@@ -292,7 +313,7 @@
     .btn-warn { background: var(--warn); color: #111; }
     .btn-bad { background: var(--bad); color: #fff; }
     .btn-sec { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-xs { padding: 4px 7px; font-size: 10.5px; border-radius: 7px; }
+    .btn-xs { padding: 3px 7px; font-size: 10.5px; border-radius: 7px; }
     .btn-sm { padding: 6px 8px; font-size: 11px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
@@ -380,10 +401,10 @@
         <button type="button" class="btn btn-sec btn-sm" onclick="adminLogout()" data-t="logoutBtn">Logout</button>
       </div>
 
-      <!-- New Order Alert Banner -->
-      <div id="newOrderBanner" class="alert-banner">
-        <span id="newOrderBannerText">New order received!</span>
-        <button type="button" class="btn btn-primary btn-sm" onclick="dismissNewOrderAlert()">OK</button>
+      <!-- Notification Banner -->
+      <div id="notiBanner" class="alert-banner">
+        <span id="notiBannerText">Notification</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="dismissNotiBanner()">OK</button>
       </div>
 
       <!-- Summary KPIs -->
@@ -438,9 +459,9 @@
             />
           </div>
 
+          <!-- Pending / Reject / Done only -->
           <div class="filter-row">
-            <button type="button" class="flt-btn active" data-flt="all" onclick="setOrderFilter('all')" data-t="fltAll">All</button>
-            <button type="button" class="flt-btn" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
+            <button type="button" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
             <button type="button" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')" data-t="fltReject">Reject</button>
             <button type="button" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')" data-t="fltDone">Done</button>
           </div>
@@ -577,9 +598,7 @@
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, onValue, update, push, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    // သတ်မှတ်ထားသော Admin Email တစ်ခုတည်းသာ ဝင်ခွင့်ရမည်
     const ALLOWED_ADMIN_EMAIL = "thettunzawthargyi@gmail.com";
-
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
@@ -614,7 +633,6 @@
         ordersHeading: "မှာယူမှု စာရင်း",
         exportDailyBtn: "Daily Slip -> Drive",
         searchPh: "Order ID, Name, Player ID, Server ရှာရန်...",
-        fltAll: "အားလုံး",
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
@@ -648,6 +666,12 @@
         notAdminToast: "ဒီ Email သည် Admin ဝင်ခွင့် မရှိပါ။",
         confirmDelOrder: "ဒီ Order ကို ဖျက်မှာ သေချာလား?",
         orderDeletedToast: "Order ဖျက်ပြီးပါပြီ ✓",
+        rejectReasonLbl: "Customer ဘက်သို့ ပို့မည့် Reject အကြောင်းပြချက်",
+        rejectReasonPh: "ဥပမာ - Slip Ref မမှန်ပါ / ID မှားနေပါသည်",
+        confirmRejectBtn: "Reject လုပ်ပြီး Customer ထံ ပို့မည်",
+        cancelBtn: "မလုပ်တော့ပါ",
+        rejectSentToast: "Reject လုပ်ပြီး Customer ဘက်သို့ ပို့ပြီးပါပြီ ✓",
+        doneDoneToast: "Done ပြီးပါပြီ ✓",
         newOrderAlert: "Order အသစ် ဝင်လာပါပြီ!",
         newChatToast: "Chat စာသစ် ရောက်လာပါပြီ",
         dailyExported: "တစ်နေ့စာ ရောင်းရငွေ Slip ကို Google Drive သို့ ပို့ပြီးပါပြီ ✓"
@@ -668,7 +692,6 @@
         ordersHeading: "Orders",
         exportDailyBtn: "Daily Slip -> Drive",
         searchPh: "Search Order ID, Name, Player ID, Server...",
-        fltAll: "All",
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
@@ -702,6 +725,12 @@
         notAdminToast: "This email is not authorized as Admin.",
         confirmDelOrder: "Delete this order?",
         orderDeletedToast: "Order deleted ✓",
+        rejectReasonLbl: "Reject Reason to Send to Customer",
+        rejectReasonPh: "e.g., Invalid slip reference / wrong ID",
+        confirmRejectBtn: "Confirm Reject & Send",
+        cancelBtn: "Cancel",
+        rejectSentToast: "Order rejected and reason sent to customer ✓",
+        doneDoneToast: "Order marked as Done ✓",
         newOrderAlert: "New order arrived!",
         newChatToast: "New chat message arrived",
         dailyExported: "Daily sales slip exported to Google Drive ✓"
@@ -710,7 +739,8 @@
 
     let lang = localStorage.getItem("sz_adm_lang") || "my";
     let theme = localStorage.getItem("sz_adm_theme") || "dark";
-    let orderFilter = "all";
+    let orderFilter = "pending";
+    let openRejectOrderId = null;
     let searchQuery = "";
     let allOrders = [];
     let usersMap = {};
@@ -732,14 +762,41 @@
     function t(k) { return TXT[lang]?.[k] || TXT.my[k] || k; }
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function escAttr(s) { return String(s || "").replace(/"/g, "&quot;"); }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__admToast);
-      window.__admToast = setTimeout(() => el.classList.remove("show"), 2200);
+      window.__admToast = setTimeout(() => el.classList.remove("show"), 2400);
     }
+
+    function pushNotification(msg, badgeType = null) {
+      showToast(msg);
+      const banner = document.getElementById("notiBanner");
+      const bTxt = document.getElementById("notiBannerText");
+      if (bTxt) bTxt.textContent = msg;
+      if (banner) banner.classList.add("show");
+
+      if (badgeType === "orders") {
+        const badge = document.getElementById("ordAlertBadge");
+        if (badge) {
+          badge.textContent = String((Number(badge.textContent || "0")) + 1);
+          badge.classList.add("show");
+        }
+      } else if (badgeType === "chat") {
+        const cBadge = document.getElementById("chatAlertBadge");
+        if (cBadge) {
+          cBadge.textContent = String((Number(cBadge.textContent || "0")) + 1);
+          cBadge.classList.add("show");
+        }
+      }
+    }
+
+    window.dismissNotiBanner = function() {
+      document.getElementById("notiBanner")?.classList.remove("show");
+    };
 
     window.copyVal = function(val) {
       if (!val || val === "-") return;
@@ -825,12 +882,9 @@
       }
     };
 
-    window.dismissNewOrderAlert = function() {
-      document.getElementById("newOrderBanner")?.classList.remove("show");
-    };
-
     window.setOrderFilter = function(flt) {
       orderFilter = flt;
+      openRejectOrderId = null;
       document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === flt));
       renderOrdersView();
     };
@@ -945,9 +999,13 @@
       if (!box) return;
 
       const filtered = allOrders.filter(o => {
-        if (orderFilter === "pending" && (isDoneOrder(o.status) || isRejectOrder(o.status))) return false;
-        if (orderFilter === "reject" && !isRejectOrder(o.status)) return false;
-        if (orderFilter === "done" && !isDoneOrder(o.status)) return false;
+        if (orderFilter === "pending") {
+          if (isDoneOrder(o.status) || isRejectOrder(o.status)) return false;
+        } else if (orderFilter === "reject") {
+          if (!isRejectOrder(o.status)) return false;
+        } else if (orderFilter === "done") {
+          if (!isDoneOrder(o.status)) return false;
+        }
 
         if (searchQuery) {
           const hay = [
@@ -958,7 +1016,8 @@
             o.playerId,
             o.serverId,
             o.ign,
-            o.slipRef
+            o.slipRef,
+            o.rejectReason
           ].map(x => String(x || "").toLowerCase()).join(" ");
           if (!hay.includes(searchQuery)) return false;
         }
@@ -979,6 +1038,7 @@
         const amt = Number(o.price || 0).toLocaleString() + " MMK";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
+        const isRejectOpen = openRejectOrderId === o.orderId;
 
         return `
           <div class="order-card">
@@ -989,33 +1049,127 @@
                 <button type="button" class="btn btn-bad btn-xs" onclick="deleteOrder('${escAttr(o.orderId)}')">${esc(t("delBtn"))}</button>
               </div>
             </div>
-            <div class="order-user-line">User: ${esc(custName)}${o.userEmail ? ` (${esc(o.userEmail)})` : ""}</div>
-            <div class="order-meta">${esc(o.packageName || "")} • <strong>${esc(amt)}</strong></div>
 
-            <div class="id-copy-row">
-              <span><strong>ID:</strong> ${esc(pid || "-")}</span>
-              ${pid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(pid)}')">${esc(t("copyIdBtn"))}</button>` : ""}
-              ${sid ? `<span>• <strong>Server:</strong> ${esc(sid)}</span><button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(sid)}')">${esc(t("copySrvBtn"))}</button>` : ""}
-              ${o.ign ? `<span>• <strong>IGN:</strong> ${esc(o.ign)}</span>` : ""}
+            <div class="order-user-line">${esc(custName)}${o.userEmail ? ` • ${esc(o.userEmail)}` : ""}</div>
+            <div class="order-pkg-line">${esc(o.packageName || "")} — <span style="color:var(--ok);">${esc(amt)}</span></div>
+
+            <div class="detail-box">
+              <div class="detail-row">
+                <span><strong>Player ID:</strong> ${esc(pid || "-")}</span>
+                ${pid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(pid)}')">${esc(t("copyIdBtn"))}</button>` : ""}
+              </div>
+              <div class="detail-row">
+                <span><strong>Server:</strong> ${esc(sid || "-")}</span>
+                ${sid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(sid)}')">${esc(t("copySrvBtn"))}</button>` : ""}
+              </div>
+              ${o.ign ? `<div class="detail-row"><span><strong>IGN:</strong> ${esc(o.ign)}</span></div>` : ""}
+              <div class="detail-row"><span><strong>Payment:</strong> ${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}</span></div>
+              ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reject Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
             </div>
 
-            <div class="order-sub">${esc(o.paymentMethod || "")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}</div>
-            ${o.slipUrl ? `<div style="margin-top:6px;"><a href="${escAttr(o.slipUrl)}" target="_blank" rel="noopener" class="btn btn-sec btn-sm">Slip</a></div>` : ""}
+            ${o.slipUrl ? `<div style="margin-top:8px;"><a href="${escAttr(o.slipUrl)}" target="_blank" rel="noopener" class="btn btn-sec btn-sm">View Slip</a></div>` : ""}
+
             <div class="row-3">
-              <button type="button" class="btn btn-ok btn-sm" onclick="setOrderStatus('${escAttr(o.orderId)}', 'Done')">Done</button>
-              <button type="button" class="btn btn-bad btn-sm" onclick="setOrderStatus('${escAttr(o.orderId)}', 'Reject')">Reject</button>
-              <button type="button" class="btn btn-warn btn-sm" onclick="setOrderStatus('${escAttr(o.orderId)}', 'Pending')">Pending</button>
+              <button type="button" class="btn btn-ok btn-sm" onclick="markOrderDone('${escAttr(o.orderId)}')">Done</button>
+              <button type="button" class="btn btn-bad btn-sm" onclick="openRejectPrompt('${escAttr(o.orderId)}')">Reject</button>
+              <button type="button" class="btn btn-warn btn-sm" onclick="markOrderPending('${escAttr(o.orderId)}')">Pending</button>
+            </div>
+
+            <div id="rejectBox-${escAttr(o.orderId)}" class="reject-box ${isRejectOpen ? "show" : ""}">
+              <label class="label" style="color:var(--bad);">${esc(t("rejectReasonLbl"))}</label>
+              <input
+                id="rejectInput-${escAttr(o.orderId)}"
+                type="text"
+                class="ctrl"
+                placeholder="${escAttr(t("rejectReasonPh"))}"
+                value="${escAttr(o.rejectReason || "")}"
+              />
+              <div class="row-2" style="margin-top:8px;">
+                <button type="button" class="btn btn-bad btn-sm" onclick="confirmRejectOrder('${escAttr(o.orderId)}')">${esc(t("confirmRejectBtn"))}</button>
+                <button type="button" class="btn btn-sec btn-sm" onclick="cancelRejectPrompt()">${esc(t("cancelBtn"))}</button>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    window.setOrderStatus = async function(orderId, status) {
+    window.markOrderDone = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
-        await update(ref(db, `orders/${orderId}`), { status });
-        showToast(`${orderId} -> ${status}`);
+        await update(ref(db, `orders/${orderId}`), {
+          status: "Done",
+          rejectReason: "",
+          doneAt: Date.now()
+        });
+        openRejectOrderId = null;
+        orderFilter = "done";
+        document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "done"));
+        renderOrdersView();
+        pushNotification(`${t("doneDoneToast")} (#${orderId})`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.markOrderPending = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      try {
+        await update(ref(db, `orders/${orderId}`), {
+          status: "Pending",
+          rejectReason: ""
+        });
+        openRejectOrderId = null;
+        orderFilter = "pending";
+        document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "pending"));
+        renderOrdersView();
+        showToast(`#${orderId} -> Pending`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.openRejectPrompt = function(orderId) {
+      openRejectOrderId = (openRejectOrderId === orderId) ? null : orderId;
+      renderOrdersView();
+      if (openRejectOrderId) {
+        setTimeout(() => document.getElementById(`rejectInput-${orderId}`)?.focus(), 40);
+      }
+    };
+
+    window.cancelRejectPrompt = function() {
+      openRejectOrderId = null;
+      renderOrdersView();
+    };
+
+    window.confirmRejectOrder = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const inp = document.getElementById(`rejectInput-${orderId}`);
+      const reason = inp?.value.trim() || (lang === "my" ? "အချက်အလက် မကိုက်ညီပါ။" : "Order details could not be verified.");
+      const targetOrder = allOrders.find(x => x.orderId === orderId);
+
+      try {
+        await update(ref(db, `orders/${orderId}`), {
+          status: "Reject",
+          rejectReason: reason,
+          rejectedAt: Date.now()
+        });
+
+        const threadId = targetOrder?.userUid || "guest_thread";
+        await push(ref(db, `chats/${threadId}`), {
+          sender: "admin",
+          text: lang === "my"
+            ? `Order #${orderId} ကို Reject လုပ်ထားပါသည်။ အကြောင်းပြချက် - ${reason}`
+            : `Order #${orderId} was rejected. Reason: ${reason}`,
+          orderId,
+          createdAt: Date.now()
+        });
+
+        openRejectOrderId = null;
+        orderFilter = "reject";
+        document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
+        renderOrdersView();
+        pushNotification(`${t("rejectSentToast")} (#${orderId})`);
       } catch (e) {
         showToast(e.message);
       }
@@ -1084,6 +1238,7 @@
       registeredUsersCount = Object.keys(v).length;
       recomputeProfitAndUsers();
       renderOrdersView();
+      rebuildChatThreadDropdown();
     });
 
     onValue(ref(db, "orders"), snap => {
@@ -1101,18 +1256,7 @@
 
       if (newArrivedCount > 0) {
         playAlertBeep();
-        showToast(t("newOrderAlert"));
-        const banner = document.getElementById("newOrderBanner");
-        const bTxt = document.getElementById("newOrderBannerText");
-        if (bTxt) bTxt.textContent = `${t("newOrderAlert")} (+${newArrivedCount})`;
-        if (banner) banner.classList.add("show");
-
-        const badge = document.getElementById("ordAlertBadge");
-        if (badge) {
-          const prev = Number(badge.textContent || "0");
-          badge.textContent = String(prev + newArrivedCount);
-          badge.classList.add("show");
-        }
+        pushNotification(`${t("newOrderAlert")} (+${newArrivedCount})`, "orders");
       }
 
       allOrders = list;
@@ -1219,13 +1363,41 @@
       `).join("");
     });
 
+    function resolveThreadCustomerName(threadKey, threadObj) {
+      if (usersMap[threadKey]?.displayName && usersMap[threadKey].displayName.trim()) {
+        return usersMap[threadKey].displayName.trim();
+      }
+      const msgs = Object.values(threadObj || {});
+      for (let i = msgs.length - 1; i >= 0; i--) {
+        const m = msgs[i];
+        if (m && m.sender !== "admin") {
+          if (m.senderName && m.senderName.trim()) return m.senderName.trim();
+          if (m.userEmail) return m.userEmail.split("@")[0];
+        }
+      }
+      const linkedOrder = allOrders.find(o => o.userUid === threadKey);
+      if (linkedOrder) return getCustomerName(linkedOrder);
+      return threadKey === "guest_thread" ? "Guest Customer" : threadKey;
+    }
+
+    function rebuildChatThreadDropdown() {
+      const sel = document.getElementById("chatThreadSelect");
+      if (!sel) return;
+      const keys = Object.keys(chatsObj);
+      if (!keys.includes("guest_thread")) keys.unshift("guest_thread");
+      sel.innerHTML = keys.map(k => {
+        const labelName = resolveThreadCustomerName(k, chatsObj[k]);
+        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName)}</option>`;
+      }).join("");
+    }
+
     function renderChatThread(threadData) {
       const box = document.getElementById("chatBox");
       if (!box) return;
       const msgs = Object.values(threadData || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
       box.innerHTML = msgs.map(m => {
         const isAdm = m.sender === "admin";
-        const senderLbl = isAdm ? "Admin" : (m.senderName || m.userEmail || "Customer");
+        const senderLbl = isAdm ? "Admin" : (m.senderName || m.userEmail || resolveThreadCustomerName(activeThread, threadData));
         const tm = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         return `
           <div class="msg ${isAdm ? "admin" : "customer"}">
@@ -1265,25 +1437,12 @@
 
       if (!firstChatLoad && customerMsgCount > lastChatCount) {
         playAlertBeep();
-        showToast(t("newChatToast"));
-        const cBadge = document.getElementById("chatAlertBadge");
-        if (cBadge) {
-          cBadge.textContent = String(customerMsgCount - lastChatCount);
-          cBadge.classList.add("show");
-        }
+        pushNotification(t("newChatToast"), "chat");
       }
       firstChatLoad = false;
       lastChatCount = customerMsgCount;
 
-      const sel = document.getElementById("chatThreadSelect");
-      if (sel) {
-        const keys = Object.keys(chatsObj);
-        if (!keys.includes("guest_thread")) keys.unshift("guest_thread");
-        sel.innerHTML = keys.map(k => {
-          const uName = usersMap[k]?.displayName ? `${usersMap[k].displayName} (${k.slice(0, 6)})` : k;
-          return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(uName)}</option>`;
-        }).join("");
-      }
+      rebuildChatThreadDropdown();
       renderChatThread(chatsObj[activeThread] || {});
     });
 
