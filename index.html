@@ -132,8 +132,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(99, 102, 241, 0.18);
-      border: 1px solid var(--accent);
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid var(--accent-2);
       border-radius: 12px;
       padding: 9px 11px;
       margin-bottom: 11px;
@@ -221,7 +221,7 @@
 
     .card-title { font-size: 13.5px; line-height: 1.45; font-weight: 800; margin: 0; min-width: 0; }
     .muted { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
-    .order-sub { color: var(--text-muted); font-size: 11.5px; line-height: 1.55; margin-top: 3px; word-break: break-word; }
+    .order-sub { color: var(--text-muted); font-size: 11.5px; line-height: 1.55; margin-top: 3px; word-break: break-word; white-space: pre-line; }
 
     .guide-list { margin: 6px 0 0 0; padding-left: 18px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
     .guide-list li { margin-bottom: 6px; }
@@ -368,7 +368,7 @@
       background: var(--bg-card-2);
       color: var(--text-main);
       font-size: 12.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       font-family: inherit;
       outline: none;
     }
@@ -448,7 +448,7 @@
       font-weight: 700;
       z-index: 95;
       display: none;
-      max-width: 90%;
+      max-width: 92%;
       text-align: center;
     }
     .toast.show { display: block; }
@@ -560,7 +560,7 @@
         </div>
       </section>
 
-      <!-- 2. TOP BANNER TICKER + BANNER IMAGE ONLY (UP TO 3+) + INBOX ONLY -->
+      <!-- 2. TOP BANNER TICKER + BANNER IMAGE ONLY (4-LINE TITLE + 3+ IMAGES) + INBOX ONLY -->
       <section id="panel-inbox" class="panel">
         <!-- A. Top Banner Ticker (Customer Home Top Bar) -->
         <div class="card">
@@ -575,24 +575,28 @@
           <div id="tickerPostsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- B. Banner Image Only (3+ Banners Slot + Delete) -->
+        <!-- B. Banner Image Only (4-Line Title + Up to 3+ Banner Images + Delete) -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="bannerSectionTitle">Banner ပုံ သီးသန့် (၃ ပုံအထိ ထည့်နိုင်)</div>
             <span id="bannerCountBadge" class="badge b-done">0 / 3+</span>
           </div>
           <div class="field">
+            <label class="label" data-t="bannerTitle4Lbl">Title (၄ ကြောင်းအထိ ထည့်နိုင်)</label>
+            <textarea id="bannerTitle4Inp" rows="4" class="ctrl" style="resize:vertical;" placeholder="၁ ကြောင်း&#10;၂ ကြောင်း&#10;၃ ကြောင်း&#10;၄ ကြောင်း"></textarea>
+          </div>
+          <div class="field">
             <label class="label" data-t="bannerImgLbl">Banner ပုံ Link (Image URL)</label>
             <input id="bannerImgInp" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../banner1.png" />
           </div>
-          <button type="button" class="btn btn-ok btn-block" onclick="addHomeBanner()" data-t="addBannerBtn">Banner ပုံ ထည့်မည်</button>
+          <button type="button" class="btn btn-ok btn-block" onclick="addHomeBanner()" data-t="addBannerBtn">Add Banner Image</button>
           <div id="homeBannerList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- C. Inbox Only (2+ Posts + Image Link + Delete) -->
+        <!-- C. Inbox Only (2+ Posts + Image Link + Delete + Full Noti) -->
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="inboxSectionTitle">Inbox သီးသန့် (၂ ပုံ/စာအထက် ထည့်နိုင်)</div>
+            <div class="card-title" data-t="inboxSectionTitle">Inbox သီးသန့် (၂ ခုအထက် ထည့်နိုင်)</div>
           </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Inbox ခေါင်းစဉ်</label>
@@ -623,9 +627,8 @@
         </div>
       </section>
 
-      <!-- 3. POPUP ONLY (MULTI-IMAGE + DELETE + FULL NOTI) & DISCOUNT ONLY -->
+      <!-- 3. POPUP ONLY (MULTI-POPUP + DELETE + FULL NOTI) & DISCOUNT ONLY -->
       <section id="panel-promo" class="panel">
-        <!-- Popup Only Card (Multi-Popup / Multi-Image + Delete) -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="popTitle">Popup သီးသန့်</div>
@@ -646,11 +649,10 @@
             <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
             <input id="popImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../popup1.png" />
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="addPopupItem()" data-t="addPopupBtn">Popup ထည့်မည်</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="addPopupItem()" data-t="addPopupBtn">Add Popup</button>
           <div id="popupItemsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- Discount Only Card -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="discTitle">Discount သီးသန့်</div>
@@ -785,16 +787,17 @@
         tickerTextLbl: "ပြေးမည့် စာသား",
         postBtn: "Post တင်မည်",
         bannerSectionTitle: "Banner ပုံ သီးသန့် (၃ ပုံအထိ ထည့်နိုင်)",
+        bannerTitle4Lbl: "Title (၄ ကြောင်းအထိ ထည့်နိုင်)",
         bannerImgLbl: "Banner ပုံ Link (Image URL)",
-        addBannerBtn: "Banner ပုံ ထည့်မည်",
-        inboxSectionTitle: "Inbox သီးသန့် (၂ ပုံ/စာအထက် ထည့်နိုင်)",
+        addBannerBtn: "Add Banner Image",
+        inboxSectionTitle: "Inbox သီးသန့် (၂ ခုအထက် ထည့်နိုင်)",
         sendInboxBtn: "Post Now",
         tagLbl: "အမျိုးအစား (Tag)",
         titleLbl: "ခေါင်းစဉ်",
         descLbl: "အသေးစိတ်",
         imgUrlLbl: "ပုံ Link (Image URL)",
         publishBtn: "Giveaway တင်မည်",
-        addPopupBtn: "Popup ထည့်မည်",
+        addPopupBtn: "Add Popup",
         gaStartLbl: "စတင်မည့် အချိန် (Auto Start)",
         gaEndLbl: "ပိတ်မည့် အချိန် (Auto End)",
         imgGuideTitle: "GitHub ပုံတင်နည်း",
@@ -858,6 +861,7 @@
         tickerTextLbl: "Ticker Text",
         postBtn: "Post",
         bannerSectionTitle: "Banner Image Only (3+ Banners)",
+        bannerTitle4Lbl: "Title (Up to 4 Lines)",
         bannerImgLbl: "Banner Image URL",
         addBannerBtn: "Add Banner Image",
         inboxSectionTitle: "Inbox Only (2+ Posts + Image)",
@@ -913,7 +917,7 @@
     let theme = localStorage.getItem("sz_adm_theme") || "dark";
     let orderFilter = "pending";
     let openRejectOrderId = null;
-    let pendingConfirmAction = null; // { orderId, type: 'done' | 'pending' }
+    let pendingConfirmAction = null;
     let searchQuery = "";
     let accountingStartAt = Number(localStorage.getItem("sz_acct_start_at") || "0");
     let allOrders = [];
@@ -949,7 +953,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__admToast);
-      window.__admToast = setTimeout(() => el.classList.remove("show"), 2600);
+      window.__admToast = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     function pushNotification(msg, badgeType = null) {
@@ -1055,9 +1059,10 @@
       }
       box.innerHTML = homeBannersList.map((b, idx) => `
         <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div style="min-width:0;">
               <span class="badge b-done">Banner #${idx + 1}</span>
+              ${b.title ? `<div style="font-weight:700; margin-top:4px; white-space:pre-line;">${esc(b.title)}</div>` : ""}
               <div class="order-sub" style="overflow:hidden; text-overflow:ellipsis;">${esc(b.imageUrl || "")}</div>
             </div>
             <button type="button" class="btn btn-bad btn-sm" onclick="deleteHomeBanner('${escAttr(b.id)}')">${esc(t("delBtn"))}</button>
@@ -1705,33 +1710,40 @@
       }
     });
 
-    // 1. Top Banner Ticker (Synced to ticker + topTickers + announcements[tag=TICKER])
+    // 1. Top Banner Ticker (Post + Delete + Full Notification)
     window.postTicker = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const text = document.getElementById("tickerTextInp")?.value.trim() || "";
+      const inp = document.getElementById("tickerTextInp");
+      const text = inp?.value.trim() || "";
       if (!text) return showToast(lang === "my" ? "ပြေးစာ ထည့်ပါ။" : "Enter ticker text.");
-      const now = Date.now();
-      const newRef = push(ref(db, "topTickers"));
-      const annRef = push(ref(db, "announcements"));
-      await set(newRef, { text, annId: annRef.key, createdAt: now });
-      await set(annRef, { tag: "TICKER", type: "ticker", title: text, description: text, tickerId: newRef.key, createdAt: now });
-      await set(ref(db, "ticker"), { active: true, text, id: newRef.key, updatedAt: now });
-      document.getElementById("tickerTextInp").value = "";
-      pushNotification(lang === "my" ? `Top Banner ပြေးစာ တင်ပြီးပါပြီ: "${text}"` : `Top ticker posted: "${text}"`);
+      try {
+        const now = Date.now();
+        const newRef = push(ref(db, "topTickers"));
+        await set(newRef, { text, createdAt: now });
+        await set(ref(db, "ticker"), { active: true, text, id: newRef.key, updatedAt: now });
+        await set(ref(db, `announcements/${newRef.key}`), { tag: "TICKER", type: "ticker", title: text, description: text, createdAt: now });
+        inp.value = "";
+        pushNotification(lang === "my" ? `Top Banner ပြေးစာ "${text}" တင်ပြီးပါပြီ။` : `Top banner ticker "${text}" posted.`);
+      } catch (e) {
+        showToast("Ticker error: " + e.message);
+      }
     };
 
     window.deleteTickerPost = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const item = tickerPosts.find(x => x.id === id);
-      await remove(ref(db, `topTickers/${id}`));
-      if (item?.annId) await remove(ref(db, `announcements/${item.annId}`));
-      const remaining = tickerPosts.filter(x => x.id !== id);
-      if (remaining.length > 0) {
-        await set(ref(db, "ticker"), { active: true, text: remaining[0].text || "", id: remaining[0].id, updatedAt: Date.now() });
-      } else {
-        await set(ref(db, "ticker"), { active: false, text: "", id: "", updatedAt: Date.now() });
+      try {
+        await remove(ref(db, `topTickers/${id}`));
+        await remove(ref(db, `announcements/${id}`));
+        const remaining = tickerPosts.filter(x => x.id !== id);
+        if (remaining.length > 0) {
+          await set(ref(db, "ticker"), { active: true, text: remaining[0].text || "", id: remaining[0].id, updatedAt: Date.now() });
+        } else {
+          await set(ref(db, "ticker"), { active: false, text: "", id: "", updatedAt: Date.now() });
+        }
+        pushNotification(lang === "my" ? "Top Banner ပြေးစာကို ဖျက်လိုက်ပါပြီ။" : "Top banner ticker deleted.");
+      } catch (e) {
+        showToast("Delete ticker error: " + e.message);
       }
-      pushNotification(lang === "my" ? "Top Banner ပြေးစာကို ဖျက်လိုက်ပါပြီ။" : "Top ticker deleted.");
     };
 
     onValue(ref(db, "topTickers"), snap => {
@@ -1740,37 +1752,77 @@
       renderTickerList();
     });
 
-    // 2. Banner Image Only (3+ Banners + Active Sync + Delete)
-    async function syncActiveBannerNode(list) {
-      const urls = list.map(x => x.imageUrl).filter(Boolean);
-      await set(ref(db, "banner"), {
-        active: urls.length > 0,
-        imageUrl: urls[0] || "",
-        images: urls,
-        updatedAt: Date.now()
-      });
-    }
-
+    // 2. Banner Image Only (4-Line Title + Up to 3+ Banner Images + Active + Delete + Full Notification)
     window.addHomeBanner = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const imageUrl = document.getElementById("bannerImgInp")?.value.trim() || "";
-      if (!imageUrl) return showToast(lang === "my" ? "Banner ပုံ Link ထည့်ပါ။" : "Enter banner image URL.");
-      const now = Date.now();
-      const bRef = push(ref(db, "homeBanners"));
-      const nextItem = { id: bRef.key, imageUrl, createdAt: now };
-      await set(bRef, { imageUrl, createdAt: now });
-      const updatedList = [nextItem, ...homeBannersList];
-      await syncActiveBannerNode(updatedList);
-      document.getElementById("bannerImgInp").value = "";
-      pushNotification(lang === "my" ? `Banner ပုံ #${updatedList.length} ထည့်ပြီး Customer ဘက်တွင် ဖွင့်လိုက်ပါပြီ။` : `Banner #${updatedList.length} added and enabled.`);
+      const titleInp = document.getElementById("bannerTitle4Inp");
+      const imgInp = document.getElementById("bannerImgInp");
+      const titleLines = String(titleInp?.value || "")
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 4);
+      const title = titleLines.join("\n");
+      const imageUrl = imgInp?.value.trim() || "";
+
+      if (!imageUrl && !title) {
+        return showToast(lang === "my" ? "Banner ပုံ Link သို့မဟုတ် Title ထည့်ပါ။" : "Enter banner image URL or title.");
+      }
+
+      try {
+        const now = Date.now();
+        const bRef = push(ref(db, "homeBanners"));
+        const nextItem = { id: bRef.key, title, imageUrl, active: true, createdAt: now };
+        await set(bRef, { title, imageUrl, active: true, createdAt: now });
+        await set(ref(db, `announcements/${bRef.key}`), {
+          tag: "BANNER",
+          type: "banner",
+          title,
+          description: title,
+          imageUrl,
+          createdAt: now
+        });
+
+        const updatedList = [nextItem, ...homeBannersList];
+        const urls = updatedList.map(x => x.imageUrl).filter(Boolean);
+        await set(ref(db, "banner"), {
+          active: true,
+          title,
+          imageUrl: urls[0] || imageUrl,
+          images: urls,
+          updatedAt: now
+        });
+
+        if (titleInp) titleInp.value = "";
+        if (imgInp) imgInp.value = "";
+        pushNotification(
+          lang === "my"
+            ? `Banner #${updatedList.length} (Active) ကို Customer ဘက်သို့ ပို့ပြီးပါပြီ။`
+            : `Banner #${updatedList.length} (Active) sent to Customer.`
+        );
+      } catch (e) {
+        showToast("Banner error: " + e.message);
+      }
     };
 
     window.deleteHomeBanner = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      await remove(ref(db, `homeBanners/${id}`));
-      const updatedList = homeBannersList.filter(x => x.id !== id);
-      await syncActiveBannerNode(updatedList);
-      pushNotification(lang === "my" ? "Banner ပုံကို ဖျက်လိုက်ပါပြီ။" : "Banner image deleted.");
+      try {
+        await remove(ref(db, `homeBanners/${id}`));
+        await remove(ref(db, `announcements/${id}`));
+        const updatedList = homeBannersList.filter(x => x.id !== id);
+        const urls = updatedList.map(x => x.imageUrl).filter(Boolean);
+        await set(ref(db, "banner"), {
+          active: updatedList.length > 0,
+          title: updatedList[0]?.title || "",
+          imageUrl: urls[0] || "",
+          images: urls,
+          updatedAt: Date.now()
+        });
+        pushNotification(lang === "my" ? "Banner ပုံကို ဖျက်လိုက်ပါပြီ။" : "Banner image deleted.");
+      } catch (e) {
+        showToast("Delete banner error: " + e.message);
+      }
     };
 
     onValue(ref(db, "homeBanners"), snap => {
@@ -1779,28 +1831,54 @@
       renderHomeBannerList();
     });
 
-    // 3. Inbox Only (2+ Posts + Image Link + Delete)
+    // 3. Inbox Only (2+ Posts + Image Link + Delete + Full Notification)
     window.sendInboxItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const title = document.getElementById("inboxTitleInp")?.value.trim() || "";
-      const body = document.getElementById("inboxBodyInp")?.value.trim() || "";
-      const imageUrl = document.getElementById("inboxImgInp")?.value.trim() || "";
-      if (!title && !body && !imageUrl) return showToast(lang === "my" ? "Inbox စာ သို့မဟုတ် ပုံ Link ထည့်ပါ။" : "Enter inbox title, text, or image URL.");
-      const now = Date.now();
-      const inbRef = push(ref(db, "inboxNotices"));
-      const annRef = push(ref(db, "announcements"));
-      await set(inbRef, { title, body, imageUrl, annId: annRef.key, createdAt: now });
-      await set(annRef, { tag: "INBOX", type: "inbox", title, description: body, imageUrl, inboxId: inbRef.key, createdAt: now });
-      document.getElementById("inboxTitleInp").value = "";
-      document.getElementById("inboxBodyInp").value = "";
-      document.getElementById("inboxImgInp").value = "";
-      pushNotification(lang === "my" ? `Inbox post တင်ပြီးပါပြီ (${title || "Image"}) — နောက်ထပ် Post ထပ်ရေးနိုင်ပါသည်။` : `Inbox post published (${title || "Image"}) — ready for next post.`);
+      const tInp = document.getElementById("inboxTitleInp");
+      const bInp = document.getElementById("inboxBodyInp");
+      const iInp = document.getElementById("inboxImgInp");
+      const title = tInp?.value.trim() || "";
+      const body = bInp?.value.trim() || "";
+      const imageUrl = iInp?.value.trim() || "";
+
+      if (!title && !body && !imageUrl) {
+        return showToast(lang === "my" ? "Inbox ခေါင်းစဉ်၊ စာကိုယ် သို့မဟုတ် ပုံ Link ထည့်ပါ။" : "Enter inbox title, body, or image URL.");
+      }
+
+      try {
+        const now = Date.now();
+        const inbRef = push(ref(db, "inboxNotices"));
+        await set(inbRef, { title, body, imageUrl, createdAt: now });
+        await set(ref(db, `announcements/${inbRef.key}`), {
+          tag: "INBOX",
+          type: "inbox",
+          title,
+          description: body,
+          imageUrl,
+          createdAt: now
+        });
+        if (tInp) tInp.value = "";
+        if (bInp) bInp.value = "";
+        if (iInp) iInp.value = "";
+        pushNotification(
+          lang === "my"
+            ? `Inbox "${title || "Post"}" တင်ပြီးပါပြီ — နောက်တစ်ခု ထပ်ရေးနိုင်ပါသည်။`
+            : `Inbox "${title || "Post"}" published — ready for next post.`
+        );
+      } catch (e) {
+        showToast("Inbox error: " + e.message);
+      }
     };
 
     window.delInboxItem = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      await remove(ref(db, `inboxNotices/${id}`));
-      pushNotification(lang === "my" ? "Inbox post ကို ဖျက်လိုက်ပါပြီ။" : "Inbox post deleted.");
+      try {
+        await remove(ref(db, `inboxNotices/${id}`));
+        await remove(ref(db, `announcements/${id}`));
+        pushNotification(lang === "my" ? "Inbox post ကို ဖျက်လိုက်ပါပြီ။" : "Inbox post deleted.");
+      } catch (e) {
+        showToast("Delete inbox error: " + e.message);
+      }
     };
 
     onValue(ref(db, "inboxNotices"), snap => {
@@ -1824,57 +1902,73 @@
     });
 
     // 4. Popup Only (Multi-Popup / Multi-Image + Delete + Full Notification) & Discount Only
-    async function syncActivePopupNode(list) {
-      if (list.length > 0) {
-        const latest = list[0];
-        await set(ref(db, "popup"), {
-          id: latest.id,
-          active: true,
-          tag: latest.tag || "POPUP",
-          title: latest.title || "",
-          description: latest.description || "",
-          imageUrl: latest.imageUrl || "",
-          items: list
-        });
-      } else {
-        await set(ref(db, "popup"), {
-          id: "",
-          active: false,
-          tag: "",
-          title: "",
-          description: "",
-          imageUrl: "",
-          items: []
-        });
-      }
-    }
-
     window.addPopupItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const tag = document.getElementById("popTag").value.trim() || "POPUP";
-      const title = document.getElementById("popTitle").value.trim();
-      const description = document.getElementById("popDesc").value.trim();
-      const imageUrl = document.getElementById("popImg").value.trim();
+      const tagInp = document.getElementById("popTag");
+      const titleInp = document.getElementById("popTitle");
+      const descInp = document.getElementById("popDesc");
+      const imgInp = document.getElementById("popImg");
+
+      const tag = tagInp?.value.trim() || "POPUP";
+      const title = titleInp?.value.trim() || "";
+      const description = descInp?.value.trim() || "";
+      const imageUrl = imgInp?.value.trim() || "";
+
       if (!title && !description && !imageUrl) {
         return showToast(lang === "my" ? "Popup ခေါင်းစဉ်၊ စာသား သို့မဟုတ် ပုံ Link ထည့်ပါ။" : "Enter popup title, description, or image URL.");
       }
-      const pRef = push(ref(db, "popupItems"));
-      const nextItem = { id: pRef.key, active: true, tag, title, description, imageUrl, createdAt: Date.now() };
-      await set(pRef, { tag, title, description, imageUrl, createdAt: nextItem.createdAt });
-      const updated = [nextItem, ...popupItemsList];
-      await syncActivePopupNode(updated);
-      document.getElementById("popTitle").value = "";
-      document.getElementById("popDesc").value = "";
-      document.getElementById("popImg").value = "";
-      pushNotification(lang === "my" ? `Popup "${title || tag}" ထည့်ပြီး Customer ဘက်တွင် ဖွင့်လိုက်ပါပြီ။` : `Popup "${title || tag}" added and enabled.`);
+
+      try {
+        const now = Date.now();
+        const pRef = push(ref(db, "popupItems"));
+        const payload = { id: pRef.key, active: true, tag, title, description, imageUrl, createdAt: now };
+        await set(pRef, payload);
+        await set(ref(db, "popup"), payload);
+        await set(ref(db, `announcements/${pRef.key}`), {
+          tag,
+          type: "popup",
+          title,
+          description,
+          imageUrl,
+          createdAt: now
+        });
+
+        if (titleInp) titleInp.value = "";
+        if (descInp) descInp.value = "";
+        if (imgInp) imgInp.value = "";
+        pushNotification(
+          lang === "my"
+            ? `Popup "${title || tag}" ကို တင်ပြီး Customer ဘက်သို့ ပို့လိုက်ပါပြီ။`
+            : `Popup "${title || tag}" posted and sent to Customer.`
+        );
+      } catch (e) {
+        showToast("Popup error: " + e.message);
+      }
     };
 
     window.deletePopupItem = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      await remove(ref(db, `popupItems/${id}`));
-      const updated = popupItemsList.filter(x => x.id !== id);
-      await syncActivePopupNode(updated);
-      pushNotification(lang === "my" ? "Popup ကို ဖျက်လိုက်ပါပြီ။" : "Popup deleted.");
+      try {
+        await remove(ref(db, `popupItems/${id}`));
+        await remove(ref(db, `announcements/${id}`));
+        const updated = popupItemsList.filter(x => x.id !== id);
+        if (updated.length > 0) {
+          const top = updated[0];
+          await set(ref(db, "popup"), {
+            id: top.id,
+            active: true,
+            tag: top.tag || "POPUP",
+            title: top.title || "",
+            description: top.description || "",
+            imageUrl: top.imageUrl || ""
+          });
+        } else {
+          await set(ref(db, "popup"), { id: "", active: false, tag: "", title: "", description: "", imageUrl: "" });
+        }
+        pushNotification(lang === "my" ? "Popup ကို ဖျက်လိုက်ပါပြီ။" : "Popup deleted.");
+      } catch (e) {
+        showToast("Delete popup error: " + e.message);
+      }
     };
 
     onValue(ref(db, "popupItems"), snap => {
