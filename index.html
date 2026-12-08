@@ -58,7 +58,7 @@
       background: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.65;
+      line-height: 1.6;
       padding-bottom: 36px;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -79,8 +79,8 @@
     }
 
     .hero-title {
-      font-size: 15.5px;
-      line-height: 1.4;
+      font-size: 15px;
+      line-height: 1.35;
       font-weight: 800;
       background: linear-gradient(90deg, var(--accent-2), #a5b4fc, #f472b6);
       -webkit-background-clip: text;
@@ -118,28 +118,28 @@
 
     .kpi-lbl {
       font-size: 10.5px;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--text-muted);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .kpi-val { font-size: 12.5px; line-height: 1.4; font-weight: 800; margin-top: 3px; word-break: break-word; }
+    .kpi-val { font-size: 12px; line-height: 1.4; font-weight: 800; margin-top: 3px; word-break: break-word; }
 
     .alert-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(99, 102, 241, 0.22);
+      background: rgba(99, 102, 241, 0.18);
       border: 1px solid var(--accent-2);
       border-radius: 12px;
       padding: 9px 11px;
       margin-bottom: 11px;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.5;
-      font-weight: 700;
+      font-weight: 600;
     }
     .alert-banner.show { display: flex; }
 
@@ -219,12 +219,33 @@
       flex-wrap: wrap;
     }
 
-    .card-title { font-size: 13.5px; line-height: 1.45; font-weight: 800; margin: 0; min-width: 0; }
-    .muted { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
-    .order-sub { color: var(--text-muted); font-size: 11.5px; line-height: 1.55; margin-top: 3px; word-break: break-word; white-space: pre-line; }
+    .card-title { font-size: 13px; line-height: 1.45; font-weight: 800; margin: 0; min-width: 0; }
+    .muted { color: var(--text-muted); font-size: 11px; line-height: 1.55; }
+    .order-sub { color: var(--text-muted); font-size: 10.5px; line-height: 1.5; margin-top: 2px; word-break: break-word; }
 
-    .guide-list { margin: 6px 0 0 0; padding-left: 18px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
-    .guide-list li { margin-bottom: 6px; }
+    /* Compact synced post items */
+    .synced-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+    .synced-item:last-child { margin-bottom: 0; }
+    .synced-title { font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--text-main); word-break: break-word; }
+    .synced-sub { font-size: 10.5px; line-height: 1.45; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+    .synced-thumb {
+      width: 100%;
+      max-height: 115px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: block;
+      background: var(--bg-card);
+    }
+
+    .guide-list { margin: 4px 0 0 0; padding-left: 16px; color: var(--text-muted); font-size: 11px; line-height: 1.65; }
+    .guide-list li { margin-bottom: 5px; }
 
     .search-box-wrap { position: relative; margin-bottom: 7px; display: flex; gap: 6px; align-items: center; }
 
@@ -246,8 +267,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       margin-bottom: 6px;
-      font-size: 11.5px;
-      line-height: 1.5;
+      font-size: 11px;
+      line-height: 1.45;
       cursor: pointer;
     }
     .search-hit-item:last-child { margin-bottom: 0; }
@@ -259,7 +280,7 @@
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-muted);
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 1.35;
       font-weight: 700;
       cursor: pointer;
@@ -274,8 +295,8 @@
       background: var(--bg-card-2);
       border: 1.5px solid var(--border);
       border-radius: 13px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 11px;
+      margin-bottom: 11px;
       animation: sideBeamPulse 3.2s ease-in-out infinite;
     }
     .order-card:last-child { margin-bottom: 0; }
@@ -287,9 +308,10 @@
       gap: 8px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
+      font-size: 12px;
     }
-    .order-user-line { font-size: 12px; font-weight: 700; color: var(--accent-2); margin-top: 7px; }
-    .order-pkg-line { font-size: 12.5px; font-weight: 700; margin-top: 4px; }
+    .order-user-line { font-size: 11px; font-weight: 700; color: var(--accent-2); margin-top: 6px; }
+    .order-pkg-line { font-size: 11.5px; font-weight: 700; margin-top: 3px; }
 
     .detail-box {
       margin-top: 7px;
@@ -297,8 +319,8 @@
       border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 11.5px;
-      line-height: 1.6;
+      font-size: 11px;
+      line-height: 1.55;
     }
     .detail-row {
       display: flex;
@@ -344,31 +366,31 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 11px;
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.14));
       border: 1px solid rgba(99, 102, 241, 0.35);
       margin-bottom: 10px;
     }
-    .disc-preview-main { font-size: 13px; font-weight: 800; color: var(--text-main); }
-    .disc-preview-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .disc-preview-main { font-size: 12px; font-weight: 800; color: var(--text-main); }
+    .disc-preview-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
 
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; line-height: 1.3; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .badge { padding: 2px 7px; border-radius: 999px; font-size: 10px; line-height: 1.3; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
     .b-done { background: rgba(34, 197, 94, 0.2); color: var(--ok); }
     .b-reject { background: rgba(244, 63, 94, 0.2); color: var(--bad); }
 
     .field { margin-bottom: 10px; }
-    .label { display: block; font-size: 11.5px; line-height: 1.5; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    .label { display: block; font-size: 11px; line-height: 1.45; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
     .ctrl {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-main);
-      font-size: 12.5px;
-      line-height: 1.55;
+      font-size: 12px;
+      line-height: 1.5;
       font-family: inherit;
       outline: none;
     }
@@ -380,7 +402,7 @@
       border: none;
       border-radius: 10px;
       padding: 8px 11px;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.35;
       font-weight: 700;
       cursor: pointer;
@@ -399,12 +421,12 @@
     .btn-warn { background: var(--warn); color: #111; }
     .btn-bad { background: var(--bad); color: #fff; }
     .btn-sec { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-xs { padding: 4px 8px; font-size: 10.5px; border-radius: 7px; }
-    .btn-sm { padding: 6px 9px; font-size: 11px; border-radius: 8px; }
+    .btn-xs { padding: 4px 7px; font-size: 10px; border-radius: 7px; }
+    .btn-sm { padding: 6px 9px; font-size: 10.5px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
     .chat-box {
-      height: 250px;
+      height: 245px;
       overflow-y: auto;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
@@ -415,23 +437,13 @@
       flex-direction: column;
       gap: 8px;
     }
-    .msg { max-width: 82%; padding: 8px 11px; border-radius: 11px; font-size: 12px; line-height: 1.55; word-break: break-word; }
+    .msg { max-width: 82%; padding: 8px 10px; border-radius: 11px; font-size: 11.5px; line-height: 1.5; word-break: break-word; }
     .msg.admin { align-self: flex-end; background: var(--accent); color: #fff; }
     .msg.customer { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border); }
-    .msg-meta { font-size: 10px; opacity: 0.72; margin-top: 2px; }
+    .msg-meta { font-size: 9.5px; opacity: 0.72; margin-top: 2px; }
 
     .chat-send-row { display: flex; gap: 8px; align-items: center; }
-    .chat-send-btn { min-width: 78px; height: 42px; flex-shrink: 0; }
-
-    .preview-thumb {
-      width: 100%;
-      max-height: 155px;
-      object-fit: cover;
-      border-radius: 9px;
-      margin-top: 7px;
-      display: block;
-      background: var(--bg-card);
-    }
+    .chat-send-btn { min-width: 76px; height: 40px; flex-shrink: 0; }
 
     .toast {
       position: fixed;
@@ -443,7 +455,7 @@
       border: 1px solid var(--accent-2);
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.45;
       font-weight: 700;
       z-index: 95;
@@ -468,23 +480,23 @@
   <div class="wrap">
     <!-- Login Card -->
     <div id="loginCard" class="card">
-      <div class="card-head-flex"><div class="card-title" data-t="loginTitle">Admin Login</div></div>
+      <div class="card-head-flex"><div class="card-title" data-t="loginTitle">Admin Portal Sign-In</div></div>
       <div class="field">
         <label class="label">Email</label>
-        <input id="admEmail" type="email" class="ctrl" placeholder="admin@example.com" />
+        <input id="admEmail" type="email" class="ctrl" placeholder="admin@safezone.store" />
       </div>
       <div class="field">
         <label class="label" data-t="password">Password</label>
         <input id="admPass" type="password" class="ctrl" placeholder="••••••••" />
       </div>
-      <button type="button" class="btn btn-primary btn-block" onclick="adminLogin()" data-t="loginBtn">Login</button>
+      <button type="button" class="btn btn-primary btn-block" onclick="adminLogin()" data-t="loginBtn">Sign In</button>
     </div>
 
     <!-- Admin Content -->
     <div id="adminContent" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <span id="admSessionInfo" class="muted" style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-        <button type="button" class="btn btn-sec btn-sm" onclick="adminLogout()" data-t="logoutBtn">Logout</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="adminLogout()" data-t="logoutBtn">Sign Out</button>
       </div>
 
       <!-- Notification Banner -->
@@ -496,15 +508,15 @@
       <!-- Summary KPIs -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-lbl" data-t="totalUsersLbl">အသုံးပြုသူ ဦးရေ</div>
+          <div class="kpi-lbl" data-t="totalUsersLbl">Active Users</div>
           <div id="kpiUsers" class="kpi-val" style="color:var(--accent-2);">0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-lbl" data-t="profitLbl">အမြတ် (Done)</div>
+          <div class="kpi-lbl" data-t="profitLbl">Net Profit</div>
           <div id="kpiProfit" class="kpi-val" style="color:var(--ok);">0 MMK</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-lbl" data-t="costLbl">အရင်း (Done)</div>
+          <div class="kpi-lbl" data-t="costLbl">Total Cost</div>
           <div id="kpiCost" class="kpi-val" style="color:var(--warn);">0 MMK</div>
         </div>
       </div>
@@ -515,11 +527,11 @@
           <span data-t="tabOrders">Orders</span>
           <span id="ordAlertBadge" class="dot-badge">0</span>
         </button>
-        <button type="button" class="tab" data-tab="inbox" onclick="switchTab('inbox')" data-t="tabInbox">Inbox/Banner</button>
-        <button type="button" class="tab" data-tab="promo" onclick="switchTab('promo')" data-t="tabPromo">Popup/Disc</button>
+        <button type="button" class="tab" data-tab="inbox" onclick="switchTab('inbox')" data-t="tabInbox">Inbox &amp; Banner</button>
+        <button type="button" class="tab" data-tab="promo" onclick="switchTab('promo')" data-t="tabPromo">Popup &amp; Promo</button>
         <button type="button" class="tab" data-tab="giveaway" onclick="switchTab('giveaway')" data-t="tabGiveaway">Giveaway</button>
         <button type="button" class="tab" data-tab="chat" onclick="switchTab('chat')">
-          <span data-t="tabChat">Chat</span>
+          <span data-t="tabChat">Support</span>
           <span id="chatAlertBadge" class="dot-badge">0</span>
         </button>
       </div>
@@ -528,10 +540,10 @@
       <section id="panel-orders" class="panel active">
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="ordersHeading">Orders</div>
+            <div class="card-title" data-t="ordersHeading">Order Management</div>
             <div style="display:flex; gap:6px; flex-shrink:0;">
-              <button type="button" class="btn btn-sec btn-sm" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset 0</button>
-              <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Daily Slip -> Drive</button>
+              <button type="button" class="btn btn-sec btn-sm" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset Cycle</button>
+              <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Export Slip</button>
             </div>
           </div>
           <div id="dailySalesSummary" class="muted" style="margin-bottom:10px;"></div>
@@ -542,7 +554,7 @@
               type="search"
               class="ctrl"
               style="flex:1;"
-              placeholder="စာလုံး သို့မဟုတ် ဂဏန်း တစ်လုံး ရိုက်ရှာပါ..."
+              placeholder="Search order ID, player ID, name, or ref..."
               oninput="onOrderSearchInput(this.value)"
             />
             <button type="button" class="btn btn-sec btn-sm" onclick="clearOrderSearch()">✕</button>
@@ -552,90 +564,90 @@
 
           <div class="filter-row">
             <button type="button" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
-            <button type="button" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')" data-t="fltReject">Reject</button>
-            <button type="button" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')" data-t="fltDone">Done</button>
+            <button type="button" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')" data-t="fltReject">Rejected</button>
+            <button type="button" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')" data-t="fltDone">Completed</button>
           </div>
 
           <div id="ordersList"></div>
         </div>
       </section>
 
-      <!-- 2. TOP BANNER TICKER + BANNER IMAGE ONLY (4-LINE TITLE + 3+ IMAGES) + INBOX ONLY -->
+      <!-- 2. TOP BANNER TICKER + BANNER IMAGE ONLY + INBOX ONLY -->
       <section id="panel-inbox" class="panel">
-        <!-- A. Top Banner Ticker (Customer Home Top Bar) -->
+        <!-- A. Top Banner Ticker -->
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="tickerSectionTitle">Top Banner ပြေးစာ</div>
+            <div class="card-title" data-t="tickerSectionTitle">Top Header Ticker</div>
           </div>
           <div class="field">
-            <label class="label" data-t="tickerTextLbl">ပြေးမည့် စာသား</label>
-            <input id="tickerTextInp" type="text" class="ctrl" placeholder="ဥပမာ - SafeZone Gaming Store မှ ကြိုဆိုပါသည်" />
+            <label class="label" data-t="tickerTextLbl">Announcement Text</label>
+            <input id="tickerTextInp" type="text" class="ctrl" placeholder="Instant top-up available 24/7 on SafeZone Store." />
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="postTicker()" data-t="postBtn">Post တင်မည်</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="postTicker()" data-t="postBtn">Publish Ticker</button>
           <div id="tickerPostsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- B. Banner Image Only (4-Line Title + Up to 3+ Banner Images + Delete) -->
+        <!-- B. Banner Image Only (Image Only — no text overlaid on customer banner) -->
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="bannerSectionTitle">Banner ပုံ သီးသန့် (၃ ပုံအထိ ထည့်နိုင်)</div>
-            <span id="bannerCountBadge" class="badge b-done">0 / 3+</span>
+            <div class="card-title" data-t="bannerSectionTitle">Storefront Banner Image</div>
+            <span id="bannerCountBadge" class="badge b-done">0</span>
           </div>
           <div class="field">
-            <label class="label" data-t="bannerTitle4Lbl">Title (၄ ကြောင်းအထိ ထည့်နိုင်)</label>
-            <textarea id="bannerTitle4Inp" rows="4" class="ctrl" style="resize:vertical;" placeholder="၁ ကြောင်း&#10;၂ ကြောင်း&#10;၃ ကြောင်း&#10;၄ ကြောင်း"></textarea>
+            <label class="label" data-t="bannerTitleLbl">Title</label>
+            <input id="bannerTitleInp" type="text" class="ctrl" placeholder="Seasonal Top-Up Campaign" />
           </div>
           <div class="field">
-            <label class="label" data-t="bannerImgLbl">Banner ပုံ Link (Image URL)</label>
+            <label class="label" data-t="bannerImgLbl">Image URL</label>
             <input id="bannerImgInp" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../banner1.png" />
           </div>
-          <button type="button" class="btn btn-ok btn-block" onclick="addHomeBanner()" data-t="addBannerBtn">Add Banner Image</button>
+          <button type="button" class="btn btn-ok btn-block" onclick="addHomeBanner()" data-t="addBannerBtn">Add Banner</button>
           <div id="homeBannerList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- C. Inbox Only (2+ Posts + Image Link + Delete + Full Noti) -->
+        <!-- C. Inbox Only -->
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="inboxSectionTitle">Inbox သီးသန့် (၂ ခုအထက် ထည့်နိုင်)</div>
+            <div class="card-title" data-t="inboxSectionTitle">Customer Inbox</div>
           </div>
           <div class="field">
-            <label class="label" data-t="titleLbl">Inbox ခေါင်းစဉ်</label>
-            <input id="inboxTitleInp" type="text" class="ctrl" placeholder="ငွေဖြည့် / Order သတိပေးချက်" />
+            <label class="label" data-t="titleLbl">Title</label>
+            <input id="inboxTitleInp" type="text" class="ctrl" placeholder="Order & Payment Notice" />
           </div>
           <div class="field">
-            <label class="label" data-t="descLbl">Inbox စာကိုယ်</label>
+            <label class="label" data-t="descLbl">Message</label>
             <textarea id="inboxBodyInp" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
           <div class="field">
-            <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
+            <label class="label" data-t="imgUrlLbl">Image URL</label>
             <input id="inboxImgInp" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../inbox1.png" />
           </div>
           <button type="button" class="btn btn-primary btn-block" onclick="sendInboxItem()" data-t="sendInboxBtn">Post Now</button>
           <div id="inboxItemsList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- D. Clear GitHub Image Guide -->
+        <!-- D. GitHub Image Guide -->
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="imgGuideTitle">GitHub ပုံတင်နည်း</div>
+            <div class="card-title" data-t="imgGuideTitle">Image Hosting Guide</div>
           </div>
           <ul class="guide-list">
-            <li data-t="guide1">GitHub Repo ထဲတွင် <strong>Add file &gt; Upload files</strong> နှိပ်ပြီး <code>banner1.png</code> လို extension တစ်ခုတည်းပါသော ပုံဖိုင်တင်ပါ။</li>
-            <li data-t="guide2">Commit ပြီးနောက် ပုံကိုဖွင့်ပြီး <strong>Raw</strong> ခလုတ်နှိပ်၍ <code>https://raw.githubusercontent.com/...</code> link ကို ကူးယူပါ (<code>/blob/</code> page link မသုံးပါနှင့်)။</li>
-            <li data-t="guide3">Repo ကို <strong>Public</strong> ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စသော link ကိုသာ ထည့်ပါ။</li>
+            <li data-t="guide1">Upload image files directly to your public GitHub repository (e.g., <code>banner1.png</code>).</li>
+            <li data-t="guide2">Open the uploaded file and copy the <strong>Raw</strong> URL (<code>https://raw.githubusercontent.com/...</code>), not a <code>/blob/</code> link.</li>
+            <li data-t="guide3">Ensure the URL starts with <code>https://</code> without extra spaces.</li>
           </ul>
         </div>
       </section>
 
-      <!-- 3. POPUP ONLY (MULTI-POPUP + DELETE + FULL NOTI) & DISCOUNT ONLY -->
+      <!-- 3. POPUP ONLY & DISCOUNT ONLY -->
       <section id="panel-promo" class="panel">
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="popTitle">Popup သီးသန့်</div>
+            <div class="card-title" data-t="popTitle">Promotional Popup</div>
           </div>
           <div class="field">
             <label class="label" data-t="tagLbl">Tag</label>
-            <input id="popTag" type="text" class="ctrl" placeholder="POPUP" />
+            <input id="popTag" type="text" class="ctrl" placeholder="PROMO" />
           </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
@@ -646,7 +658,7 @@
             <textarea id="popDesc" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
           <div class="field">
-            <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
+            <label class="label" data-t="imgUrlLbl">Image URL</label>
             <input id="popImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../popup1.png" />
           </div>
           <button type="button" class="btn btn-primary btn-block" onclick="addPopupItem()" data-t="addPopupBtn">Add Popup</button>
@@ -655,22 +667,22 @@
 
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="discTitle">Discount သီးသန့်</div>
+            <div class="card-title" data-t="discTitle">Store Discount</div>
           </div>
           <div id="discountLiveBox" class="disc-preview-pill"></div>
           <div class="row-2">
             <div class="field">
-              <label class="label" data-t="pctLbl">ရာခိုင်နှုန်း (%)</label>
+              <label class="label" data-t="pctLbl">Discount (%)</label>
               <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" oninput="renderDiscountStatus()" />
             </div>
             <div class="field">
-              <label class="label" data-t="amtLbl">ငွေပမာဏ (MMK)</label>
+              <label class="label" data-t="amtLbl">Discount (MMK)</label>
               <input id="discAmt" type="number" class="ctrl" min="0" value="0" oninput="renderDiscountStatus()" />
             </div>
           </div>
           <div class="row-2">
-            <button type="button" class="btn btn-ok" onclick="saveDiscount()" data-t="saveBtn">သိမ်းမည်</button>
-            <button type="button" class="btn btn-sec" onclick="clearDiscount()" data-t="resetZeroBtn">0 ကစရန်</button>
+            <button type="button" class="btn btn-ok" onclick="saveDiscount()" data-t="saveBtn">Save Discount</button>
+            <button type="button" class="btn btn-sec" onclick="clearDiscount()" data-t="resetZeroBtn">Reset to 0</button>
           </div>
         </div>
       </section>
@@ -679,36 +691,36 @@
       <section id="panel-giveaway" class="panel">
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="gaCreateTitle">Giveaway သီးသန့်</div>
+            <div class="card-title" data-t="gaCreateTitle">Giveaway Campaign</div>
           </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
             <input id="gaTitle" type="text" class="ctrl" />
           </div>
           <div class="field">
-            <label class="label" data-t="descLbl">Detail</label>
+            <label class="label" data-t="descLbl">Details</label>
             <textarea id="gaDetail" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
           <div class="field">
-            <label class="label" data-t="imgUrlLbl">ပုံ Link (Image URL)</label>
+            <label class="label" data-t="imgUrlLbl">Image URL</label>
             <input id="gaImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../giveaway.png" />
           </div>
           <div class="row-2">
             <div class="field">
-              <label class="label" data-t="gaStartLbl">စတင်မည့် အချိန် (Auto Start)</label>
+              <label class="label" data-t="gaStartLbl">Start Time</label>
               <input id="gaStartAt" type="datetime-local" class="ctrl" />
             </div>
             <div class="field">
-              <label class="label" data-t="gaEndLbl">ပိတ်မည့် အချိန် (Auto End)</label>
+              <label class="label" data-t="gaEndLbl">End Time</label>
               <input id="gaEndAt" type="datetime-local" class="ctrl" />
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="addGiveaway()" data-t="publishBtn">Giveaway တင်မည်</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="addGiveaway()" data-t="publishBtn">Publish Giveaway</button>
         </div>
 
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="gaActiveTitle">တင်ထားသော Giveaway များ</div>
+            <div class="card-title" data-t="gaActiveTitle">Scheduled Giveaways</div>
           </div>
           <div id="gaList"></div>
         </div>
@@ -718,15 +730,15 @@
       <section id="panel-chat" class="panel">
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="tabChat">Chat</div>
+            <div class="card-title" data-t="tabChat">Customer Support</div>
           </div>
           <div class="field">
-            <label class="label" data-t="custLbl">Customer</label>
+            <label class="label" data-t="custLbl">Customer Thread</label>
             <select id="chatThreadSelect" class="ctrl" onchange="selectThread(this.value)"></select>
           </div>
           <div id="chatBox" class="chat-box"></div>
           <div class="chat-send-row">
-            <input id="chatInput" type="text" class="ctrl" style="flex:1;" placeholder="..." />
+            <input id="chatInput" type="text" class="ctrl" style="flex:1;" placeholder="Write a reply..." />
             <button type="button" class="btn btn-primary chat-send-btn" onclick="sendAdminMsg()" data-t="sendBtn">Send</button>
           </div>
         </div>
@@ -758,158 +770,186 @@
     const db = getDatabase(app);
 
     const QUICK_REJECT_REASONS = {
-      my: ["Slip Ref မမှန်ပါ", "Player ID / Server မှားနေပါသည်", "ငွေလွှဲမဝင်သေးပါ"],
-      en: ["Invalid Slip Reference", "Wrong Player ID / Server", "Payment Not Received"]
+      my: ["Slip Reference မကိုက်ညီပါ", "Player ID / Server မှားယွင်းနေပါသည်", "ငွေလွှဲအတည်ပြုချက် မရရှိသေးပါ"],
+      en: ["Invalid Slip Reference", "Incorrect Player ID or Server", "Payment Not Yet Verified"]
     };
 
     const TXT = {
       my: {
-        loginTitle: "Admin Login",
+        loginTitle: "Admin Portal ဝင်ရောက်ရန်",
         password: "စကားဝှက်",
-        loginBtn: "ဝင်မည်",
+        loginBtn: "ဝင်ရောက်မည်",
         logoutBtn: "ထွက်မည်",
-        totalUsersLbl: "အသုံးပြုသူ ဦးရေ",
-        profitLbl: "အမြတ် (Done)",
-        costLbl: "အရင်း (Done)",
+        totalUsersLbl: "အသုံးပြုသူများ",
+        profitLbl: "အသားတင် အမြတ်",
+        costLbl: "စုစုပေါင်း အရင်း",
         tabOrders: "Orders",
-        tabInbox: "Inbox/Banner",
-        tabPromo: "Popup/Disc",
+        tabInbox: "Inbox & Banner",
+        tabPromo: "Popup & Promo",
         tabGiveaway: "Giveaway",
-        tabChat: "Chat",
-        ordersHeading: "မှာယူမှု စာရင်း",
-        resetZeroBtn: "0 ကစရန်",
-        exportDailyBtn: "Daily Slip -> Drive",
-        searchPh: "စာလုံး သို့မဟုတ် ဂဏန်း တစ်လုံး ရိုက်ရှာပါ...",
+        tabChat: "Support",
+        ordersHeading: "မှာယူမှု စီမံခန့်ခွဲမှု",
+        resetZeroBtn: "စာရင်းပြန်စရန်",
+        exportDailyBtn: "နေ့စဉ် Slip ထုတ်ရန်",
+        searchPh: "Order ID, Player ID, နာမည် သို့မဟုတ် Ref ရှာရန်...",
         fltPending: "Pending",
-        fltReject: "Reject",
-        fltDone: "Done",
-        tickerSectionTitle: "Top Banner ပြေးစာ",
-        tickerTextLbl: "ပြေးမည့် စာသား",
-        postBtn: "Post တင်မည်",
-        bannerSectionTitle: "Banner ပုံ သီးသန့် (၃ ပုံအထိ ထည့်နိုင်)",
-        bannerTitle4Lbl: "Title (၄ ကြောင်းအထိ ထည့်နိုင်)",
-        bannerImgLbl: "Banner ပုံ Link (Image URL)",
-        addBannerBtn: "Add Banner Image",
-        inboxSectionTitle: "Inbox သီးသန့် (၂ ခုအထက် ထည့်နိုင်)",
+        fltReject: "Rejected",
+        fltDone: "Completed",
+        tickerSectionTitle: "Top Header ပြေးစာ",
+        tickerTextLbl: "ကြေညာချက် စာသား",
+        postBtn: "တင်မည်",
+        bannerSectionTitle: "Storefront Banner ပုံ",
+        bannerTitleLbl: "Title",
+        bannerImgLbl: "Image URL",
+        addBannerBtn: "Banner ထည့်မည်",
+        inboxSectionTitle: "Customer Inbox",
         sendInboxBtn: "Post Now",
-        tagLbl: "အမျိုးအစား (Tag)",
+        tagLbl: "Tag",
         titleLbl: "ခေါင်းစဉ်",
-        descLbl: "အသေးစိတ်",
-        imgUrlLbl: "ပုံ Link (Image URL)",
+        descLbl: "အကြောင်းအရာ",
+        imgUrlLbl: "Image URL",
         publishBtn: "Giveaway တင်မည်",
-        addPopupBtn: "Add Popup",
-        gaStartLbl: "စတင်မည့် အချိန် (Auto Start)",
-        gaEndLbl: "ပိတ်မည့် အချိန် (Auto End)",
-        imgGuideTitle: "GitHub ပုံတင်နည်း",
-        guide1: "GitHub Repo ထဲတွင် <strong>Add file &gt; Upload files</strong> နှိပ်ပြီး <code>banner1.png</code> လို extension တစ်ခုတည်းပါသော ပုံဖိုင်တင်ပါ။",
-        guide2: "Commit ပြီးနောက် ပုံကိုဖွင့်ပြီး <strong>Raw</strong> ခလုတ်နှိပ်၍ <code>https://raw.githubusercontent.com/...</code> link ကို ကူးယူပါ (<code>/blob/</code> page link မသုံးပါနှင့်)။",
-        guide3: "Repo ကို <strong>Public</strong> ထားပါ။ Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စသော link ကိုသာ ထည့်ပါ။",
-        discTitle: "Discount သီးသန့်",
-        pctLbl: "ရာခိုင်နှုန်း (%)",
-        amtLbl: "ငွေပမာဏ (MMK)",
-        popTitle: "Popup သီးသန့်",
-        gaCreateTitle: "Giveaway သီးသန့်",
-        gaActiveTitle: "တင်ထားသော Giveaway များ",
-        custLbl: "ဝယ်ယူသူ (Customer)",
-        saveBtn: "သိမ်းမည်",
+        addPopupBtn: "Popup ထည့်မည်",
+        gaStartLbl: "စတင်ချိန်",
+        gaEndLbl: "ပြီးဆုံးချိန်",
+        imgGuideTitle: "ပုံ Link ထည့်သွင်းရန် လမ်းညွှန်",
+        guide1: "Public ဖြစ်သော GitHub Repository ထဲသို့ ပုံဖိုင် (ဥပမာ <code>banner1.png</code>) ကို တိုက်ရိုက် Upload တင်ပါ။",
+        guide2: "တင်ပြီးနောက် ပုံကိုဖွင့်၍ <strong>Raw</strong> ခလုတ်မှ <code>https://raw.githubusercontent.com/...</code> link ကို ကူးယူပါ (<code>/blob/</code> link မသုံးပါနှင့်)။",
+        guide3: "Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စတင်သော link အပြည့်အစုံကို ထည့်သွင်းပါ။",
+        discTitle: "Store Discount သတ်မှတ်ချက်",
+        pctLbl: "လျှော့ဈေး (%)",
+        amtLbl: "လျှော့ဈေး (MMK)",
+        popTitle: "Promotional Popup",
+        gaCreateTitle: "Giveaway Campaign",
+        gaActiveTitle: "စီစဉ်ထားသော Giveaway များ",
+        custLbl: "Customer ဆွေးနွေးမှု",
+        saveBtn: "သိမ်းဆည်းမည်",
         sendBtn: "ပို့မည်",
-        chatPh: "အကြောင်းပြန်စာ ရေးပါ...",
-        delBtn: "ဖျက်ရန်",
+        chatPh: "ပြန်ကြားစာ ရေးသားပါ...",
+        delBtn: "ဖျက်မည်",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All Info",
-        copiedToast: "ကူးယူပြီးပါပြီ ✓",
-        notAdminToast: "ဒီ Email သည် Admin ဝင်ခွင့် မရှိပါ။",
-        confirmDelOrder: "ဒီ Order ကို ဖျက်မှာ သေချာလား?",
-        orderDeletedToast: "Order ကို ဖျက်လိုက်ပါပြီ ✓",
-        rejectReasonLbl: "Order ထဲတွင် သိမ်းမည့် Reject အကြောင်းပြချက်",
-        rejectReasonPh: "အကြောင်းပြချက် ရေးပါ...",
-        confirmRejectBtn: "Reject လုပ်ပြီး သိမ်းမည်",
+        copiedToast: "Clipboard သို့ ကူးယူပြီးပါပြီ။",
+        notAdminToast: "ဤ Account သည် Admin ဝင်ရောက်ခွင့် မရှိပါ။",
+        confirmDelOrder: "ဤ Order ကို အပြီးဖျက်ရန် သေချာပါသလား?",
+        orderDeletedToast: "Order ကို စနစ်ထဲမှ ဖယ်ရှားပြီးပါပြီ။",
+        rejectReasonLbl: "Order တွင် မှတ်တမ်းတင်မည့် Reject အကြောင်းပြချက်",
+        rejectReasonPh: "အကြောင်းပြချက် ရေးထည့်ပါ...",
+        confirmRejectBtn: "Reject အတည်ပြုမည်",
         cancelBtn: "မလုပ်တော့ပါ",
-        confirmYesBtn: "တကယ်လုပ်မည်",
-        confirmNoBtn: "မလုပ်ဘူး",
-        askConfirmPrefix: "တကယ်လုပ်မှာလား —",
-        rejectSentToast: "Order ကို Reject လုပ်ပြီး အကြောင်းပြချက် သိမ်းပြီးပါပြီ ✓",
-        doneDoneToast: "Order ကို Done အဖြစ် အတည်ပြုပြီးပါပြီ ✓",
-        pendingDoneToast: "Order ကို Pending အဖြစ် ပြောင်းပြီးပါပြီ ✓",
-        resetZeroToast: "အမြတ်/အရင်း တွက်ချက်မှုကို 0 ကနေ ပြန်စပြီးပါပြီ ✓",
-        newOrderAlert: "Order အသစ် ဝင်လာပါပြီ!",
-        newChatToast: "Customer ဘက်မှ Chat စာသစ် ရောက်လာပါပြီ",
-        dailyExported: "Daily Slip သိမ်းပြီးပါပြီ၊ အမြတ်/အရင်းကို 0 ကနေ ပြန်စထားပါတယ် ✓"
+        confirmYesBtn: "အတည်ပြုသည်",
+        confirmNoBtn: "မလုပ်ပါ",
+        askConfirmPrefix: "အခြေအနေကို —",
+        askConfirmSuffix: "အဖြစ် ပြောင်းလဲရန် သေချာပါသလား။",
+        rejectSentToast: "Order ကို Reject အဖြစ် မှတ်တမ်းတင်ပြီးပါပြီ။",
+        doneDoneToast: "Order ကို Completed အဖြစ် အတည်ပြုပြီးပါပြီ။",
+        pendingDoneToast: "Order ကို Pending အဖြစ် ပြောင်းလဲပြီးပါပြီ။",
+        resetZeroToast: "လက်ရှိ အမြတ်/အရင်း တွက်ချက်မှုကို 0 မှ ပြန်လည်စတင်ပြီးပါပြီ။",
+        newOrderAlert: "မှာယူမှုအသစ် ဝင်ရောက်လာပါသည်။",
+        newChatToast: "Customer ထံမှ မက်ဆေ့ချ်အသစ် ရောက်ရှိလာပါသည်။",
+        dailyExported: "နေ့စဉ် Sales Slip ကို သိမ်းဆည်းပြီး စာရင်းကို 0 မှ ပြန်စတင်ပြီးပါပြီ။",
+        tickerPublished: "Top Header ပြေးစာကို Customer Storefront သို့ ပို့ပေးပြီးပါပြီ။",
+        tickerDeleted: "Top Header ပြေးစာကို ဖယ်ရှားပြီးပါပြီ။",
+        bannerPublished: "Storefront Banner ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။",
+        bannerDeleted: "Storefront Banner ကို ဖယ်ရှားပြီးပါပြီ။",
+        inboxPublished: "Inbox ကြေညာချက်ကို ပို့ပေးပြီးပါပြီ။ နောက်ထပ် post ထပ်မံတင်နိုင်ပါသည်။",
+        inboxDeleted: "Inbox ကြေညာချက်ကို ဖယ်ရှားပြီးပါပြီ။",
+        popupPublished: "Promotional Popup ကို အောင်မြင်စွာ ဖွင့်လှစ်ပြီးပါပြီ။",
+        popupDeleted: "Promotional Popup ကို ဖယ်ရှားပြီးပါပြီ။",
+        discountSaved: "Store Discount သတ်မှတ်ချက်ကို သိမ်းဆည်းပြီးပါပြီ။",
+        discountReset: "Store Discount ကို 0 သို့ ပြန်လည်သတ်မှတ်ပြီးပါပြီ။",
+        giveawayPublished: "Giveaway Campaign ကို အချိန်ဇယားအတိုင်း တင်ပြီးပါပြီ။",
+        giveawayDeleted: "Giveaway Campaign ကို ဖယ်ရှားပြီးပါပြီ။",
+        emptyInputErr: "လိုအပ်သော အချက်အလက်ကို ဖြည့်သွင်းပါ။"
       },
       en: {
-        loginTitle: "Admin Login",
+        loginTitle: "Admin Portal Sign-In",
         password: "Password",
-        loginBtn: "Login",
-        logoutBtn: "Logout",
-        totalUsersLbl: "Total Users",
-        profitLbl: "Profit (Done)",
-        costLbl: "Cost (Done)",
+        loginBtn: "Sign In",
+        logoutBtn: "Sign Out",
+        totalUsersLbl: "Active Users",
+        profitLbl: "Net Profit",
+        costLbl: "Total Cost",
         tabOrders: "Orders",
-        tabInbox: "Inbox/Banner",
-        tabPromo: "Popup/Disc",
+        tabInbox: "Inbox & Banner",
+        tabPromo: "Popup & Promo",
         tabGiveaway: "Giveaway",
-        tabChat: "Chat",
-        ordersHeading: "Orders",
-        resetZeroBtn: "Reset 0",
-        exportDailyBtn: "Daily Slip -> Drive",
-        searchPh: "Type any letter or digit to search...",
+        tabChat: "Support",
+        ordersHeading: "Order Management",
+        resetZeroBtn: "Reset Cycle",
+        exportDailyBtn: "Export Slip",
+        searchPh: "Search order ID, player ID, name, or ref...",
         fltPending: "Pending",
-        fltReject: "Reject",
-        fltDone: "Done",
-        tickerSectionTitle: "Top Banner Ticker",
-        tickerTextLbl: "Ticker Text",
-        postBtn: "Post",
-        bannerSectionTitle: "Banner Image Only (3+ Banners)",
-        bannerTitle4Lbl: "Title (Up to 4 Lines)",
-        bannerImgLbl: "Banner Image URL",
-        addBannerBtn: "Add Banner Image",
-        inboxSectionTitle: "Inbox Only (2+ Posts + Image)",
+        fltReject: "Rejected",
+        fltDone: "Completed",
+        tickerSectionTitle: "Top Header Ticker",
+        tickerTextLbl: "Announcement Text",
+        postBtn: "Publish Ticker",
+        bannerSectionTitle: "Storefront Banner Image",
+        bannerTitleLbl: "Title",
+        bannerImgLbl: "Image URL",
+        addBannerBtn: "Add Banner",
+        inboxSectionTitle: "Customer Inbox",
         sendInboxBtn: "Post Now",
         tagLbl: "Tag",
         titleLbl: "Title",
-        descLbl: "Description",
+        descLbl: "Message",
         imgUrlLbl: "Image URL",
-        publishBtn: "Post Giveaway",
+        publishBtn: "Publish Giveaway",
         addPopupBtn: "Add Popup",
-        gaStartLbl: "Start Time (Auto Start)",
-        gaEndLbl: "End Time (Auto End)",
-        imgGuideTitle: "GitHub Upload Guide",
-        guide1: "Open your repo, tap <strong>Add file &gt; Upload files</strong>, and upload with a single extension like <code>banner1.png</code>.",
-        guide2: "After Commit, open the image and tap <strong>Raw</strong> to copy the <code>https://raw.githubusercontent.com/...</code> link (not <code>/blob/</code>).",
-        guide3: "Keep repo <strong>Public</strong>, remove spaces, and use a direct <code>https://</code> image URL.",
-        discTitle: "Discount Only",
-        pctLbl: "Percent (%)",
-        amtLbl: "Amount (MMK)",
-        popTitle: "Popup Only",
-        gaCreateTitle: "Giveaway Only",
-        gaActiveTitle: "Active Giveaways",
-        custLbl: "Customer",
-        saveBtn: "Save",
+        gaStartLbl: "Start Time",
+        gaEndLbl: "End Time",
+        imgGuideTitle: "Image Hosting Guide",
+        guide1: "Upload image files directly to your public GitHub repository (e.g., <code>banner1.png</code>).",
+        guide2: "Open the uploaded file and copy the <strong>Raw</strong> URL (<code>https://raw.githubusercontent.com/...</code>), not a <code>/blob/</code> link.",
+        guide3: "Ensure the URL starts with <code>https://</code> without extra spaces.",
+        discTitle: "Store Discount",
+        pctLbl: "Discount (%)",
+        amtLbl: "Discount (MMK)",
+        popTitle: "Promotional Popup",
+        gaCreateTitle: "Giveaway Campaign",
+        gaActiveTitle: "Scheduled Giveaways",
+        custLbl: "Customer Thread",
+        saveBtn: "Save Discount",
         sendBtn: "Send",
-        chatPh: "Write reply...",
+        chatPh: "Write a reply...",
         delBtn: "Delete",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All Info",
-        copiedToast: "Copied ✓",
-        notAdminToast: "This email is not authorized as Admin.",
-        confirmDelOrder: "Delete this order?",
-        orderDeletedToast: "Order deleted ✓",
+        copiedToast: "Copied to clipboard.",
+        notAdminToast: "This account is not authorized for Admin access.",
+        confirmDelOrder: "Permanently delete this order?",
+        orderDeletedToast: "Order removed from database.",
         rejectReasonLbl: "Reject Reason Saved on Order",
-        rejectReasonPh: "Enter reject reason...",
-        confirmRejectBtn: "Confirm Reject & Save",
+        rejectReasonPh: "Enter reason for rejection...",
+        confirmRejectBtn: "Confirm Reject",
         cancelBtn: "Cancel",
-        confirmYesBtn: "Yes, Do It",
+        confirmYesBtn: "Confirm",
         confirmNoBtn: "No",
-        askConfirmPrefix: "Are you sure to set —",
-        rejectSentToast: "Order rejected and reason saved ✓",
-        doneDoneToast: "Order marked as Done ✓",
-        pendingDoneToast: "Order marked as Pending ✓",
-        resetZeroToast: "Profit/Cost accounting reset to 0 ✓",
-        newOrderAlert: "New order arrived!",
-        newChatToast: "New customer chat message arrived",
-        dailyExported: "Daily slip exported and profit/cost reset to 0 ✓"
+        askConfirmPrefix: "Set order status to",
+        askConfirmSuffix: "?",
+        rejectSentToast: "Order marked as Rejected with reason saved.",
+        doneDoneToast: "Order marked as Completed.",
+        pendingDoneToast: "Order moved back to Pending.",
+        resetZeroToast: "Profit and cost accounting reset to 0.",
+        newOrderAlert: "New customer order received.",
+        newChatToast: "New message received in Customer Support.",
+        dailyExported: "Daily sales slip exported and accounting reset to 0.",
+        tickerPublished: "Top header ticker published to storefront.",
+        tickerDeleted: "Top header ticker removed.",
+        bannerPublished: "Storefront banner published.",
+        bannerDeleted: "Storefront banner removed.",
+        inboxPublished: "Inbox notice published. Ready for another post.",
+        inboxDeleted: "Inbox notice removed.",
+        popupPublished: "Promotional popup published to storefront.",
+        popupDeleted: "Promotional popup removed.",
+        discountSaved: "Store discount settings saved.",
+        discountReset: "Store discount reset to 0.",
+        giveawayPublished: "Giveaway campaign scheduled and published.",
+        giveawayDeleted: "Giveaway campaign removed.",
+        emptyInputErr: "Please enter the required details first."
       }
     };
 
@@ -935,6 +975,7 @@
     let currentDiscount = { percent: 0, amount: 0 };
     let homeBannersList = [];
     let popupItemsList = [];
+    let inboxItemsList = [];
     let tickerPosts = [];
     let giveawaysList = [];
 
@@ -953,7 +994,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__admToast);
-      window.__admToast = setTimeout(() => el.classList.remove("show"), 3200);
+      window.__admToast = setTimeout(() => el.classList.remove("show"), 3000);
     }
 
     function pushNotification(msg, badgeType = null) {
@@ -1035,14 +1076,14 @@
       const box = document.getElementById("tickerPostsList");
       if (!box) return;
       if (!tickerPosts.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော ပြေးစာ မရှိပါ။" : "No posted ticker text."}</div>`;
+        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော ပြေးစာ မရှိပါ။" : "No active ticker announcements."}</div>`;
         return;
       }
       box.innerHTML = tickerPosts.map(item => `
-        <div class="order-card">
+        <div class="synced-item">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div style="font-weight:700; word-break:break-word;">${esc(item.text || item.title || "")}</div>
-            <button type="button" class="btn btn-bad btn-sm" onclick="deleteTickerPost('${escAttr(item.id)}')">${esc(t("delBtn"))}</button>
+            <div class="synced-title">${esc(item.text || item.title || "")}</div>
+            <button type="button" class="btn btn-bad btn-xs" onclick="deleteTickerPost('${escAttr(item.id)}')">${esc(t("delBtn"))}</button>
           </div>
         </div>
       `).join("");
@@ -1050,24 +1091,44 @@
 
     function renderHomeBannerList() {
       const badge = document.getElementById("bannerCountBadge");
-      if (badge) badge.textContent = `${homeBannersList.length} / 3+`;
+      if (badge) badge.textContent = String(homeBannersList.length);
       const box = document.getElementById("homeBannerList");
       if (!box) return;
       if (!homeBannersList.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော Banner ပုံ မရှိပါ။" : "No banner images added."}</div>`;
+        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော Banner မရှိပါ။" : "No storefront banners added."}</div>`;
         return;
       }
       box.innerHTML = homeBannersList.map((b, idx) => `
-        <div class="order-card">
+        <div class="synced-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="min-width:0;">
+              <div class="synced-title">${esc(b.title || `Banner #${idx + 1}`)}</div>
+              <div class="synced-sub" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(b.imageUrl || "")}</div>
+            </div>
+            <button type="button" class="btn btn-bad btn-xs" onclick="deleteHomeBanner('${escAttr(b.id)}')">${esc(t("delBtn"))}</button>
+          </div>
+          ${b.imageUrl ? `<img class="synced-thumb" src="${escAttr(b.imageUrl)}" alt="" />` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderInboxList() {
+      const box = document.getElementById("inboxItemsList");
+      if (!box) return;
+      if (!inboxItemsList.length) {
+        box.innerHTML = `<div class="muted">${lang === "my" ? "Inbox စာများ မရှိပါ။" : "No inbox notices posted."}</div>`;
+        return;
+      }
+      box.innerHTML = inboxItemsList.map(it => `
+        <div class="synced-item">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div style="min-width:0;">
-              <span class="badge b-done">Banner #${idx + 1}</span>
-              ${b.title ? `<div style="font-weight:700; margin-top:4px; white-space:pre-line;">${esc(b.title)}</div>` : ""}
-              <div class="order-sub" style="overflow:hidden; text-overflow:ellipsis;">${esc(b.imageUrl || "")}</div>
+              <div class="synced-title">${esc(it.title || "Inbox Notice")}</div>
+              ${it.body ? `<div class="synced-sub">${esc(it.body)}</div>` : ""}
             </div>
-            <button type="button" class="btn btn-bad btn-sm" onclick="deleteHomeBanner('${escAttr(b.id)}')">${esc(t("delBtn"))}</button>
+            <button type="button" class="btn btn-bad btn-xs" onclick="delInboxItem('${escAttr(it.id)}')">${esc(t("delBtn"))}</button>
           </div>
-          ${b.imageUrl ? `<img class="preview-thumb" src="${escAttr(b.imageUrl)}" alt="" />` : ""}
+          ${it.imageUrl ? `<img class="synced-thumb" src="${escAttr(it.imageUrl)}" alt="" />` : ""}
         </div>
       `).join("");
     }
@@ -1079,17 +1140,16 @@
         box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော Popup မရှိပါ။" : "No active popups."}</div>`;
         return;
       }
-      box.innerHTML = popupItemsList.map((p, idx) => `
-        <div class="order-card">
+      box.innerHTML = popupItemsList.map(p => `
+        <div class="synced-item">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div style="min-width:0;">
-              <span class="badge b-done">${esc(p.tag || "POPUP")} #${idx + 1}</span>
-              <div style="font-weight:700; margin-top:4px;">${esc(p.title || "")}</div>
-              <div class="order-sub">${esc(p.description || "")}</div>
+              <div class="synced-title">${esc(p.title || p.tag || "Popup")}</div>
+              ${p.description ? `<div class="synced-sub">${esc(p.description)}</div>` : ""}
             </div>
-            <button type="button" class="btn btn-bad btn-sm" onclick="deletePopupItem('${escAttr(p.id)}')">${esc(t("delBtn"))}</button>
+            <button type="button" class="btn btn-bad btn-xs" onclick="deletePopupItem('${escAttr(p.id)}')">${esc(t("delBtn"))}</button>
           </div>
-          ${p.imageUrl ? `<img class="preview-thumb" src="${escAttr(p.imageUrl)}" alt="" />` : ""}
+          ${p.imageUrl ? `<img class="synced-thumb" src="${escAttr(p.imageUrl)}" alt="" />` : ""}
         </div>
       `).join("");
     }
@@ -1105,9 +1165,9 @@
       box.innerHTML = `
         <div>
           <div class="disc-preview-main">${pct}%  •  ${amt.toLocaleString()} MMK</div>
-          <div class="disc-preview-sub">${lang === "my" ? "Customer ဘက်သို့ တိုက်ရိုက် ချိတ်ဆက်ပြီးသား" : "Synced live to Customer storefront"}</div>
+          <div class="disc-preview-sub">${lang === "my" ? "Customer ဈေးဝယ်စာမျက်နှာနှင့် ချိတ်ဆက်ထားသည်" : "Live on customer storefront"}</div>
         </div>
-        <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "ACTIVE" : "0"}</span>
+        <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "ACTIVE" : "OFF"}</span>
       `;
     }
 
@@ -1135,19 +1195,19 @@
         const badgeCls = st === "live" ? "b-done" : (st === "scheduled" ? "b-pending" : "b-reject");
         const badgeLbl = st === "live" ? "LIVE" : (st === "scheduled" ? "SCHEDULED" : "ENDED");
         return `
-          <div class="order-card" data-ga-start="${escAttr(g.startAt || "")}" data-ga-end="${escAttr(g.endAt || "")}">
+          <div class="synced-item" data-ga-start="${escAttr(g.startAt || "")}" data-ga-end="${escAttr(g.endAt || "")}">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0;">
-                <div style="font-weight:700;">${esc(g.title || "Giveaway")}</div>
-                <div class="order-sub">${esc(g.detail || "")}</div>
-                <div class="order-sub">${esc(fmtDateTime(g.startAt))} -> ${esc(fmtDateTime(g.endAt))}</div>
+                <div class="synced-title">${esc(g.title || "Giveaway")}</div>
+                ${g.detail ? `<div class="synced-sub">${esc(g.detail)}</div>` : ""}
+                <div class="synced-sub">${esc(fmtDateTime(g.startAt))} -> ${esc(fmtDateTime(g.endAt))}</div>
               </div>
               <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                 <span class="badge ${badgeCls}">${badgeLbl}</span>
-                <button type="button" class="btn btn-bad btn-sm" onclick="delGiveaway('${escAttr(g.id)}')">${esc(t("delBtn"))}</button>
+                <button type="button" class="btn btn-bad btn-xs" onclick="delGiveaway('${escAttr(g.id)}')">${esc(t("delBtn"))}</button>
               </div>
             </div>
-            ${g.imageUrl ? `<img class="preview-thumb" src="${escAttr(g.imageUrl)}" alt="" />` : ""}
+            ${g.imageUrl ? `<img class="synced-thumb" src="${escAttr(g.imageUrl)}" alt="" />` : ""}
           </div>
         `;
       }).join("");
@@ -1168,6 +1228,7 @@
       recomputeProfitAndUsers();
       renderTickerList();
       renderHomeBannerList();
+      renderInboxList();
       renderPopupList();
       renderDiscountStatus();
       renderGiveawayList();
@@ -1240,7 +1301,7 @@
 
       if (!firstChatLoad && notifyNew && newAlertCount > 0) {
         playAlertBeep();
-        const detailMsg = latestSender ? `${t("newChatToast")}: ${latestSender}${latestText ? ` - ${latestText.slice(0, 35)}` : ""}` : `${t("newChatToast")} (+${newAlertCount})`;
+        const detailMsg = latestSender ? `${t("newChatToast")} (${latestSender})` : `${t("newChatToast")} (+${newAlertCount})`;
         pushNotification(detailMsg, null);
       }
       firstChatLoad = false;
@@ -1307,17 +1368,17 @@
       if (!searchQuery) { box.classList.remove("show"); box.innerHTML = ""; return; }
       const matches = allOrders.filter(o => orderMatchesQuery(o, searchQuery)).slice(0, 8);
       if (!matches.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? `"${esc(searchQuery)}" နှင့် ကိုက်ညီသော Order မတွေ့ပါ။` : `No match for "${esc(searchQuery)}".`}</div>`;
+        box.innerHTML = `<div class="muted">${lang === "my" ? `"${esc(searchQuery)}" နှင့် ကိုက်ညီသော Order မရှိပါ။` : `No match for "${esc(searchQuery)}".`}</div>`;
         box.classList.add("show");
         return;
       }
       box.innerHTML = matches.map(o => {
-        const st = isDoneOrder(o.status) ? "Done" : (isRejectOrder(o.status) ? "Reject" : "Pending");
+        const st = isDoneOrder(o.status) ? "Completed" : (isRejectOrder(o.status) ? "Rejected" : "Pending");
         const pid = o.playerId || "-";
         const sid = (o.serverId && o.serverId !== "-") ? ` (${o.serverId})` : "";
         return `
           <div class="search-hit-item" onclick="focusMatchedOrder('${escAttr(o.orderId)}')">
-            <strong>#${esc(o.orderId || "")}</strong> • <span>${esc(getCustomerName(o))}</span> • <span class="badge ${st === "Done" ? "b-done" : st === "Reject" ? "b-reject" : "b-pending"}">${esc(st)}</span>
+            <strong>#${esc(o.orderId || "")}</strong> • <span>${esc(getCustomerName(o))}</span> • <span class="badge ${st === "Completed" ? "b-done" : st === "Rejected" ? "b-reject" : "b-pending"}">${esc(st)}</span>
             <div class="muted">ID: ${esc(pid + sid)} • ${esc(o.packageName || "")} • ${Number(o.price || 0).toLocaleString()} MMK</div>
           </div>
         `;
@@ -1439,7 +1500,7 @@
       const sumEl = document.getElementById("dailySalesSummary");
       if (sumEl) {
         sumEl.textContent = lang === "my"
-          ? `Confirmed (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း: ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
+          ? `အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း: ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
           : `Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost: ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
       }
     }
@@ -1448,7 +1509,7 @@
       accountingStartAt = Date.now();
       localStorage.setItem("sz_acct_start_at", String(accountingStartAt));
       recomputeProfitAndUsers();
-      showToast(t("resetZeroToast"));
+      pushNotification(t("resetZeroToast"));
     };
 
     function getCustomerName(o) {
@@ -1472,7 +1533,7 @@
       });
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "Order မရှိပါ။" : "No orders found."}</div>`;
+        box.innerHTML = `<div class="muted">${lang === "my" ? "ပြသရန် Order မရှိပါ။" : "No orders in this view."}</div>`;
         return;
       }
 
@@ -1482,14 +1543,14 @@
         const done = isDoneOrder(o.status);
         const rej = isRejectOrder(o.status);
         const cls = done ? "b-done" : rej ? "b-reject" : "b-pending";
-        const dispStatus = done ? "Done" : rej ? "Reject" : "Pending";
+        const dispStatus = done ? "Completed" : rej ? "Rejected" : "Pending";
         const custName = getCustomerName(o);
         const amt = Number(o.price || 0).toLocaleString() + " MMK";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
         const isRejectOpen = openRejectOrderId === o.orderId;
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
-        const targetLabel = pendingConfirmAction?.type === "done" ? "Done" : "Pending";
+        const targetLabel = pendingConfirmAction?.type === "done" ? "Completed" : "Pending";
 
         const quickButtonsHtml = presets.map(rText =>
           `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`
@@ -1519,7 +1580,7 @@
               </div>
               ${o.ign ? `<div class="detail-row"><span><strong>IGN:</strong> ${esc(o.ign)}</span></div>` : ""}
               <div class="detail-row"><span><strong>Payment:</strong> ${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}</span></div>
-              ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reject Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
+              ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
 
               <div class="detail-actions">
                 <button type="button" class="btn btn-primary btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
@@ -1534,7 +1595,7 @@
             </div>
 
             <div class="confirm-action-box ${isConfirmOpen ? "show" : ""}">
-              <div style="font-size:12px; font-weight:700; margin-bottom:8px;">${esc(t("askConfirmPrefix"))} <strong>${esc(targetLabel)}</strong>?</div>
+              <div style="font-size:11px; font-weight:700; margin-bottom:8px;">${esc(t("askConfirmPrefix"))} <strong>${esc(targetLabel)}</strong> ${esc(t("askConfirmSuffix"))}</div>
               <div class="row-2">
                 <button type="button" class="btn btn-ok btn-sm" onclick="executeConfirmedOrderAction()">${esc(t("confirmYesBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-sm" onclick="cancelOrderConfirm()">${esc(t("confirmNoBtn"))}</button>
@@ -1648,7 +1709,7 @@
       const totalProfit = totalSales - totalCost;
       const lines = [
         `SafeZone Daily Sales Slip (${todayKey})`,
-        `Confirmed Done Orders: ${confirmedOrders.length}`,
+        `Confirmed Orders: ${confirmedOrders.length}`,
         `Total Sales: ${totalSales.toLocaleString()} MMK`,
         `Total Cost: ${totalCost.toLocaleString()} MMK`,
         `Net Profit: ${totalProfit.toLocaleString()} MMK`,
@@ -1671,7 +1732,7 @@
         localStorage.setItem("sz_last_daily_slip", todayKey);
         recomputeProfitAndUsers();
         if (manual) pushNotification(t("dailyExported"));
-      } catch (e) { if (manual) showToast("Drive export error: " + e.message); }
+      } catch (e) { if (manual) showToast("Export error: " + e.message); }
     };
 
     onValue(ref(db, "users"), snap => {
@@ -1710,22 +1771,21 @@
       }
     });
 
-    // 1. Top Banner Ticker (Post + Delete + Full Notification)
+    // 1. Top Header Ticker (Strictly separate from Banner Image; no text overlaid on banner images)
     window.postTicker = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById("tickerTextInp");
       const text = inp?.value.trim() || "";
-      if (!text) return showToast(lang === "my" ? "ပြေးစာ ထည့်ပါ။" : "Enter ticker text.");
+      if (!text) return showToast(t("emptyInputErr"));
       try {
         const now = Date.now();
         const newRef = push(ref(db, "topTickers"));
         await set(newRef, { text, createdAt: now });
         await set(ref(db, "ticker"), { active: true, text, id: newRef.key, updatedAt: now });
-        await set(ref(db, `announcements/${newRef.key}`), { tag: "TICKER", type: "ticker", title: text, description: text, createdAt: now });
         inp.value = "";
-        pushNotification(lang === "my" ? `Top Banner ပြေးစာ "${text}" တင်ပြီးပါပြီ။` : `Top banner ticker "${text}" posted.`);
+        pushNotification(t("tickerPublished"));
       } catch (e) {
-        showToast("Ticker error: " + e.message);
+        showToast(e.message);
       }
     };
 
@@ -1733,16 +1793,15 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
         await remove(ref(db, `topTickers/${id}`));
-        await remove(ref(db, `announcements/${id}`));
         const remaining = tickerPosts.filter(x => x.id !== id);
         if (remaining.length > 0) {
           await set(ref(db, "ticker"), { active: true, text: remaining[0].text || "", id: remaining[0].id, updatedAt: Date.now() });
         } else {
           await set(ref(db, "ticker"), { active: false, text: "", id: "", updatedAt: Date.now() });
         }
-        pushNotification(lang === "my" ? "Top Banner ပြေးစာကို ဖျက်လိုက်ပါပြီ။" : "Top banner ticker deleted.");
+        pushNotification(t("tickerDeleted"));
       } catch (e) {
-        showToast("Delete ticker error: " + e.message);
+        showToast(e.message);
       }
     };
 
@@ -1752,42 +1811,25 @@
       renderTickerList();
     });
 
-    // 2. Banner Image Only (4-Line Title + Up to 3+ Banner Images + Active + Delete + Full Notification)
+    // 2. Storefront Banner Image Only (Image only in customer banner; no overlaid text)
     window.addHomeBanner = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const titleInp = document.getElementById("bannerTitle4Inp");
+      const titleInp = document.getElementById("bannerTitleInp");
       const imgInp = document.getElementById("bannerImgInp");
-      const titleLines = String(titleInp?.value || "")
-        .split(/\r?\n/)
-        .map(s => s.trim())
-        .filter(Boolean)
-        .slice(0, 4);
-      const title = titleLines.join("\n");
+      const title = titleInp?.value.trim() || "";
       const imageUrl = imgInp?.value.trim() || "";
-
-      if (!imageUrl && !title) {
-        return showToast(lang === "my" ? "Banner ပုံ Link သို့မဟုတ် Title ထည့်ပါ။" : "Enter banner image URL or title.");
-      }
+      if (!imageUrl) return showToast(t("emptyInputErr"));
 
       try {
         const now = Date.now();
         const bRef = push(ref(db, "homeBanners"));
         const nextItem = { id: bRef.key, title, imageUrl, active: true, createdAt: now };
         await set(bRef, { title, imageUrl, active: true, createdAt: now });
-        await set(ref(db, `announcements/${bRef.key}`), {
-          tag: "BANNER",
-          type: "banner",
-          title,
-          description: title,
-          imageUrl,
-          createdAt: now
-        });
 
         const updatedList = [nextItem, ...homeBannersList];
         const urls = updatedList.map(x => x.imageUrl).filter(Boolean);
         await set(ref(db, "banner"), {
           active: true,
-          title,
           imageUrl: urls[0] || imageUrl,
           images: urls,
           updatedAt: now
@@ -1795,13 +1837,9 @@
 
         if (titleInp) titleInp.value = "";
         if (imgInp) imgInp.value = "";
-        pushNotification(
-          lang === "my"
-            ? `Banner #${updatedList.length} (Active) ကို Customer ဘက်သို့ ပို့ပြီးပါပြီ။`
-            : `Banner #${updatedList.length} (Active) sent to Customer.`
-        );
+        pushNotification(t("bannerPublished"));
       } catch (e) {
-        showToast("Banner error: " + e.message);
+        showToast(e.message);
       }
     };
 
@@ -1809,19 +1847,17 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
         await remove(ref(db, `homeBanners/${id}`));
-        await remove(ref(db, `announcements/${id}`));
         const updatedList = homeBannersList.filter(x => x.id !== id);
         const urls = updatedList.map(x => x.imageUrl).filter(Boolean);
         await set(ref(db, "banner"), {
           active: updatedList.length > 0,
-          title: updatedList[0]?.title || "",
           imageUrl: urls[0] || "",
           images: urls,
           updatedAt: Date.now()
         });
-        pushNotification(lang === "my" ? "Banner ပုံကို ဖျက်လိုက်ပါပြီ။" : "Banner image deleted.");
+        pushNotification(t("bannerDeleted"));
       } catch (e) {
-        showToast("Delete banner error: " + e.message);
+        showToast(e.message);
       }
     };
 
@@ -1831,7 +1867,7 @@
       renderHomeBannerList();
     });
 
-    // 3. Inbox Only (2+ Posts + Image Link + Delete + Full Notification)
+    // 3. Customer Inbox Only
     window.sendInboxItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tInp = document.getElementById("inboxTitleInp");
@@ -1841,9 +1877,7 @@
       const body = bInp?.value.trim() || "";
       const imageUrl = iInp?.value.trim() || "";
 
-      if (!title && !body && !imageUrl) {
-        return showToast(lang === "my" ? "Inbox ခေါင်းစဉ်၊ စာကိုယ် သို့မဟုတ် ပုံ Link ထည့်ပါ။" : "Enter inbox title, body, or image URL.");
-      }
+      if (!title && !body && !imageUrl) return showToast(t("emptyInputErr"));
 
       try {
         const now = Date.now();
@@ -1860,13 +1894,9 @@
         if (tInp) tInp.value = "";
         if (bInp) bInp.value = "";
         if (iInp) iInp.value = "";
-        pushNotification(
-          lang === "my"
-            ? `Inbox "${title || "Post"}" တင်ပြီးပါပြီ — နောက်တစ်ခု ထပ်ရေးနိုင်ပါသည်။`
-            : `Inbox "${title || "Post"}" published — ready for next post.`
-        );
+        pushNotification(t("inboxPublished"));
       } catch (e) {
-        showToast("Inbox error: " + e.message);
+        showToast(e.message);
       }
     };
 
@@ -1875,33 +1905,19 @@
       try {
         await remove(ref(db, `inboxNotices/${id}`));
         await remove(ref(db, `announcements/${id}`));
-        pushNotification(lang === "my" ? "Inbox post ကို ဖျက်လိုက်ပါပြီ။" : "Inbox post deleted.");
+        pushNotification(t("inboxDeleted"));
       } catch (e) {
-        showToast("Delete inbox error: " + e.message);
+        showToast(e.message);
       }
     };
 
     onValue(ref(db, "inboxNotices"), snap => {
       const v = snap.val() || {};
-      const items = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      const box = document.getElementById("inboxItemsList");
-      if (!box) return;
-      box.innerHTML = items.map((it, idx) => `
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div style="min-width:0;">
-              <span class="badge b-done">Inbox #${idx + 1}</span>
-              <div style="font-weight:700; margin-top:4px;">${esc(it.title || "Inbox")}</div>
-              <div class="order-sub">${esc(it.body || "")}</div>
-            </div>
-            <button type="button" class="btn btn-bad btn-sm" onclick="delInboxItem('${escAttr(it.id)}')">${esc(t("delBtn"))}</button>
-          </div>
-          ${it.imageUrl ? `<img class="preview-thumb" src="${escAttr(it.imageUrl)}" alt="" />` : ""}
-        </div>
-      `).join("");
+      inboxItemsList = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderInboxList();
     });
 
-    // 4. Popup Only (Multi-Popup / Multi-Image + Delete + Full Notification) & Discount Only
+    // 4. Promotional Popup Only & Store Discount Only
     window.addPopupItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tagInp = document.getElementById("popTag");
@@ -1909,14 +1925,12 @@
       const descInp = document.getElementById("popDesc");
       const imgInp = document.getElementById("popImg");
 
-      const tag = tagInp?.value.trim() || "POPUP";
+      const tag = tagInp?.value.trim() || "PROMO";
       const title = titleInp?.value.trim() || "";
       const description = descInp?.value.trim() || "";
       const imageUrl = imgInp?.value.trim() || "";
 
-      if (!title && !description && !imageUrl) {
-        return showToast(lang === "my" ? "Popup ခေါင်းစဉ်၊ စာသား သို့မဟုတ် ပုံ Link ထည့်ပါ။" : "Enter popup title, description, or image URL.");
-      }
+      if (!title && !description && !imageUrl) return showToast(t("emptyInputErr"));
 
       try {
         const now = Date.now();
@@ -1924,25 +1938,13 @@
         const payload = { id: pRef.key, active: true, tag, title, description, imageUrl, createdAt: now };
         await set(pRef, payload);
         await set(ref(db, "popup"), payload);
-        await set(ref(db, `announcements/${pRef.key}`), {
-          tag,
-          type: "popup",
-          title,
-          description,
-          imageUrl,
-          createdAt: now
-        });
 
         if (titleInp) titleInp.value = "";
         if (descInp) descInp.value = "";
         if (imgInp) imgInp.value = "";
-        pushNotification(
-          lang === "my"
-            ? `Popup "${title || tag}" ကို တင်ပြီး Customer ဘက်သို့ ပို့လိုက်ပါပြီ။`
-            : `Popup "${title || tag}" posted and sent to Customer.`
-        );
+        pushNotification(t("popupPublished"));
       } catch (e) {
-        showToast("Popup error: " + e.message);
+        showToast(e.message);
       }
     };
 
@@ -1950,14 +1952,13 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
         await remove(ref(db, `popupItems/${id}`));
-        await remove(ref(db, `announcements/${id}`));
         const updated = popupItemsList.filter(x => x.id !== id);
         if (updated.length > 0) {
           const top = updated[0];
           await set(ref(db, "popup"), {
             id: top.id,
             active: true,
-            tag: top.tag || "POPUP",
+            tag: top.tag || "PROMO",
             title: top.title || "",
             description: top.description || "",
             imageUrl: top.imageUrl || ""
@@ -1965,9 +1966,9 @@
         } else {
           await set(ref(db, "popup"), { id: "", active: false, tag: "", title: "", description: "", imageUrl: "" });
         }
-        pushNotification(lang === "my" ? "Popup ကို ဖျက်လိုက်ပါပြီ။" : "Popup deleted.");
+        pushNotification(t("popupDeleted"));
       } catch (e) {
-        showToast("Delete popup error: " + e.message);
+        showToast(e.message);
       }
     };
 
@@ -1991,16 +1992,16 @@
       const percent = Number(document.getElementById("discPct").value || 0);
       const amount = Number(document.getElementById("discAmt").value || 0);
       await set(ref(db, "discount"), { percent, amount });
-      pushNotification(lang === "my" ? `Discount (${percent}% / ${amount.toLocaleString()} MMK) ကို သိမ်းပြီးပါပြီ။` : `Discount (${percent}% / ${amount.toLocaleString()} MMK) saved.`);
+      pushNotification(t("discountSaved"));
     };
 
     window.clearDiscount = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       await set(ref(db, "discount"), { percent: 0, amount: 0 });
-      pushNotification(lang === "my" ? "Discount ကို 0 သို့ ပြန်ချလိုက်ပါပြီ။" : "Discount reset to 0.");
+      pushNotification(t("discountReset"));
     };
 
-    // 5. Giveaway Only (Auto Start & Auto End Schedule)
+    // 5. Giveaway Campaign
     window.addGiveaway = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const title = document.getElementById("gaTitle").value.trim();
@@ -2010,20 +2011,20 @@
       const endStr = document.getElementById("gaEndAt")?.value || "";
       const startAt = startStr ? new Date(startStr).getTime() : 0;
       const endAt = endStr ? new Date(endStr).getTime() : 0;
-      if (!title && !detail) return;
+      if (!title && !detail) return showToast(t("emptyInputErr"));
       await push(ref(db, "giveaways"), { title, detail, imageUrl, startAt, endAt, createdAt: Date.now() });
       document.getElementById("gaTitle").value = "";
       document.getElementById("gaDetail").value = "";
       document.getElementById("gaImg").value = "";
       document.getElementById("gaStartAt").value = "";
       document.getElementById("gaEndAt").value = "";
-      pushNotification(lang === "my" ? `Giveaway "${title || "New"}" ကို Schedule ဖြင့် တင်ပြီးပါပြီ။` : `Giveaway "${title || "New"}" scheduled and posted.`);
+      pushNotification(t("giveawayPublished"));
     };
 
     window.delGiveaway = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       await remove(ref(db, `giveaways/${id}`));
-      pushNotification(lang === "my" ? "Giveaway ကို ဖျက်လိုက်ပါပြီ။" : "Giveaway deleted.");
+      pushNotification(t("giveawayDeleted"));
     };
 
     onValue(ref(db, "giveaways"), snap => {
@@ -2065,7 +2066,7 @@
       sel.innerHTML = keys.map(k => {
         const labelName = resolveThreadCustomerName(k, chatsObj[k]);
         const unread = getThreadUnreadCount(k);
-        const unreadTag = unread > 0 ? ` (${unread} unread)` : "";
+        const unreadTag = unread > 0 ? ` (${unread})` : "";
         return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName + unreadTag)}</option>`;
       }).join("");
     }
