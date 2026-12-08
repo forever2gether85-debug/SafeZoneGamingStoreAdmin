@@ -204,6 +204,8 @@
     }
     .guide-list li { margin-bottom: 4px; }
 
+    .search-box-wrap { position: relative; margin-bottom: 9px; }
+
     .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .flt-btn {
       padding: 7px 6px;
@@ -426,6 +428,16 @@
           </div>
           <div id="dailySalesSummary" class="muted" style="margin-bottom:10px;"></div>
 
+          <div class="search-box-wrap">
+            <input
+              id="orderSearchInp"
+              type="search"
+              class="ctrl"
+              placeholder="Order ID, Name, Player ID, Server ရှာရန်..."
+              oninput="onOrderSearchInput(this.value)"
+            />
+          </div>
+
           <div class="filter-row">
             <button type="button" class="flt-btn active" data-flt="all" onclick="setOrderFilter('all')" data-t="fltAll">All</button>
             <button type="button" class="flt-btn" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
@@ -598,6 +610,7 @@
         tabChat: "Chat",
         ordersHeading: "မှာယူမှု စာရင်း",
         exportDailyBtn: "Daily Slip -> Drive",
+        searchPh: "Order ID, Name, Player ID, Server ရှာရန်...",
         fltAll: "အားလုံး",
         fltPending: "Pending",
         fltReject: "Reject",
@@ -629,6 +642,8 @@
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copiedToast: "ကူးယူပြီးပါပြီ ✓",
+        confirmDelOrder: "ဒီ Order ကို ဖျက်မှာ သေချာလား?",
+        orderDeletedToast: "Order ဖျက်ပြီးပါပြီ ✓",
         newOrderAlert: "Order အသစ် ဝင်လာပါပြီ!",
         newChatToast: "Chat စာသစ် ရောက်လာပါပြီ",
         dailyExported: "တစ်နေ့စာ ရောင်းရငွေ Slip ကို Google Drive သို့ ပို့ပြီးပါပြီ ✓"
@@ -648,6 +663,7 @@
         tabChat: "Chat",
         ordersHeading: "Orders",
         exportDailyBtn: "Daily Slip -> Drive",
+        searchPh: "Search Order ID, Name, Player ID, Server...",
         fltAll: "All",
         fltPending: "Pending",
         fltReject: "Reject",
@@ -675,10 +691,12 @@
         saveBtn: "Save",
         sendBtn: "Send",
         chatPh: "Write reply...",
-        delBtn: "Del",
+        delBtn: "Delete",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copiedToast: "Copied ✓",
+        confirmDelOrder: "Delete this order?",
+        orderDeletedToast: "Order deleted ✓",
         newOrderAlert: "New order arrived!",
         newChatToast: "New chat message arrived",
         dailyExported: "Daily sales slip exported to Google Drive ✓"
@@ -688,6 +706,7 @@
     let lang = localStorage.getItem("sz_adm_lang") || "my";
     let theme = localStorage.getItem("sz_adm_theme") || "dark";
     let orderFilter = "all";
+    let searchQuery = "";
     let allOrders = [];
     let usersMap = {};
     let registeredUsersCount = 0;
@@ -744,6 +763,8 @@
       });
       const chatInp = document.getElementById("chatInput");
       if (chatInp) chatInp.placeholder = t("chatPh");
+      const searchInp = document.getElementById("orderSearchInp");
+      if (searchInp) searchInp.placeholder = t("searchPh");
       renderOrdersView();
       recomputeProfitAndUsers();
     }
@@ -790,6 +811,11 @@
     window.setOrderFilter = function(flt) {
       orderFilter = flt;
       document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === flt));
+      renderOrdersView();
+    };
+
+    window.onOrderSearchInput = function(val) {
+      searchQuery = String(val || "").trim().toLowerCase();
       renderOrdersView();
     };
 
@@ -898,9 +924,23 @@
       if (!box) return;
 
       const filtered = allOrders.filter(o => {
-        if (orderFilter === "pending") return !isDoneOrder(o.status) && !isRejectOrder(o.status);
-        if (orderFilter === "reject") return isRejectOrder(o.status);
-        if (orderFilter === "done") return isDoneOrder(o.status);
+        if (orderFilter === "pending" && (isDoneOrder(o.status) || isRejectOrder(o.status))) return false;
+        if (orderFilter === "reject" && !isRejectOrder(o.status)) return false;
+        if (orderFilter === "done" && !isDoneOrder(o.status)) return false;
+
+        if (searchQuery) {
+          const hay = [
+            o.orderId,
+            getCustomerName(o),
+            o.userEmail,
+            o.packageName,
+            o.playerId,
+            o.serverId,
+            o.ign,
+            o.slipRef
+          ].map(x => String(x || "").toLowerCase()).join(" ");
+          if (!hay.includes(searchQuery)) return false;
+        }
         return true;
       });
 
@@ -923,7 +963,10 @@
           <div class="order-card">
             <div class="order-head">
               <strong>#${esc(o.orderId || "")}</strong>
-              <span class="badge ${cls}">${esc(dispStatus)}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="badge ${cls}">${esc(dispStatus)}</span>
+                <button type="button" class="btn btn-bad btn-xs" onclick="deleteOrder('${escAttr(o.orderId)}')">${esc(t("delBtn"))}</button>
+              </div>
             </div>
             <div class="order-user-line">User: ${esc(custName)}${o.userEmail ? ` (${esc(o.userEmail)})` : ""}</div>
             <div class="order-meta">${esc(o.packageName || "")} • <strong>${esc(amt)}</strong></div>
@@ -951,6 +994,18 @@
       try {
         await update(ref(db, `orders/${orderId}`), { status });
         showToast(`${orderId} -> ${status}`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.deleteOrder = async function(orderId) {
+      if (!orderId) return;
+      if (!confirm(`${t("confirmDelOrder")} (#${orderId})`)) return;
+      try {
+        await remove(ref(db, `orders/${orderId}`));
+        knownOrderIds.delete(orderId);
+        showToast(t("orderDeletedToast"));
       } catch (e) {
         showToast(e.message);
       }
