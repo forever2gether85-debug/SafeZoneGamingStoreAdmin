@@ -184,12 +184,30 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
+    /* Animated Light Side-Lines */
+    @keyframes sideBeamPulse {
+      0% {
+        border-color: rgba(56, 189, 248, 0.25);
+        box-shadow: inset 3px 0 0 rgba(56, 189, 248, 0.25), 0 0 0 rgba(56, 189, 248, 0);
+      }
+      50% {
+        border-color: rgba(165, 180, 252, 0.72);
+        box-shadow: inset 3px 0 10px rgba(56, 189, 248, 0.65), 0 0 12px rgba(99, 102, 241, 0.22);
+      }
+      100% {
+        border-color: rgba(56, 189, 248, 0.25);
+        box-shadow: inset 3px 0 0 rgba(56, 189, 248, 0.25), 0 0 0 rgba(56, 189, 248, 0);
+      }
+    }
+
     .card {
+      position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 11px;
+      animation: sideBeamPulse 3.6s ease-in-out infinite;
     }
 
     .card-title { font-size: 13.5px; line-height: 1.5; font-weight: 800; margin: 0 0 10px 0; }
@@ -204,7 +222,31 @@
     }
     .guide-list li { margin-bottom: 4px; }
 
-    .search-box-wrap { position: relative; margin-bottom: 9px; }
+    .search-box-wrap { position: relative; margin-bottom: 7px; display: flex; gap: 6px; align-items: center; }
+
+    .search-results-box {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--accent-2);
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .search-results-box.show { display: block; }
+
+    .search-hit-item {
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .search-hit-item:last-child { margin-bottom: 0; }
 
     .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .flt-btn {
@@ -228,6 +270,7 @@
       border-radius: 13px;
       padding: 12px;
       margin-bottom: 14px;
+      animation: sideBeamPulse 3.2s ease-in-out infinite;
     }
 
     .order-head {
@@ -472,11 +515,14 @@
       <!-- 1. ORDERS TAB -->
       <section id="panel-orders" class="panel active">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
             <div class="card-title" style="margin:0;" data-t="ordersHeading">Orders</div>
-            <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">
-              Daily Slip -> Drive
-            </button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sec btn-sm" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset 0</button>
+              <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">
+                Daily Slip -> Drive
+              </button>
+            </div>
           </div>
           <div id="dailySalesSummary" class="muted" style="margin-bottom:10px;"></div>
 
@@ -485,10 +531,15 @@
               id="orderSearchInp"
               type="search"
               class="ctrl"
-              placeholder="Order ID, Name, Player ID, Server ရှာရန်..."
+              style="flex:1;"
+              placeholder="စာလုံး သို့မဟုတ် ဂဏန်း တစ်လုံး ရိုက်ရှာပါ..."
               oninput="onOrderSearchInput(this.value)"
             />
+            <button type="button" class="btn btn-sec btn-sm" onclick="clearOrderSearch()">✕</button>
           </div>
+
+          <!-- Instant matches directly under search -->
+          <div id="searchQuickResults" class="search-results-box"></div>
 
           <div class="filter-row">
             <button type="button" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
@@ -679,8 +730,9 @@
         tabGiveaway: "Giveaway",
         tabChat: "Chat",
         ordersHeading: "မှာယူမှု စာရင်း",
+        resetZeroBtn: "0 ကစရန်",
         exportDailyBtn: "Daily Slip -> Drive",
-        searchPh: "Order ID, Name, Player ID, Server ရှာရန်...",
+        searchPh: "စာလုံး သို့မဟုတ် ဂဏန်း တစ်လုံး ရိုက်ရှာပါ...",
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
@@ -716,15 +768,16 @@
         notAdminToast: "ဒီ Email သည် Admin ဝင်ခွင့် မရှိပါ။",
         confirmDelOrder: "ဒီ Order ကို ဖျက်မှာ သေချာလား?",
         orderDeletedToast: "Order ဖျက်ပြီးပါပြီ ✓",
-        rejectReasonLbl: "Customer ဘက်သို့ ပို့မည့် Reject အကြောင်းပြချက် (တစ်ချက်နှိပ်ရွေးပါ သို့မဟုတ် ရိုက်ထည့်ပါ)",
+        rejectReasonLbl: "Order ထဲတွင် သိမ်းမည့် Reject အကြောင်းပြချက်",
         rejectReasonPh: "အကြောင်းပြချက် ရေးပါ...",
-        confirmRejectBtn: "Reject လုပ်ပြီး Customer ထံ ပို့မည်",
+        confirmRejectBtn: "Reject လုပ်ပြီး သိမ်းမည်",
         cancelBtn: "မလုပ်တော့ပါ",
-        rejectSentToast: "Reject လုပ်ပြီး Customer ဘက်သို့ ပို့ပြီးပါပြီ ✓",
+        rejectSentToast: "Order ကို Reject လုပ်ပြီး အကြောင်းပြချက် သိမ်းပြီးပါပြီ ✓",
         doneDoneToast: "Done ပြီးပါပြီ ✓",
+        resetZeroToast: "အမြတ်/အရင်း တွက်ချက်မှုကို 0 ကနေ ပြန်စပြီးပါပြီ ✓",
         newOrderAlert: "Order အသစ် ဝင်လာပါပြီ!",
-        newChatToast: "Chat စာသစ် ရောက်လာပါပြီ",
-        dailyExported: "တစ်နေ့စာ ရောင်းရငွေ Slip ကို Google Drive သို့ ပို့ပြီးပါပြီ ✓"
+        newChatToast: "Customer ဘက်မှ Chat စာသစ် ရောက်လာပါပြီ",
+        dailyExported: "Daily Slip သိမ်းပြီးပါပြီ၊ အမြတ်/အရင်းကို 0 ကနေ ပြန်စထားပါတယ် ✓"
       },
       en: {
         loginTitle: "Admin Login",
@@ -740,8 +793,9 @@
         tabGiveaway: "Giveaway",
         tabChat: "Chat",
         ordersHeading: "Orders",
+        resetZeroBtn: "Reset 0",
         exportDailyBtn: "Daily Slip -> Drive",
-        searchPh: "Search Order ID, Name, Player ID, Server...",
+        searchPh: "Type any letter or digit to search...",
         fltPending: "Pending",
         fltReject: "Reject",
         fltDone: "Done",
@@ -777,15 +831,16 @@
         notAdminToast: "This email is not authorized as Admin.",
         confirmDelOrder: "Delete this order?",
         orderDeletedToast: "Order deleted ✓",
-        rejectReasonLbl: "Reject Reason to Send to Customer (Tap preset or type)",
+        rejectReasonLbl: "Reject Reason Saved on Order",
         rejectReasonPh: "Enter reject reason...",
-        confirmRejectBtn: "Confirm Reject & Send",
+        confirmRejectBtn: "Confirm Reject & Save",
         cancelBtn: "Cancel",
-        rejectSentToast: "Order rejected and reason sent to customer ✓",
+        rejectSentToast: "Order rejected and reason saved ✓",
         doneDoneToast: "Order marked as Done ✓",
+        resetZeroToast: "Profit/Cost accounting reset to 0 ✓",
         newOrderAlert: "New order arrived!",
-        newChatToast: "New chat message arrived",
-        dailyExported: "Daily sales slip exported to Google Drive ✓"
+        newChatToast: "New customer chat message arrived",
+        dailyExported: "Daily slip exported and profit/cost reset to 0 ✓"
       }
     };
 
@@ -794,6 +849,7 @@
     let orderFilter = "pending";
     let openRejectOrderId = null;
     let searchQuery = "";
+    let accountingStartAt = Number(localStorage.getItem("sz_acct_start_at") || "0");
     let allOrders = [];
     let usersMap = {};
     let registeredUsersCount = 0;
@@ -824,7 +880,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__admToast);
-      window.__admToast = setTimeout(() => el.classList.remove("show"), 2400);
+      window.__admToast = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
     function pushNotification(msg, badgeType = null) {
@@ -940,6 +996,7 @@
       if (chatInp) chatInp.placeholder = t("chatPh");
       const searchInp = document.getElementById("orderSearchInp");
       if (searchInp) searchInp.placeholder = t("searchPh");
+      renderSearchQuickMatches();
       renderOrdersView();
       recomputeProfitAndUsers();
       renderPromoLiveStatus();
@@ -989,10 +1046,15 @@
     function recalculateChatUnreadTotals(notifyNew = false) {
       let newAlertCount = 0;
       let unreadSum = 0;
+      let latestSender = "";
+      let latestText = "";
       const chatPanelActive = document.getElementById("panel-chat")?.classList.contains("active");
 
       Object.entries(chatsObj).forEach(([tid, th]) => {
-        const custCount = Object.values(th || {}).filter(m => m && m.sender !== "admin").length;
+        const msgsArr = Object.values(th || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const custMsgs = msgsArr.filter(m => m && m.sender !== "admin");
+        const custCount = custMsgs.length;
+
         if (firstChatLoad) {
           seenThreadMsgCounts[tid] = custCount;
           return;
@@ -1000,6 +1062,9 @@
         const prevSeen = seenThreadMsgCounts[tid] ?? custCount;
         if (custCount > prevSeen) {
           const diff = custCount - prevSeen;
+          const lastM = custMsgs[custMsgs.length - 1];
+          latestSender = lastM?.senderName || resolveThreadCustomerName(tid, th);
+          latestText = lastM?.text || "";
           if (chatPanelActive && tid === activeThread) {
             seenThreadMsgCounts[tid] = custCount;
           } else {
@@ -1016,7 +1081,8 @@
 
       if (!firstChatLoad && notifyNew && newAlertCount > 0) {
         playAlertBeep();
-        showToast(`${t("newChatToast")} (+${newAlertCount})`);
+        const detailMsg = latestSender ? `${t("newChatToast")}: ${latestSender}${latestText ? ` - ${latestText.slice(0, 35)}` : ""}` : `${t("newChatToast")} (+${newAlertCount})`;
+        pushNotification(detailMsg, null);
       }
       firstChatLoad = false;
     }
@@ -1044,8 +1110,72 @@
 
     window.onOrderSearchInput = function(val) {
       searchQuery = String(val || "").trim().toLowerCase();
+      renderSearchQuickMatches();
       renderOrdersView();
     };
+
+    window.clearOrderSearch = function() {
+      const inp = document.getElementById("orderSearchInp");
+      if (inp) inp.value = "";
+      searchQuery = "";
+      renderSearchQuickMatches();
+      renderOrdersView();
+    };
+
+    window.focusMatchedOrder = function(orderId) {
+      const target = allOrders.find(x => x.orderId === orderId);
+      if (!target) return;
+      const desiredFilter = isDoneOrder(target.status) ? "done" : (isRejectOrder(target.status) ? "reject" : "pending");
+      orderFilter = desiredFilter;
+      document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === desiredFilter));
+      renderOrdersView();
+      showToast(`#${orderId}`);
+    };
+
+    function orderMatchesQuery(o, q) {
+      if (!q) return true;
+      const hay = [
+        o.orderId,
+        getCustomerName(o),
+        o.userEmail,
+        o.packageName,
+        o.playerId,
+        o.serverId,
+        o.ign,
+        o.slipRef,
+        o.rejectReason,
+        o.paymentMethod
+      ].map(x => String(x || "").toLowerCase()).join(" ");
+      return hay.includes(q);
+    }
+
+    function renderSearchQuickMatches() {
+      const box = document.getElementById("searchQuickResults");
+      if (!box) return;
+      if (!searchQuery) {
+        box.classList.remove("show");
+        box.innerHTML = "";
+        return;
+      }
+      const matches = allOrders.filter(o => orderMatchesQuery(o, searchQuery)).slice(0, 8);
+      if (!matches.length) {
+        box.innerHTML = `<div class="muted">${lang === "my" ? `"${esc(searchQuery)}" နှင့် ကိုက်ညီသော Order မတွေ့ပါ။` : `No match for "${esc(searchQuery)}".`}</div>`;
+        box.classList.add("show");
+        return;
+      }
+      box.innerHTML = matches.map(o => {
+        const st = isDoneOrder(o.status) ? "Done" : (isRejectOrder(o.status) ? "Reject" : "Pending");
+        const pid = o.playerId || "-";
+        const sid = (o.serverId && o.serverId !== "-") ? ` (${o.serverId})` : "";
+        return `
+          <div class="search-hit-item" onclick="focusMatchedOrder('${escAttr(o.orderId)}')">
+            <strong>#${esc(o.orderId || "")}</strong> • <span>${esc(getCustomerName(o))}</span> • <span class="badge ${st === "Done" ? "b-done" : st === "Reject" ? "b-reject" : "b-pending"}">${esc(st)}</span>
+            <div class="muted">ID: ${esc(pid + sid)} • ${esc(o.packageName || "")} • ${Number(o.price || 0).toLocaleString()} MMK</div>
+          </div>
+        `;
+      }).join("");
+      box.classList.add("show");
+    }
 
     window.pickQuickRejectReason = function(orderId, reasonText) {
       const inp = document.getElementById(`rejectInput-${orderId}`);
@@ -1060,12 +1190,30 @@
       let cur = "", q = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
-        if (ch === '"') q = !q;
-        else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
-        else cur += ch;
+        if (ch === '"') {
+          if (q && line[i + 1] === '"') {
+            cur += '"';
+            i += 1;
+          } else {
+            q = !q;
+          }
+        } else if (ch === "," && !q) {
+          res.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
       }
       res.push(cur.trim());
       return res;
+    }
+
+    function normalizePkgKey(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/\(.*?\)|\[.*?\]/g, " ")
+        .replace(/[^a-z0-9\u1000-\u109f]+/g, " ")
+        .trim();
     }
 
     async function loadSheetCosts() {
@@ -1074,45 +1222,70 @@
         if (!r.ok) return;
         const lines = (await r.text()).split(/\r?\n/).filter(x => x.trim());
         if (lines.length < 2) return;
-        const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
-        const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
-        const cIdx = h.findIndex(x => x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("အရင်း"));
+        const headers = parseCsvLine(lines[0]).map(x => x.toLowerCase());
+
+        let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item") || x.includes("title"));
+        let cIdx = headers.findIndex(x => x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
+
+        if (cIdx < 0) {
+          cIdx = headers.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("ဈေး"));
+        }
+        if (pIdx < 0) pIdx = 0;
         if (cIdx < 0) return;
 
         const map = new Map();
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
-          const pkgName = (cols[pIdx >= 0 ? pIdx : 2] || "").trim().toLowerCase();
+          const rawName = (cols[pIdx] || "").trim();
           const costVal = Number(String(cols[cIdx] || "0").replace(/[^0-9.]/g, "")) || 0;
-          if (pkgName) map.set(pkgName, costVal);
+          if (!rawName || costVal <= 0) continue;
+          map.set(rawName.toLowerCase(), costVal);
+          const norm = normalizePkgKey(rawName);
+          if (norm) map.set(norm, costVal);
         }
         sheetCostMap = map;
         recomputeProfitAndUsers();
       } catch (_) {}
     }
 
-    function estimateOrderCost(order) {
-      if (Array.isArray(order.items) && order.items.length > 0) {
-        return order.items.reduce((sum, it) => {
-          const key = String(it.name || "").trim().toLowerCase();
-          const unitCost = sheetCostMap.get(key) || 0;
-          return sum + unitCost * (Number(it.qty) || 1);
-        }, 0);
-      }
-      const rawPkg = String(order.packageName || "").toLowerCase();
+    function lookupCostForName(nameStr) {
+      const low = String(nameStr || "").trim().toLowerCase();
+      if (!low) return 0;
+      if (sheetCostMap.has(low)) return sheetCostMap.get(low);
+      const norm = normalizePkgKey(low);
+      if (norm && sheetCostMap.has(norm)) return sheetCostMap.get(norm);
       for (const [k, v] of sheetCostMap.entries()) {
-        if (k && rawPkg.includes(k)) return v;
+        if (k && (low.includes(k) || (norm && norm.includes(k)))) return v;
       }
       return 0;
     }
 
+    function estimateOrderCost(order) {
+      if (Array.isArray(order.items) && order.items.length > 0) {
+        return order.items.reduce((sum, it) => {
+          const unitCost = lookupCostForName(it.name || "");
+          return sum + unitCost * (Number(it.qty) || 1);
+        }, 0);
+      }
+      return lookupCostForName(order.packageName || "");
+    }
+
     function isDoneOrder(status) {
       const s = String(status || "").toLowerCase();
-      return s.includes("done") || s.includes("approv");
+      return s.includes("done") || s.includes("approv") || s.includes("confirm");
     }
 
     function isRejectOrder(status) {
       return String(status || "").toLowerCase().includes("reject");
+    }
+
+    function getConfirmedAccountingOrders() {
+      return allOrders.filter(o => {
+        if (!isDoneOrder(o.status)) return false;
+        const confirmedTime = Number(o.doneAt || o.updatedAt || o.createdAt || 0);
+        if (accountingStartAt > 0 && confirmedTime <= accountingStartAt) return false;
+        return true;
+      });
     }
 
     function recomputeProfitAndUsers() {
@@ -1125,13 +1298,12 @@
       const elUsers = document.getElementById("kpiUsers");
       if (elUsers) elUsers.textContent = String(totalUsers);
 
+      const confirmedOrders = getConfirmedAccountingOrders();
       let doneSales = 0;
       let doneCost = 0;
-      allOrders.forEach(o => {
-        if (isDoneOrder(o.status)) {
-          doneSales += Number(o.price || 0);
-          doneCost += estimateOrderCost(o);
-        }
+      confirmedOrders.forEach(o => {
+        doneSales += Number(o.price || 0);
+        doneCost += estimateOrderCost(o);
       });
       const profit = doneSales - doneCost;
 
@@ -1143,10 +1315,17 @@
       const sumEl = document.getElementById("dailySalesSummary");
       if (sumEl) {
         sumEl.textContent = lang === "my"
-          ? `Done ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း: ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
-          : `Done Sales: ${doneSales.toLocaleString()} MMK • Cost: ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
+          ? `Confirmed (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း: ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
+          : `Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost: ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
       }
     }
+
+    window.resetAccountingToZero = function() {
+      accountingStartAt = Date.now();
+      localStorage.setItem("sz_acct_start_at", String(accountingStartAt));
+      recomputeProfitAndUsers();
+      showToast(t("resetZeroToast"));
+    };
 
     function getCustomerName(o) {
       if (o.customerName && o.customerName.trim()) return o.customerName.trim();
@@ -1160,27 +1339,15 @@
       if (!box) return;
 
       const filtered = allOrders.filter(o => {
+        if (!orderMatchesQuery(o, searchQuery)) return false;
+        if (searchQuery) return true;
+
         if (orderFilter === "pending") {
           if (isDoneOrder(o.status) || isRejectOrder(o.status)) return false;
         } else if (orderFilter === "reject") {
           if (!isRejectOrder(o.status)) return false;
         } else if (orderFilter === "done") {
           if (!isDoneOrder(o.status)) return false;
-        }
-
-        if (searchQuery) {
-          const hay = [
-            o.orderId,
-            getCustomerName(o),
-            o.userEmail,
-            o.packageName,
-            o.playerId,
-            o.serverId,
-            o.ign,
-            o.slipRef,
-            o.rejectReason
-          ].map(x => String(x || "").toLowerCase()).join(" ");
-          if (!hay.includes(searchQuery)) return false;
         }
         return true;
       });
@@ -1317,23 +1484,12 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById(`rejectInput-${orderId}`);
       const reason = inp?.value.trim() || (lang === "my" ? "အချက်အလက် မကိုက်ညီပါ။" : "Order details could not be verified.");
-      const targetOrder = allOrders.find(x => x.orderId === orderId);
 
       try {
         await update(ref(db, `orders/${orderId}`), {
           status: "Reject",
           rejectReason: reason,
           rejectedAt: Date.now()
-        });
-
-        const threadId = targetOrder?.userUid || "guest_thread";
-        await push(ref(db, `chats/${threadId}`), {
-          sender: "admin",
-          text: lang === "my"
-            ? `Order #${orderId} ကို Reject လုပ်ထားပါသည်။ အကြောင်းပြချက် - ${reason}`
-            : `Order #${orderId} was rejected. Reason: ${reason}`,
-          orderId,
-          createdAt: Date.now()
         });
 
         openRejectOrderId = null;
@@ -1362,23 +1518,20 @@
     window.exportDailySalesSlip = async function(manual = false) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const todayKey = new Date().toISOString().slice(0, 10);
-      const todayOrders = allOrders.filter(o => {
-        const d = new Date(o.createdAt || Date.now()).toISOString().slice(0, 10);
-        return d === todayKey && isDoneOrder(o.status);
-      });
+      const confirmedOrders = getConfirmedAccountingOrders();
 
-      const totalSales = todayOrders.reduce((s, o) => s + Number(o.price || 0), 0);
-      const totalCost = todayOrders.reduce((s, o) => s + estimateOrderCost(o), 0);
+      const totalSales = confirmedOrders.reduce((s, o) => s + Number(o.price || 0), 0);
+      const totalCost = confirmedOrders.reduce((s, o) => s + estimateOrderCost(o), 0);
       const totalProfit = totalSales - totalCost;
 
       const lines = [
         `SafeZone Daily Sales Slip (${todayKey})`,
-        `Done Orders: ${todayOrders.length}`,
+        `Confirmed Done Orders: ${confirmedOrders.length}`,
         `Total Sales: ${totalSales.toLocaleString()} MMK`,
         `Total Cost: ${totalCost.toLocaleString()} MMK`,
         `Net Profit: ${totalProfit.toLocaleString()} MMK`,
         `----------------------------------------`,
-        ...todayOrders.map(o => `${o.orderId} | ${getCustomerName(o)} | ${o.packageName} | ${Number(o.price || 0).toLocaleString()} MMK`)
+        ...confirmedOrders.map(o => `${o.orderId} | ${getCustomerName(o)} | ${o.packageName} | ${Number(o.price || 0).toLocaleString()} MMK`)
       ];
 
       const slipText = lines.join("\n");
@@ -1393,10 +1546,13 @@
             fileName: `SafeZone_Daily_Slip_${todayKey}.txt`,
             slipBase64,
             slipMimeType: "text/plain",
-            summary: { date: todayKey, orders: todayOrders.length, totalSales, totalCost, totalProfit }
+            summary: { date: todayKey, orders: confirmedOrders.length, totalSales, totalCost, totalProfit }
           })
         });
+        accountingStartAt = Date.now();
+        localStorage.setItem("sz_acct_start_at", String(accountingStartAt));
         localStorage.setItem("sz_last_daily_slip", todayKey);
+        recomputeProfitAndUsers();
         if (manual) showToast(t("dailyExported"));
       } catch (e) {
         if (manual) showToast("Drive export error: " + e.message);
@@ -1408,6 +1564,7 @@
       usersMap = v;
       registeredUsersCount = Object.keys(v).length;
       recomputeProfitAndUsers();
+      renderSearchQuickMatches();
       renderOrdersView();
       rebuildChatThreadDropdown();
     });
@@ -1432,6 +1589,7 @@
 
       allOrders = list;
       recomputeProfitAndUsers();
+      renderSearchQuickMatches();
       renderOrdersView();
 
       const todayKey = new Date().toISOString().slice(0, 10);
