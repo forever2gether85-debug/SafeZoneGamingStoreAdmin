@@ -46,7 +46,7 @@
       background: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.65;
       padding-bottom: 36px;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -68,25 +68,28 @@
 
     .hero-title {
       font-size: 16px;
+      line-height: 1.4;
       font-weight: 800;
       background: linear-gradient(90deg, var(--accent-2), #a5b4fc, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .pill-btn {
-      padding: 5px 9px;
+      padding: 6px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-main);
       font-size: 11px;
+      line-height: 1.35;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
     }
 
     .kpi-grid {
@@ -101,10 +104,11 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 9px 10px;
+      min-width: 0;
     }
 
-    .kpi-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
-    .kpi-val { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+    .kpi-lbl { font-size: 10.5px; line-height: 1.45; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-size: 13px; line-height: 1.4; font-weight: 800; margin-top: 3px; word-break: break-word; }
 
     .alert-banner {
       display: none;
@@ -117,6 +121,7 @@
       padding: 9px 11px;
       margin-bottom: 11px;
       font-size: 12px;
+      line-height: 1.5;
       font-weight: 700;
     }
     .alert-banner.show { display: flex; }
@@ -130,22 +135,26 @@
 
     .tab {
       position: relative;
-      padding: 8px 4px;
+      padding: 8px 3px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
+      line-height: 1.4;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .dot-badge {
       position: absolute;
       top: -4px;
-      right: 3px;
+      right: 2px;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
@@ -153,6 +162,7 @@
       background: var(--bad);
       color: #fff;
       font-size: 10px;
+      line-height: 16px;
       display: none;
       align-items: center;
       justify-content: center;
@@ -170,8 +180,17 @@
       margin-bottom: 11px;
     }
 
-    .card-title { font-size: 13.5px; font-weight: 800; margin: 0 0 10px 0; }
-    .muted { color: var(--text-muted); font-size: 12px; }
+    .card-title { font-size: 13.5px; line-height: 1.5; font-weight: 800; margin: 0 0 10px 0; }
+    .muted { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+
+    .guide-list {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .guide-list li { margin-bottom: 4px; }
 
     .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .flt-btn {
@@ -181,9 +200,11 @@
       background: var(--bg-card-2);
       color: var(--text-muted);
       font-size: 11px;
+      line-height: 1.4;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
     }
     .flt-btn.active { background: var(--accent-2); color: #061224; border-color: var(--accent-2); }
 
@@ -196,16 +217,16 @@
     }
 
     .order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .order-meta { font-size: 12px; margin-top: 5px; }
-    .order-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .order-meta { font-size: 12px; line-height: 1.55; margin-top: 5px; }
+    .order-sub { font-size: 11.5px; line-height: 1.55; color: var(--text-muted); margin-top: 3px; }
 
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; line-height: 1.4; font-weight: 700; white-space: nowrap; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
     .b-done { background: rgba(34, 197, 94, 0.2); color: var(--ok); }
     .b-reject { background: rgba(244, 63, 94, 0.2); color: var(--bad); }
 
     .field { margin-bottom: 10px; }
-    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .label { display: block; font-size: 11.5px; line-height: 1.55; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
     .ctrl {
       width: 100%;
       padding: 9px 11px;
@@ -214,6 +235,7 @@
       background: var(--bg-card-2);
       color: var(--text-main);
       font-size: 12.5px;
+      line-height: 1.55;
       font-family: inherit;
       outline: none;
     }
@@ -226,6 +248,7 @@
       border-radius: 10px;
       padding: 8px 11px;
       font-size: 12px;
+      line-height: 1.45;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -234,6 +257,7 @@
       justify-content: center;
       gap: 5px;
       text-decoration: none;
+      white-space: nowrap;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-ok { background: var(--ok); color: #fff; }
@@ -244,7 +268,7 @@
     .btn-block { width: 100%; }
 
     .chat-box {
-      height: 260px;
+      height: 250px;
       overflow-y: auto;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
@@ -255,10 +279,23 @@
       flex-direction: column;
       gap: 8px;
     }
-    .msg { max-width: 82%; padding: 8px 11px; border-radius: 11px; font-size: 12px; word-break: break-word; }
+    .msg { max-width: 82%; padding: 8px 11px; border-radius: 11px; font-size: 12px; line-height: 1.55; word-break: break-word; }
     .msg.admin { align-self: flex-end; background: var(--accent); color: #fff; }
     .msg.customer { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border); }
     .msg-meta { font-size: 10px; opacity: 0.72; margin-top: 2px; }
+
+    .chat-send-row { display: flex; gap: 8px; align-items: center; }
+    .chat-send-btn { min-width: 78px; height: 42px; flex-shrink: 0; }
+
+    .preview-thumb {
+      width: 100%;
+      max-height: 145px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-top: 7px;
+      display: block;
+      background: var(--bg-card);
+    }
 
     .toast {
       position: fixed;
@@ -271,9 +308,12 @@
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 12px;
+      line-height: 1.45;
       font-weight: 700;
       z-index: 95;
       display: none;
+      max-width: 90%;
+      text-align: center;
     }
     .toast.show { display: block; }
   </style>
@@ -282,7 +322,7 @@
   <header class="topbar">
     <div class="hero-title">SafeZone Admin</div>
     <div class="top-actions">
-      <button type="button" class="pill-btn" onclick="toggleTheme()">🌓 Theme</button>
+      <button type="button" id="themeBtn" class="pill-btn" onclick="toggleTheme()">🌓 Theme</button>
       <button type="button" id="langToggleBtn" class="pill-btn" onclick="toggleLang()">EN / MM</button>
     </div>
   </header>
@@ -317,7 +357,7 @@
         <button type="button" class="btn btn-primary btn-sm" onclick="dismissNewOrderAlert()">OK</button>
       </div>
 
-      <!-- Summary KPIs: Users, Profit, Daily Slip -->
+      <!-- Summary KPIs -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-lbl" data-t="totalUsersLbl">အသုံးပြုသူ ဦးရေ</div>
@@ -360,22 +400,22 @@
           <div id="dailySalesSummary" class="muted" style="margin-bottom:10px;"></div>
 
           <div class="filter-row">
-            <button type="button" class="flt-btn active" data-flt="all" onclick="setOrderFilter('all')">All</button>
-            <button type="button" class="flt-btn" data-flt="pending" onclick="setOrderFilter('pending')">Pending</button>
-            <button type="button" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')">Reject</button>
-            <button type="button" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')">Done</button>
+            <button type="button" class="flt-btn active" data-flt="all" onclick="setOrderFilter('all')" data-t="fltAll">All</button>
+            <button type="button" class="flt-btn" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
+            <button type="button" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')" data-t="fltReject">Reject</button>
+            <button type="button" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')" data-t="fltDone">Done</button>
           </div>
 
           <div id="ordersList"></div>
         </div>
       </section>
 
-      <!-- 2. INBOX / ANNOUNCEMENTS TAB -->
+      <!-- 2. INBOX / ANNOUNCEMENTS TAB (With Image URL + Admin Guide) -->
       <section id="panel-inbox" class="panel">
         <div class="card">
           <div class="card-title" data-t="inboxPostTitle">ငွေဖြည့်မှု & Server Maintenance ပို့ရန်</div>
           <div class="field">
-            <label class="label">Tag</label>
+            <label class="label" data-t="tagLbl">Tag</label>
             <input id="annTag" type="text" class="ctrl" placeholder="Top-Up / Server Maintenance" />
           </div>
           <div class="field">
@@ -386,8 +426,22 @@
             <label class="label" data-t="descLbl">Description</label>
             <textarea id="annDesc" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
+          <div class="field">
+            <label class="label" data-t="imgUrlLbl">Image URL (ပုံ Link)</label>
+            <input id="annImg" type="url" class="ctrl" placeholder="https://example.com/banner.jpg" />
+          </div>
           <button type="button" class="btn btn-primary btn-block" onclick="addAnnouncement()" data-t="publishBtn">Publish</button>
         </div>
+
+        <div class="card">
+          <div class="card-title" data-t="imgGuideTitle">Customer ဘက်မှာ ပုံအမှန်ထွက်ရန် လမ်းညွှန်</div>
+          <ul class="guide-list">
+            <li data-t="guide1">Direct image URL (<code>https://...</code> ဖြင့် စပြီး <code>.jpg</code>, <code>.png</code>, <code>.webp</code> ကဲ့သို့ ပုံဖိုင်ကို တိုက်ရိုက်ညွှန်းသော link) ကိုသာ ထည့်ပါ။</li>
+            <li data-t="guide2">Google Drive မှ <code>/view</code> page link အစား ပုံကို တိုက်ရိုက်မြင်ရသော link ကို အသုံးပြုပါ။</li>
+            <li data-t="guide3">Link ရှေ့နောက် space မထားပါနဲ့။ ပုံမပါဘဲ တင်လိုပါက အကွက်ကို လွတ်ထားနိုင်ပါသည်။</li>
+          </ul>
+        </div>
+
         <div class="card">
           <div class="card-title" data-t="publishedListTitle">Published Notices</div>
           <div id="annList"></div>
@@ -397,14 +451,14 @@
       <!-- 3. POPUP & DISCOUNT TAB -->
       <section id="panel-promo" class="panel">
         <div class="card">
-          <div class="card-title">Discount</div>
+          <div class="card-title" data-t="discTitle">Discount</div>
           <div class="row-2">
             <div class="field">
-              <label class="label">Percent (%)</label>
+              <label class="label" data-t="pctLbl">Percent (%)</label>
               <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" />
             </div>
             <div class="field">
-              <label class="label">Amount (MMK)</label>
+              <label class="label" data-t="amtLbl">Amount (MMK)</label>
               <input id="discAmt" type="number" class="ctrl" min="0" value="0" />
             </div>
           </div>
@@ -412,9 +466,9 @@
         </div>
 
         <div class="card">
-          <div class="card-title">Popup</div>
+          <div class="card-title" data-t="popTitle">Popup</div>
           <div class="field">
-            <label class="label">Tag</label>
+            <label class="label" data-t="tagLbl">Tag</label>
             <input id="popTag" type="text" class="ctrl" placeholder="MAINTENANCE" />
           </div>
           <div class="field">
@@ -425,17 +479,21 @@
             <label class="label" data-t="descLbl">Description</label>
             <textarea id="popDesc" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
+          <div class="field">
+            <label class="label" data-t="imgUrlLbl">Image URL (ပုံ Link)</label>
+            <input id="popImg" type="url" class="ctrl" placeholder="https://example.com/popup.jpg" />
+          </div>
           <div class="row-2">
-            <button type="button" class="btn btn-primary" onclick="savePopup(true)">Enable</button>
-            <button type="button" class="btn btn-sec" onclick="savePopup(false)">Disable</button>
+            <button type="button" class="btn btn-primary" onclick="savePopup(true)" data-t="enableBtn">Enable</button>
+            <button type="button" class="btn btn-sec" onclick="savePopup(false)" data-t="disableBtn">Disable</button>
           </div>
         </div>
       </section>
 
-      <!-- 4. GIVEAWAY TAB -->
+      <!-- 4. GIVEAWAY TAB (With Image URL) -->
       <section id="panel-giveaway" class="panel">
         <div class="card">
-          <div class="card-title">Giveaway</div>
+          <div class="card-title" data-t="gaCreateTitle">Giveaway</div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
             <input id="gaTitle" type="text" class="ctrl" />
@@ -444,9 +502,15 @@
             <label class="label" data-t="descLbl">Detail</label>
             <textarea id="gaDetail" rows="2" class="ctrl" style="resize:none;"></textarea>
           </div>
+          <div class="field">
+            <label class="label" data-t="imgUrlLbl">Image URL (ပုံ Link)</label>
+            <input id="gaImg" type="url" class="ctrl" placeholder="https://example.com/giveaway.jpg" />
+          </div>
           <button type="button" class="btn btn-primary btn-block" onclick="addGiveaway()" data-t="publishBtn">Publish</button>
         </div>
+
         <div class="card">
+          <div class="card-title" data-t="gaActiveTitle">Active Giveaways</div>
           <div id="gaList"></div>
         </div>
       </section>
@@ -456,13 +520,13 @@
         <div class="card">
           <div class="card-title" data-t="tabChat">Chat</div>
           <div class="field">
-            <label class="label">Customer</label>
+            <label class="label" data-t="custLbl">Customer</label>
             <select id="chatThreadSelect" class="ctrl" onchange="selectThread(this.value)"></select>
           </div>
           <div id="chatBox" class="chat-box"></div>
-          <div style="display:flex; gap:8px;">
-            <input id="chatInput" type="text" class="ctrl" placeholder="..." />
-            <button type="button" class="btn btn-primary" onclick="sendAdminMsg()" data-t="sendBtn">Send</button>
+          <div class="chat-send-row">
+            <input id="chatInput" type="text" class="ctrl" style="flex:1;" placeholder="..." />
+            <button type="button" class="btn btn-primary chat-send-btn" onclick="sendAdminMsg()" data-t="sendBtn">Send</button>
           </div>
         </div>
       </section>
@@ -507,13 +571,34 @@
         tabChat: "Chat",
         ordersHeading: "မှာယူမှု စာရင်း",
         exportDailyBtn: "Daily Slip -> Drive",
+        fltAll: "အားလုံး",
+        fltPending: "Pending",
+        fltReject: "Reject",
+        fltDone: "Done",
         inboxPostTitle: "ငွေဖြည့်မှု & Server Maintenance ပို့ရန်",
+        tagLbl: "အမျိုးအစား (Tag)",
         titleLbl: "ခေါင်းစဉ်",
         descLbl: "အသေးစိတ်",
+        imgUrlLbl: "ပုံ Link (Image URL)",
         publishBtn: "တင်မည်",
+        imgGuideTitle: "Customer ဘက်မှာ ပုံအမှန်ထွက်ရန် လမ်းညွှန်",
+        guide1: "https:// ဖြင့် စပြီး ပုံဖိုင်ကို တိုက်ရိုက်ညွှန်းသော direct image URL (.jpg, .png, .webp) ကိုသာ ထည့်ပါ။",
+        guide2: "Google Drive မှ /view page link အစား ပုံကို တိုက်ရိုက်မြင်ရသော link ကို သုံးပါ။",
+        guide3: "Link ရှေ့နောက် space မထားပါနဲ့။ ပုံမပါဘဲ တင်လိုပါက အကွက်ကို လွတ်ထားနိုင်ပါသည်။",
         publishedListTitle: "တင်ထားသော စာများ",
+        discTitle: "လျှော့ဈေး (Discount)",
+        pctLbl: "ရာခိုင်နှုန်း (%)",
+        amtLbl: "ငွေပမာဏ (MMK)",
+        popTitle: "အဖွင့် Popup ကြေညာချက်",
+        enableBtn: "ဖွင့်မည်",
+        disableBtn: "ပိတ်မည်",
+        gaCreateTitle: "Giveaway အသစ်တင်ရန်",
+        gaActiveTitle: "တင်ထားသော Giveaway များ",
+        custLbl: "ဝယ်ယူသူ (Customer)",
         saveBtn: "သိမ်းမည်",
         sendBtn: "ပို့မည်",
+        chatPh: "အကြောင်းပြန်စာ ရေးပါ...",
+        delBtn: "ဖျက်ရန်",
         newOrderAlert: "Order အသစ် ဝင်လာပါပြီ!",
         newChatToast: "Chat စာသစ် ရောက်လာပါပြီ",
         dailyExported: "တစ်နေ့စာ ရောင်းရငွေ Slip ကို Google Drive သို့ ပို့ပြီးပါပြီ ✓"
@@ -533,13 +618,34 @@
         tabChat: "Chat",
         ordersHeading: "Orders",
         exportDailyBtn: "Daily Slip -> Drive",
+        fltAll: "All",
+        fltPending: "Pending",
+        fltReject: "Reject",
+        fltDone: "Done",
         inboxPostTitle: "Post Top-Up & Server Maintenance",
+        tagLbl: "Tag",
         titleLbl: "Title",
         descLbl: "Description",
+        imgUrlLbl: "Image URL",
         publishBtn: "Publish",
+        imgGuideTitle: "Image Guidelines for Customer View",
+        guide1: "Use a direct image URL starting with https:// pointing directly to an image (.jpg, .png, .webp).",
+        guide2: "Avoid Google Drive /view page links; use a direct image link instead.",
+        guide3: "Do not leave leading/trailing spaces. Leave blank if no image is needed.",
         publishedListTitle: "Published Notices",
+        discTitle: "Discount",
+        pctLbl: "Percent (%)",
+        amtLbl: "Amount (MMK)",
+        popTitle: "Entry Popup",
+        enableBtn: "Enable",
+        disableBtn: "Disable",
+        gaCreateTitle: "Create Giveaway",
+        gaActiveTitle: "Active Giveaways",
+        custLbl: "Customer",
         saveBtn: "Save",
         sendBtn: "Send",
+        chatPh: "Write reply...",
+        delBtn: "Del",
         newOrderAlert: "New order arrived!",
         newChatToast: "New chat message arrived",
         dailyExported: "Daily sales slip exported to Google Drive ✓"
@@ -595,7 +701,10 @@
         const k = el.getAttribute("data-t");
         if (TXT[lang]?.[k]) el.textContent = TXT[lang][k];
       });
+      const chatInp = document.getElementById("chatInput");
+      if (chatInp) chatInp.placeholder = t("chatPh");
       renderOrdersView();
+      recomputeProfitAndUsers();
     }
 
     window.toggleLang = function() {
@@ -887,10 +996,12 @@
       const tag = document.getElementById("annTag").value.trim() || "Notice";
       const title = document.getElementById("annTitle").value.trim();
       const description = document.getElementById("annDesc").value.trim();
+      const imageUrl = document.getElementById("annImg").value.trim();
       if (!title && !description) return;
-      await push(ref(db, "announcements"), { tag, title, description, createdAt: Date.now() });
+      await push(ref(db, "announcements"), { tag, title, description, imageUrl, createdAt: Date.now() });
       document.getElementById("annTitle").value = "";
       document.getElementById("annDesc").value = "";
+      document.getElementById("annImg").value = "";
       showToast("✓");
     };
 
@@ -904,13 +1015,16 @@
       const box = document.getElementById("annList");
       if (!box) return;
       box.innerHTML = items.map(it => `
-        <div class="order-card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-          <div>
-            <span class="badge b-done">${esc(it.tag || "Notice")}</span>
-            <div style="font-weight:700; margin-top:4px;">${esc(it.title || "")}</div>
-            <div class="order-sub">${esc(it.description || "")}</div>
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span class="badge b-done">${esc(it.tag || "Notice")}</span>
+              <div style="font-weight:700; margin-top:4px;">${esc(it.title || "")}</div>
+              <div class="order-sub">${esc(it.description || "")}</div>
+            </div>
+            <button type="button" class="btn btn-bad btn-sm" onclick="delAnnouncement('${escAttr(it.id)}')">${esc(t("delBtn"))}</button>
           </div>
-          <button type="button" class="btn btn-bad btn-sm" onclick="delAnnouncement('${escAttr(it.id)}')">Del</button>
+          ${it.imageUrl ? `<img class="preview-thumb" src="${escAttr(it.imageUrl)}" alt="" />` : ""}
         </div>
       `).join("");
     });
@@ -926,17 +1040,20 @@
       const tag = document.getElementById("popTag").value.trim() || "UPDATE";
       const title = document.getElementById("popTitle").value.trim();
       const description = document.getElementById("popDesc").value.trim();
-      await set(ref(db, "popup"), { id: "pop_" + Date.now(), active, tag, title, description });
+      const imageUrl = document.getElementById("popImg").value.trim();
+      await set(ref(db, "popup"), { id: "pop_" + Date.now(), active, tag, title, description, imageUrl });
       showToast("✓");
     };
 
     window.addGiveaway = async function() {
       const title = document.getElementById("gaTitle").value.trim();
       const detail = document.getElementById("gaDetail").value.trim();
+      const imageUrl = document.getElementById("gaImg").value.trim();
       if (!title && !detail) return;
-      await push(ref(db, "giveaways"), { title, detail, createdAt: Date.now() });
+      await push(ref(db, "giveaways"), { title, detail, imageUrl, createdAt: Date.now() });
       document.getElementById("gaTitle").value = "";
       document.getElementById("gaDetail").value = "";
+      document.getElementById("gaImg").value = "";
       showToast("✓");
     };
 
@@ -950,12 +1067,15 @@
       const box = document.getElementById("gaList");
       if (!box) return;
       box.innerHTML = items.map(g => `
-        <div class="order-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <div>
-            <div style="font-weight:700;">${esc(g.title || "Giveaway")}</div>
-            <div class="order-sub">${esc(g.detail || "")}</div>
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-weight:700;">${esc(g.title || "Giveaway")}</div>
+              <div class="order-sub">${esc(g.detail || "")}</div>
+            </div>
+            <button type="button" class="btn btn-bad btn-sm" onclick="delGiveaway('${escAttr(g.id)}')">${esc(t("delBtn"))}</button>
           </div>
-          <button type="button" class="btn btn-bad btn-sm" onclick="delGiveaway('${escAttr(g.id)}')">Del</button>
+          ${g.imageUrl ? `<img class="preview-thumb" src="${escAttr(g.imageUrl)}" alt="" />` : ""}
         </div>
       `).join("");
     });
