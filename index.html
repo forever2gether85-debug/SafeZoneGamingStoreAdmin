@@ -38,7 +38,19 @@
       --border: rgba(15, 23, 42, 0.12);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+    }
 
     body {
       margin: 0;
@@ -213,12 +225,26 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
     .order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .order-meta { font-size: 12px; line-height: 1.55; margin-top: 5px; }
+    .order-user-line { font-size: 12px; font-weight: 700; color: var(--accent-2); margin-top: 4px; }
+    .order-meta { font-size: 12.5px; line-height: 1.55; margin-top: 4px; }
     .order-sub { font-size: 11.5px; line-height: 1.55; color: var(--text-muted); margin-top: 3px; }
+
+    .id-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
 
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; line-height: 1.4; font-weight: 700; white-space: nowrap; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
@@ -264,6 +290,7 @@
     .btn-warn { background: var(--warn); color: #111; }
     .btn-bad { background: var(--bad); color: #fff; }
     .btn-sec { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-xs { padding: 4px 7px; font-size: 10.5px; border-radius: 7px; }
     .btn-sm { padding: 6px 8px; font-size: 11px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
@@ -410,7 +437,7 @@
         </div>
       </section>
 
-      <!-- 2. INBOX / ANNOUNCEMENTS TAB (With Image URL + Admin Guide) -->
+      <!-- 2. INBOX / ANNOUNCEMENTS TAB -->
       <section id="panel-inbox" class="panel">
         <div class="card">
           <div class="card-title" data-t="inboxPostTitle">ငွေဖြည့်မှု & Server Maintenance ပို့ရန်</div>
@@ -436,8 +463,8 @@
         <div class="card">
           <div class="card-title" data-t="imgGuideTitle">Customer ဘက်မှာ ပုံအမှန်ထွက်ရန် လမ်းညွှန်</div>
           <ul class="guide-list">
-            <li data-t="guide1">Direct image URL (<code>https://...</code> ဖြင့် စပြီး <code>.jpg</code>, <code>.png</code>, <code>.webp</code> ကဲ့သို့ ပုံဖိုင်ကို တိုက်ရိုက်ညွှန်းသော link) ကိုသာ ထည့်ပါ။</li>
-            <li data-t="guide2">Google Drive မှ <code>/view</code> page link အစား ပုံကို တိုက်ရိုက်မြင်ရသော link ကို အသုံးပြုပါ။</li>
+            <li data-t="guide1">https:// ဖြင့် စပြီး ပုံဖိုင်ကို တိုက်ရိုက်ညွှန်းသော direct image URL (.jpg, .png, .webp) ကိုသာ ထည့်ပါ။</li>
+            <li data-t="guide2">Google Drive မှ /view page link အစား ပုံကို တိုက်ရိုက်မြင်ရသော link ကို သုံးပါ။</li>
             <li data-t="guide3">Link ရှေ့နောက် space မထားပါနဲ့။ ပုံမပါဘဲ တင်လိုပါက အကွက်ကို လွတ်ထားနိုင်ပါသည်။</li>
           </ul>
         </div>
@@ -490,7 +517,7 @@
         </div>
       </section>
 
-      <!-- 4. GIVEAWAY TAB (With Image URL) -->
+      <!-- 4. GIVEAWAY TAB -->
       <section id="panel-giveaway" class="panel">
         <div class="card">
           <div class="card-title" data-t="gaCreateTitle">Giveaway</div>
@@ -599,6 +626,9 @@
         sendBtn: "ပို့မည်",
         chatPh: "အကြောင်းပြန်စာ ရေးပါ...",
         delBtn: "ဖျက်ရန်",
+        copyIdBtn: "Copy ID",
+        copySrvBtn: "Copy Server",
+        copiedToast: "ကူးယူပြီးပါပြီ ✓",
         newOrderAlert: "Order အသစ် ဝင်လာပါပြီ!",
         newChatToast: "Chat စာသစ် ရောက်လာပါပြီ",
         dailyExported: "တစ်နေ့စာ ရောင်းရငွေ Slip ကို Google Drive သို့ ပို့ပြီးပါပြီ ✓"
@@ -646,6 +676,9 @@
         sendBtn: "Send",
         chatPh: "Write reply...",
         delBtn: "Del",
+        copyIdBtn: "Copy ID",
+        copySrvBtn: "Copy Server",
+        copiedToast: "Copied ✓",
         newOrderAlert: "New order arrived!",
         newChatToast: "New chat message arrived",
         dailyExported: "Daily sales slip exported to Google Drive ✓"
@@ -656,6 +689,7 @@
     let theme = localStorage.getItem("sz_adm_theme") || "dark";
     let orderFilter = "all";
     let allOrders = [];
+    let usersMap = {};
     let registeredUsersCount = 0;
     let sheetCostMap = new Map();
     let knownOrderIds = new Set();
@@ -675,8 +709,15 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__admToast);
-      window.__admToast = setTimeout(() => el.classList.remove("show"), 2500);
+      window.__admToast = setTimeout(() => el.classList.remove("show"), 2200);
     }
+
+    window.copyVal = function(val) {
+      if (!val || val === "-") return;
+      navigator.clipboard?.writeText(String(val))
+        .then(() => showToast(`${t("copiedToast")} (${val})`))
+        .catch(() => showToast(`${t("copiedToast")} (${val})`));
+    };
 
     function playAlertBeep() {
       try {
@@ -813,7 +854,7 @@
     }
 
     function recomputeProfitAndUsers() {
-      const uidSet = new Set();
+      const uidSet = new Set(Object.keys(usersMap));
       allOrders.forEach(o => {
         if (o.userUid) uidSet.add(o.userUid);
         else if (o.userEmail) uidSet.add(o.userEmail);
@@ -847,6 +888,7 @@
 
     function getCustomerName(o) {
       if (o.customerName && o.customerName.trim()) return o.customerName.trim();
+      if (o.userUid && usersMap[o.userUid]?.displayName) return usersMap[o.userUid].displayName.trim();
       if (o.userEmail) return o.userEmail.split("@")[0];
       return "Customer";
     }
@@ -874,15 +916,25 @@
         const dispStatus = done ? "Done" : rej ? "Reject" : "Pending";
         const custName = getCustomerName(o);
         const amt = Number(o.price || 0).toLocaleString() + " MMK";
+        const pid = o.playerId || "";
+        const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
 
         return `
           <div class="order-card">
             <div class="order-head">
-              <strong>#${esc(o.orderId || "")} • ${esc(custName)}</strong>
+              <strong>#${esc(o.orderId || "")}</strong>
               <span class="badge ${cls}">${esc(dispStatus)}</span>
             </div>
-            <div class="order-meta">${esc(o.packageName || "")} — <strong>${esc(amt)}</strong></div>
-            <div class="order-sub">ID: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</div>
+            <div class="order-user-line">User: ${esc(custName)}${o.userEmail ? ` (${esc(o.userEmail)})` : ""}</div>
+            <div class="order-meta">${esc(o.packageName || "")} • <strong>${esc(amt)}</strong></div>
+
+            <div class="id-copy-row">
+              <span><strong>ID:</strong> ${esc(pid || "-")}</span>
+              ${pid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(pid)}')">${esc(t("copyIdBtn"))}</button>` : ""}
+              ${sid ? `<span>• <strong>Server:</strong> ${esc(sid)}</span><button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(sid)}')">${esc(t("copySrvBtn"))}</button>` : ""}
+              ${o.ign ? `<span>• <strong>IGN:</strong> ${esc(o.ign)}</span>` : ""}
+            </div>
+
             <div class="order-sub">${esc(o.paymentMethod || "")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}</div>
             ${o.slipUrl ? `<div style="margin-top:6px;"><a href="${escAttr(o.slipUrl)}" target="_blank" rel="noopener" class="btn btn-sec btn-sm">Slip</a></div>` : ""}
             <div class="row-3">
@@ -949,8 +1001,10 @@
 
     onValue(ref(db, "users"), snap => {
       const v = snap.val() || {};
+      usersMap = v;
       registeredUsersCount = Object.keys(v).length;
       recomputeProfitAndUsers();
+      renderOrdersView();
     });
 
     onValue(ref(db, "orders"), snap => {
@@ -1139,7 +1193,10 @@
       if (sel) {
         const keys = Object.keys(chatsObj);
         if (!keys.includes("guest_thread")) keys.unshift("guest_thread");
-        sel.innerHTML = keys.map(k => `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(k)}</option>`).join("");
+        sel.innerHTML = keys.map(k => {
+          const uName = usersMap[k]?.displayName ? `${usersMap[k].displayName} (${k.slice(0, 6)})` : k;
+          return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(uName)}</option>`;
+        }).join("");
       }
       renderChatThread(chatsObj[activeThread] || {});
     });
