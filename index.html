@@ -2317,7 +2317,7 @@
       if (bD) bD.textContent = `${t("fltDone")} (${dCnt})`;
     }
 
-    function renderOrdersView() {
+         function renderOrdersView() {
       const box = document.getElementById("ordersList");
       if (!box) return;
 
@@ -2336,6 +2336,7 @@
       const custStatsMap = getCustomerStatsMap();
 
       const filtered = periodOrders.filter(o => {
+        if (!o || !o.orderId) return false;
         if (!orderMatchesQuery(o, searchQuery)) return false;
         if (searchQuery) return true;
         if (orderFilter === "pending" && (isDoneOrder(o.status) || isRejectOrder(o.status))) return false;
@@ -2345,7 +2346,7 @@
       });
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "ပြသရန် Order မရှိပါ။" : "No orders in this view."}</div>`;
+        box.innerHTML = `<div class="muted">${lang === "my" ? `ပြသရန် Order မရှိပါ။ (စုစုပေါင်း DB Order: ${allOrders.length})` : `No orders in this view. (Total DB Orders: ${allOrders.length})`}</div>`;
         return;
       }
 
@@ -2476,6 +2477,7 @@
         `;
       }).join("");
     }
+
 
     window.askOrderConfirm = function(orderId, type) {
       openRejectOrderId = null;
