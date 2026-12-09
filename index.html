@@ -308,6 +308,12 @@
       border-bottom: 1px solid var(--border);
       font-size: 12px;
     }
+    .order-time-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
     .order-user-line {
       display: flex;
       justify-content: space-between;
@@ -391,6 +397,15 @@
     }
     .disc-preview-main { font-size: 12px; font-weight: 800; color: var(--text-main); }
     .disc-preview-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .top-buyer-card {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
 
     .badge { padding: 2px 7px; border-radius: 999px; font-size: 10px; line-height: 1.3; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
@@ -550,9 +565,10 @@
   <div id="slipModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head-flex" style="margin-bottom:8px;">
-        <div class="card-title" data-t="slipPreviewTitle">Payment Slip Preview</div>
+        <div class="card-title" data-t="slipPreviewTitle">KBZPay / WavePay Slip Preview</div>
         <button type="button" class="btn btn-sec btn-xs" onclick="closeSlipModal()">✕</button>
       </div>
+      <div id="slipMetaInfo" class="muted" style="margin-bottom:8px; font-weight:700;"></div>
       <img id="slipPreviewImg" class="slip-zoom-img" src="" alt="Payment Slip" />
     </div>
   </div>
@@ -622,6 +638,7 @@
           <div class="card-head-flex">
             <div class="card-title" data-t="ordersHeading">Order Management</div>
             <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn btn-sec btn-sm" onclick="loadSheetCosts(true)" data-t="syncSheetBtn">Sync Sheet</button>
               <button type="button" class="btn btn-sec btn-sm" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset Cycle</button>
               <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Export Slip</button>
             </div>
@@ -715,7 +732,7 @@
         </div>
       </section>
 
-      <!-- 3. POPUP ONLY, DISCOUNT ONLY & OUT-OF-STOCK PACKAGES -->
+      <!-- 3. POPUP ONLY, SINGLE-USER DISCOUNT & OUT-OF-STOCK PACKAGES -->
       <section id="panel-promo" class="panel">
         <div class="card">
           <div class="card-head-flex">
@@ -743,9 +760,18 @@
 
         <div class="card">
           <div class="card-head-flex">
-            <div class="card-title" data-t="discTitle">Store Discount</div>
+            <div class="card-title" data-t="discTitle">Single-Customer Discount</div>
           </div>
+          <div id="topBuyerInfoBox" class="top-buyer-card"></div>
           <div id="discountLiveBox" class="disc-preview-pill"></div>
+          <div class="field">
+            <label class="label" data-t="targetBuyerLbl">Choose 1 Customer (Any User, Even With 0 Orders)</label>
+            <select id="discTargetBuyerSel" class="ctrl" onchange="onTargetBuyerSelectChange(this.value)"></select>
+          </div>
+          <div class="field">
+            <label class="label" data-t="manualUidLbl">Or Enter Target User UID / Email Directly</label>
+            <input id="discManualUidInp" type="text" class="ctrl" placeholder="e.g. abc123Uid..." oninput="renderDiscountStatus()" />
+          </div>
           <div class="row-2">
             <div class="field">
               <label class="label" data-t="pctLbl">Discount (%)</label>
@@ -768,7 +794,7 @@
             <span id="stockCountBadge" class="badge b-pending">0</span>
           </div>
           <div class="stock-add-row">
-            <input id="oosPkgInp" type="text" class="ctrl" style="flex:1;" placeholder="e.g. 86 Diamonds / 60 UC" />
+            <input id="oosPkgInp" type="text" class="ctrl" style="flex:1;" placeholder="e.g. Weekly Pass [Global Server]" />
             <button type="button" class="btn btn-warn btn-sm" onclick="addOutOfStockPkg()" data-t="markOosBtn">Mark OOS</button>
           </div>
           <div id="oosPkgList"></div>
@@ -867,8 +893,8 @@
     const db = getDatabase(app);
 
     const QUICK_REJECT_REASONS = {
-      my: ["Slip Reference မကိုက်ညီပါ", "Player ID / Server မှားယွင်းနေပါသည်", "ငွေလွှဲအတည်ပြုချက် မရရှိသေးပါ"],
-      en: ["Invalid Slip Reference", "Incorrect Player ID or Server", "Payment Not Yet Verified"]
+      my: ["Slip Reference မကိုက်ညီပါ", "Player ID / Server မှားယွင်းနေပါသည်", "KBZPay / WavePay ငွေလွှဲအတည်ပြုချက် မရရှိသေးပါ"],
+      en: ["Invalid Slip Reference", "Incorrect Player ID or Server", "KBZPay / WavePay Slip Not Verified"]
     };
 
     const QUICK_BAN_REASONS = {
@@ -879,12 +905,12 @@
     const QUICK_CHAT_TEMPLATES = {
       my: [
         { label: "Top-up ပြီးပါပြီ", msg: "Top-up ထည့်ပေးပြီးပါပြီခင်ဗျာ။ Game ထဲ ဝင်စစ်ကြည့်ပေးပါဦး။" },
-        { label: "Slip ပြန်ပို့ပါ", msg: "ငွေလွှဲ Slip ကို ကြည်လင်စွာ သို့မဟုတ် Transaction Ref နှင့်တကွ ပြန်ပို့ပေးပါခင်ဗျာ။" },
+        { label: "Slip ပြန်ပို့ပါ", msg: "KBZPay / WavePay Slip ကို ကြည်လင်စွာ သို့မဟုတ် Transaction Ref နှင့်တကွ ပြန်ပို့ပေးပါခင်ဗျာ။" },
         { label: "ID / Server စစ်ပါ", msg: "Player ID နဲ့ Server ID ကို သေချာပြန်စစ်ပြီး အတည်ပြုပေးပါခင်ဗျာ။" }
       ],
       en: [
         { label: "Top-Up Sent", msg: "Your top-up has been completed. Please check your in-game balance." },
-        { label: "Resend Slip", msg: "Please resend a clear payment slip or transaction reference." },
+        { label: "Resend Slip", msg: "Please resend a clear KBZPay / WavePay slip or transaction reference." },
         { label: "Check ID/Server", msg: "Please double-check your Player ID and Server ID." }
       ]
     };
@@ -904,6 +930,7 @@
         tabGiveaway: "Giveaway",
         tabChat: "Support",
         ordersHeading: "မှာယူမှု စီမံခန့်ခွဲမှု",
+        syncSheetBtn: "Sheet ညှိမည်",
         resetZeroBtn: "စာရင်းပြန်စရန်",
         exportDailyBtn: "နေ့စဉ် Slip ထုတ်ရန်",
         searchPh: "Order ID, Player ID, နာမည် သို့မဟုတ် Ref ရှာရန်...",
@@ -931,7 +958,9 @@
         guide1: "Public ဖြစ်သော GitHub Repository ထဲသို့ ပုံဖိုင် (ဥပမာ <code>banner1.png</code>) ကို တိုက်ရိုက် Upload တင်ပါ။",
         guide2: "တင်ပြီးနောက် ပုံကိုဖွင့်၍ <strong>Raw</strong> ခလုတ်မှ <code>https://raw.githubusercontent.com/...</code> link ကို ကူးယူပါ (<code>/blob/</code> link မသုံးပါနှင့်)။",
         guide3: "Link ရှေ့နောက် space မပါစေဘဲ <code>https://</code> ဖြင့် စတင်သော link အပြည့်အစုံကို ထည့်သွင်းပါ။",
-        discTitle: "Store Discount သတ်မှတ်ချက်",
+        discTitle: "ရွေးချယ်ထားသူ တစ်ဦးတည်းအတွက် Discount",
+        targetBuyerLbl: "ပေးချင်သော Customer တစ်ဦး ရွေးပါ (Order မရှိသေးသူလည်း ရွေးနိုင်သည်)",
+        manualUidLbl: "သို့မဟုတ် Customer UID ကို တိုက်ရိုက်ရိုက်ထည့်ပါ",
         pctLbl: "လျှော့ဈေး (%)",
         amtLbl: "လျှော့ဈေး (MMK)",
         stockTitle: "Out-of-Stock Package များ",
@@ -953,10 +982,9 @@
         banModalTitle: "Customer Account Ban လုပ်ရန်",
         banReasonLbl: "Ban လုပ်ရသည့် အကြောင်းပြချက်",
         confirmBanBtn: "Ban အတည်ပြုမည်",
-        slipPreviewTitle: "Payment Slip ကြည့်ရန်",
-        viewSlipBtn: "ကြည့်မည်",
+        slipPreviewTitle: "KBZPay / WavePay Slip စစ်ဆေးရန်",
+        viewSlipBtn: "Slip စစ်မည်",
         quickReplySentToast: "Quick Reply ကို Customer Chat ထဲ ပို့ပြီးပါပြီ။",
-        noThreadQuickErr: "ဤ Order အတွက် Chat Thread မရှိသေးပါ။",
         userBannedToast: "Customer account ကို Ban လုပ်ပြီးပါပြီ။",
         userUnbannedToast: "Customer account ၏ Ban ကို ပြန်လည်ဖြေလျှော့ပြီးပါပြီ။",
         noUidBanErr: "ဤ Account အတွက် UID မတွေ့ရှိပါ (Guest သို့မဟုတ် UID မပါပါ)။",
@@ -979,6 +1007,7 @@
         doneDoneToast: "Order ကို Completed အဖြစ် အတည်ပြုပြီးပါပြီ။",
         pendingDoneToast: "Order ကို Pending အဖြစ် ပြောင်းလဲပြီးပါပြီ။",
         resetZeroToast: "လက်ရှိ အမြတ်/အရင်း တွက်ချက်မှုကို 0 မှ ပြန်လည်စတင်ပြီးပါပြီ။",
+        sheetSyncedToast: "Google Sheet မှ အရင်းဈေးများကို ပြန်လည်ညှိပြီးပါပြီ။",
         newOrderAlert: "မှာယူမှုအသစ် ဝင်ရောက်လာပါသည်။",
         newChatToast: "Customer ထံမှ မက်ဆေ့ချ်အသစ် ရောက်ရှိလာပါသည်။",
         dailyExported: "နေ့စဉ် Sales Slip ကို သိမ်းဆည်းပြီး စာရင်းကို 0 မှ ပြန်စတင်ပြီးပါပြီ။",
@@ -990,8 +1019,8 @@
         inboxDeleted: "Inbox ကြေညာချက်ကို ဖယ်ရှားပြီးပါပြီ။",
         popupPublished: "Promotional Popup ကို အောင်မြင်စွာ ဖွင့်လှစ်ပြီးပါပြီ။",
         popupDeleted: "Promotional Popup ကို ဖယ်ရှားပြီးပါပြီ။",
-        discountSaved: "Store Discount သတ်မှတ်ချက်ကို သိမ်းဆည်းပြီးပါပြီ။",
-        discountReset: "Store Discount ကို 0 သို့ ပြန်လည်သတ်မှတ်ပြီးပါပြီ။",
+        discountSaved: "ရွေးချယ်ထားသော Customer တစ်ဦးတည်းအတွက် Discount ကို သိမ်းဆည်းပြီးပါပြီ။",
+        discountReset: "Customer Discount ကို 0 သို့ ပြန်လည်သတ်မှတ်ပြီးပါပြီ။",
         giveawayPublished: "Giveaway Campaign ကို အချိန်ဇယားအတိုင်း တင်ပြီးပါပြီ။",
         giveawayDeleted: "Giveaway Campaign ကို ဖယ်ရှားပြီးပါပြီ။",
         emptyInputErr: "လိုအပ်သော အချက်အလက်ကို ဖြည့်သွင်းပါ။"
@@ -1010,6 +1039,7 @@
         tabGiveaway: "Giveaway",
         tabChat: "Support",
         ordersHeading: "Order Management",
+        syncSheetBtn: "Sync Sheet",
         resetZeroBtn: "Reset Cycle",
         exportDailyBtn: "Export Slip",
         searchPh: "Search order ID, player ID, name, or ref...",
@@ -1037,7 +1067,9 @@
         guide1: "Upload image files directly to your public GitHub repository (e.g., <code>banner1.png</code>).",
         guide2: "Open the uploaded file and copy the <strong>Raw</strong> URL (<code>https://raw.githubusercontent.com/...</code>), not a <code>/blob/</code> link.",
         guide3: "Ensure the URL starts with <code>https://</code> without extra spaces.",
-        discTitle: "Store Discount",
+        discTitle: "Single-Customer Discount",
+        targetBuyerLbl: "Choose 1 Customer (Works Even With 0 Orders)",
+        manualUidLbl: "Or Enter Target User UID Directly",
         pctLbl: "Discount (%)",
         amtLbl: "Discount (MMK)",
         stockTitle: "Out-of-Stock Packages",
@@ -1059,10 +1091,9 @@
         banModalTitle: "Ban Customer Account",
         banReasonLbl: "Ban Reason",
         confirmBanBtn: "Confirm Ban",
-        slipPreviewTitle: "Payment Slip Preview",
+        slipPreviewTitle: "KBZPay / WavePay Slip Preview",
         viewSlipBtn: "View Slip",
         quickReplySentToast: "Quick reply sent to customer chat.",
-        noThreadQuickErr: "No chat thread found for this order.",
         userBannedToast: "Customer account has been banned.",
         userUnbannedToast: "Customer ban has been lifted.",
         noUidBanErr: "No UID found for this user (guest or unlinked account).",
@@ -1085,6 +1116,7 @@
         doneDoneToast: "Order marked as Completed.",
         pendingDoneToast: "Order moved back to Pending.",
         resetZeroToast: "Profit and cost accounting reset to 0.",
+        sheetSyncedToast: "Synced package costs from Google Sheet.",
         newOrderAlert: "New customer order received.",
         newChatToast: "New message received in Customer Support.",
         dailyExported: "Daily sales slip exported and accounting reset to 0.",
@@ -1096,8 +1128,8 @@
         inboxDeleted: "Inbox notice removed.",
         popupPublished: "Promotional popup published to storefront.",
         popupDeleted: "Promotional popup removed.",
-        discountSaved: "Store discount settings saved.",
-        discountReset: "Store discount reset to 0.",
+        discountSaved: "Discount saved exclusively for the selected customer.",
+        discountReset: "Customer discount reset to 0.",
         giveawayPublished: "Giveaway campaign scheduled and published.",
         giveawayDeleted: "Giveaway campaign removed.",
         emptyInputErr: "Please enter the required details first."
@@ -1116,6 +1148,7 @@
     let usersMap = {};
     let registeredUsersCount = 0;
     let sheetCostMap = new Map();
+    let sheetEntries = [];
     let knownOrderIds = new Set();
     let firstOrderLoad = true;
     let activeThread = "guest_thread";
@@ -1124,7 +1157,7 @@
     let seenThreadMsgCounts = {};
     let totalUnreadChats = 0;
     let firstChatLoad = true;
-    let currentDiscount = { percent: 0, amount: 0 };
+    let currentDiscount = { active: false, targetUid: "", percent: 0, amount: 0 };
     let homeBannersList = [];
     let popupItemsList = [];
     let inboxItemsList = [];
@@ -1141,45 +1174,69 @@
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function escAttr(s) { return String(s || "").replace(/"/g, "&quot;"); }
 
-    // Order Price & Discount Helpers (aligned with Customer Storefront & Sheet accounting)
+    function parseMoneyNum(val) {
+      if (val === undefined || val === null) return 0;
+      if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+      const cleaned = String(val).replace(/,/g, "").replace(/[^0-9.-]/g, "").trim();
+      if (!cleaned) return 0;
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function parseOrderTimestamp(o) {
+      const raw = o?.createdAt ?? o?.timestamp ?? o?.orderTime ?? o?.date;
+      if (typeof raw === "number" && raw > 0) return raw < 1e12 ? raw * 1000 : raw;
+      if (typeof raw === "string" && raw.trim()) {
+        const asNum = Number(raw.trim());
+        if (Number.isFinite(asNum) && asNum > 0) return asNum < 1e12 ? asNum * 1000 : asNum;
+        const parsed = Date.parse(raw.trim());
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+      return 0;
+    }
+
+    function formatOrderDateTime(ms) {
+      if (!ms || Number.isNaN(Number(ms))) return "-";
+      const d = new Date(Number(ms));
+      if (Number.isNaN(d.getTime())) return "-";
+      return d.toLocaleString([], {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
     function getOrderFinalAmount(o) {
-      const candidates = [
-        o?.finalPrice,
-        o?.totalPrice,
-        o?.totalAmount,
-        o?.price,
-        o?.amount
-      ];
+      const candidates = [o?.finalPrice, o?.totalPrice, o?.totalAmount, o?.price, o?.amount];
       for (const val of candidates) {
         if (val !== undefined && val !== null && String(val).trim() !== "") {
-          const num = Number(String(val).replace(/[^0-9.-]/g, ""));
-          if (Number.isFinite(num) && num >= 0) return num;
+          const num = parseMoneyNum(val);
+          if (num >= 0) return num;
         }
       }
       return 0;
     }
 
     function getOrderOriginalAmount(o, finalAmt) {
-      const candidates = [
-        o?.originalPrice,
-        o?.basePrice,
-        o?.subtotal
-      ];
+      const candidates = [o?.originalPrice, o?.basePrice, o?.subtotal];
       for (const val of candidates) {
         if (val !== undefined && val !== null && String(val).trim() !== "") {
-          const num = Number(String(val).replace(/[^0-9.-]/g, ""));
-          if (Number.isFinite(num) && num > 0) return num;
+          const num = parseMoneyNum(val);
+          if (num > 0) return num;
         }
       }
-      const disc = Number(o?.discountAmount || 0);
+      const disc = parseMoneyNum(o?.discountAmount);
       if (disc > 0) return finalAmt + disc;
       return finalAmt;
     }
 
     function getOrderDiscountAmount(o, finalAmt, origAmt) {
       if (o?.discountAmount !== undefined && o?.discountAmount !== null && String(o.discountAmount).trim() !== "") {
-        const d = Number(String(o.discountAmount).replace(/[^0-9.-]/g, ""));
-        if (Number.isFinite(d) && d > 0) return d;
+        const d = parseMoneyNum(o.discountAmount);
+        if (d > 0) return d;
       }
       return Math.max(0, origAmt - finalAmt);
     }
@@ -1225,11 +1282,17 @@
       document.getElementById("notiBanner")?.classList.remove("show");
     };
 
-    // Slip Preview Modal
-    window.openSlipModal = function(url) {
-      if (!url) return;
+    window.openSlipModal = function(orderId) {
+      const o = allOrders.find(x => x.orderId === orderId);
+      const url = o?.slipUrl || o?.slipImage || o?.paymentSlip || "";
+      if (!url) return showToast(lang === "my" ? "Slip ပုံ မပါရှိပါ။ Ref သာ ပါရှိပါသည်။" : "No slip image attached; check Slip Ref.");
       const img = document.getElementById("slipPreviewImg");
+      const meta = document.getElementById("slipMetaInfo");
       if (img) img.src = url;
+      if (meta) {
+        const amt = o ? getOrderFinalAmount(o).toLocaleString() + " MMK" : "";
+        meta.textContent = `#${o?.orderId || ""} • ${o?.paymentMethod || "Slip"} • ${amt}${o?.slipRef ? ` • Ref: ${o.slipRef}` : ""}`;
+      }
       document.getElementById("slipModal")?.classList.add("show");
     };
 
@@ -1239,7 +1302,6 @@
       if (img) img.src = "";
     };
 
-    // Order Quick Reply to Customer Chat
     window.sendOrderQuickReply = async function(orderId, tplIdx) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const o = allOrders.find(x => x.orderId === orderId);
@@ -1251,6 +1313,7 @@
         await push(ref(db, `chats/${tid}`), {
           sender: "admin",
           text: `#${o.orderId}: ${tpl.msg}`,
+          orderId: o.orderId,
           createdAt: Date.now()
         });
         showToast(`${t("quickReplySentToast")} (${tpl.label})`);
@@ -1259,7 +1322,6 @@
       }
     };
 
-    // Out-of-Stock Packages
     function renderOosPackagesList() {
       const badge = document.getElementById("stockCountBadge");
       if (badge) badge.textContent = String(oosPackagesList.length);
@@ -1310,7 +1372,6 @@
       renderOosPackagesList();
     });
 
-    // Ban System
     function renderBanQuickReasons() {
       const box = document.getElementById("banQuickReasons");
       if (!box) return;
@@ -1430,8 +1491,10 @@
       const o = allOrders.find(x => x.orderId === orderId);
       if (!o) return;
       const finalAmt = getOrderFinalAmount(o);
+      const timeStr = formatOrderDateTime(parseOrderTimestamp(o));
       const parts = [
         `Order: #${o.orderId || "-"}`,
+        `Time: ${timeStr}`,
         `Package: ${o.packageName || "-"}`,
         `Player ID: ${o.playerId || "-"}`,
         (o.serverId && o.serverId !== "-") ? `Server: ${o.serverId}` : "",
@@ -1545,20 +1608,134 @@
       `).join("");
     }
 
+    // Collect all known customers from Firebase users, orders, and chat threads (works even with 0 orders)
+    function computeAllCustomersList() {
+      const map = new Map();
+
+      const ensureEntry = (uid, fallbackName = "", fallbackEmail = "") => {
+        const cleanUid = String(uid || "").trim();
+        if (!cleanUid || cleanUid === "guest_thread") return null;
+        if (!map.has(cleanUid)) {
+          const uObj = usersMap[cleanUid] || {};
+          const nm = (uObj.displayName || uObj.name || fallbackName || (uObj.email || fallbackEmail || "").split("@")[0] || cleanUid).trim();
+          map.set(cleanUid, {
+            uid: cleanUid,
+            name: nm || cleanUid,
+            email: uObj.email || fallbackEmail || "",
+            doneCount: 0,
+            totalOrders: 0,
+            totalSpent: 0
+          });
+        }
+        return map.get(cleanUid);
+      };
+
+      Object.entries(usersMap || {}).forEach(([uid, u]) => {
+        ensureEntry(uid, u?.displayName || u?.name || "", u?.email || "");
+      });
+
+      Object.entries(chatsObj || {}).forEach(([tid, th]) => {
+        const msgs = Object.values(th || {});
+        const custMsg = msgs.find(m => m && m.sender !== "admin");
+        ensureEntry(tid, custMsg?.senderName || "", custMsg?.userEmail || "");
+      });
+
+      allOrders.forEach(o => {
+        if (!o.userUid) return;
+        const entry = ensureEntry(o.userUid, getCustomerName(o), o.userEmail || "");
+        if (!entry) return;
+        entry.totalOrders += 1;
+        if (isDoneOrder(o.status)) {
+          entry.doneCount += 1;
+          entry.totalSpent += getOrderFinalAmount(o);
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.doneCount !== a.doneCount) return b.doneCount - a.doneCount;
+        if (b.totalSpent !== a.totalSpent) return b.totalSpent - a.totalSpent;
+        if (b.totalOrders !== a.totalOrders) return b.totalOrders - a.totalOrders;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    function getEffectiveTargetUid() {
+      const manualInp = document.getElementById("discManualUidInp");
+      const manualVal = manualInp?.value.trim() || "";
+      if (manualVal) return manualVal;
+      const sel = document.getElementById("discTargetBuyerSel");
+      return sel?.value || currentDiscount?.targetUid || "";
+    }
+
+    window.onTargetBuyerSelectChange = function(val) {
+      const manualInp = document.getElementById("discManualUidInp");
+      if (manualInp && val) manualInp.value = val;
+      renderDiscountStatus();
+    };
+
+    function syncCustomerSelector() {
+      const sel = document.getElementById("discTargetBuyerSel");
+      const box = document.getElementById("topBuyerInfoBox");
+      const manualInp = document.getElementById("discManualUidInp");
+      const allCust = computeAllCustomersList();
+      const topBuyer = allCust[0] || null;
+
+      if (box) {
+        if (!topBuyer) {
+          box.innerHTML = `<div class="muted">${lang === "my" ? "Customer စာရင်းထဲမှ ကိုယ်ပေးချင်သူ တစ်ဦးတည်းကို ရွေးချယ်နိုင်ပါသည်။" : "Select any single customer to receive the discount."}</div>`;
+        } else {
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <div style="font-weight:800; color:var(--ok);">👤 ${lang === "my" ? "အဝယ်အများဆုံး / လက်ရှိထိပ်ဆုံး" : "Top / First User"}: ${esc(topBuyer.name)}</div>
+                <div class="muted">${lang === "my" ? "ပြီးစီးပြီး Order" : "Completed"}: <strong>${topBuyer.doneCount}</strong> • ${lang === "my" ? "စုစုပေါင်း" : "Total"}: <strong>${topBuyer.totalSpent.toLocaleString()} MMK</strong></div>
+              </div>
+              <span class="badge b-done">1 USER</span>
+            </div>
+          `;
+        }
+      }
+
+      if (!sel) return;
+      const manualVal = manualInp?.value.trim() || "";
+      const desiredUid = manualVal || sel.value || currentDiscount?.targetUid || topBuyer?.uid || "";
+
+      if (!allCust.length) {
+        sel.innerHTML = `<option value="">${lang === "my" ? "အောက်ပါ UID ကွက်တွင် ရိုက်ထည့်ပါ" : "Enter UID in the box below"}</option>`;
+        return;
+      }
+
+      const hasDesired = allCust.some(x => x.uid === desiredUid);
+      sel.innerHTML = allCust.map((r, idx) => {
+        const tag = idx === 0 && r.doneCount > 0 ? (lang === "my" ? " [Top]" : " [Top]") : "";
+        const selectedAttr = r.uid === desiredUid ? "selected" : "";
+        return `<option value="${escAttr(r.uid)}" ${selectedAttr}>${esc(r.name + tag)} (${r.doneCount} ord • ${r.totalSpent.toLocaleString()} MMK)</option>`;
+      }).join("");
+
+      if (manualInp && document.activeElement !== manualInp && currentDiscount?.targetUid && !manualInp.value) {
+        manualInp.value = currentDiscount.targetUid;
+      } else if (manualInp && document.activeElement !== manualInp && !manualInp.value && hasDesired) {
+        manualInp.value = desiredUid;
+      }
+    }
+
     function renderDiscountStatus() {
+      syncCustomerSelector();
       const box = document.getElementById("discountLiveBox");
       if (!box) return;
       const pctInp = document.getElementById("discPct");
       const amtInp = document.getElementById("discAmt");
       const pct = pctInp && document.activeElement === pctInp ? Number(pctInp.value || 0) : Number(currentDiscount?.percent || 0);
       const amt = amtInp && document.activeElement === amtInp ? Number(amtInp.value || 0) : Number(currentDiscount?.amount || 0);
-      const active = pct > 0 || amt > 0;
+      const targetUid = getEffectiveTargetUid();
+      const targetName = targetUid ? (usersMap[targetUid]?.displayName || usersMap[targetUid]?.email || targetUid) : "-";
+      const active = Boolean(targetUid) && (pct > 0 || amt > 0);
       box.innerHTML = `
         <div>
           <div class="disc-preview-main">${pct}%  •  ${amt.toLocaleString()} MMK</div>
-          <div class="disc-preview-sub">${lang === "my" ? "Customer ဈေးဝယ်စာမျက်နှာနှင့် ချိတ်ဆက်ထားသည်" : "Live on customer storefront"}</div>
+          <div class="disc-preview-sub">${lang === "my" ? `ရွေးချယ်ထားသူ တစ်ဦးတည်းအတွက်: <strong>${esc(targetName)}</strong>` : `Exclusive to 1 user: <strong>${esc(targetName)}</strong>`}</div>
         </div>
-        <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "ACTIVE" : "OFF"}</span>
+        <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "1 USER ONLY" : "OFF"}</span>
       `;
     }
 
@@ -1672,7 +1849,7 @@
       const chatPanelActive = document.getElementById("panel-chat")?.classList.contains("active");
 
       Object.entries(chatsObj).forEach(([tid, th]) => {
-        const msgsArr = Object.values(th || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const msgsArr = Object.values(th || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
         const custMsgs = msgsArr.filter(m => m && m.sender !== "admin");
         const custCount = custMsgs.length;
 
@@ -1706,6 +1883,9 @@
       if (name === "orders") {
         const badge = document.getElementById("ordAlertBadge");
         if (badge) { badge.textContent = "0"; badge.classList.remove("show"); }
+      }
+      if (name === "promo") {
+        renderDiscountStatus();
       }
       if (name === "chat") {
         markThreadAsRead(activeThread);
@@ -1750,7 +1930,8 @@
       if (!q) return true;
       const hay = [
         o.orderId, getCustomerName(o), o.userEmail, o.packageName,
-        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod
+        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod,
+        formatOrderDateTime(parseOrderTimestamp(o))
       ].map(x => String(x || "").toLowerCase()).join(" ");
       return hay.includes(q);
     }
@@ -1801,51 +1982,80 @@
     }
 
     function normalizePkgKey(s) {
-      return String(s || "").toLowerCase().replace(/\(.*?\)|\[.*?\]/g, " ").replace(/[^a-z0-9\u1000-\u109f]+/g, " ").trim();
+      return String(s || "")
+        .toLowerCase()
+        .replace(/\(.*?\)|\[.*?\]/g, " ")
+        .replace(/\bx\d+\b/gi, " ")
+        .replace(/[^a-z0-9\u1000-\u109f]+/g, " ")
+        .trim();
     }
 
-    async function loadSheetCosts() {
+    window.loadSheetCosts = async function(notify = false) {
       try {
         const r = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
         if (!r.ok) return;
         const lines = (await r.text()).split(/\r?\n/).filter(x => x.trim());
         if (lines.length < 2) return;
         const headers = parseCsvLine(lines[0]).map(x => String(x || "").trim().toLowerCase());
-        let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title"));
+        let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title") || x.includes("pack"));
         const cIdx = headers.findIndex(x => x === "cost" || x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
         if (pIdx < 0) pIdx = 0;
-        if (cIdx < 0) { sheetCostMap = new Map(); recomputeProfitAndUsers(); return; }
+        if (cIdx < 0) {
+          sheetCostMap = new Map();
+          sheetEntries = [];
+          recomputeProfitAndUsers();
+          renderOrdersView();
+          return;
+        }
         const map = new Map();
+        const entries = [];
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
           const rawName = String(cols[pIdx] || "").trim();
-          const rawCostStr = String(cols[cIdx] || "").replace(/[^0-9.]/g, "");
-          const costVal = rawCostStr ? Number(rawCostStr) : 0;
+          const costVal = parseMoneyNum(cols[cIdx]);
           if (!rawName || !Number.isFinite(costVal) || costVal <= 0) continue;
-          map.set(rawName.toLowerCase(), costVal);
+          const low = rawName.toLowerCase();
           const norm = normalizePkgKey(rawName);
+          map.set(low, costVal);
           if (norm) map.set(norm, costVal);
+          entries.push({ rawName, low, norm, cost: costVal });
         }
         sheetCostMap = map;
+        sheetEntries = entries;
         recomputeProfitAndUsers();
+        renderOrdersView();
+        if (notify) showToast(`${t("sheetSyncedToast")} (${entries.length})`);
       } catch (_) {}
-    }
+    };
 
     function lookupCostForName(nameStr) {
       const low = String(nameStr || "").trim().toLowerCase();
-      if (!low || !sheetCostMap || sheetCostMap.size === 0) return 0;
-      if (sheetCostMap.has(low)) return sheetCostMap.get(low);
+      if (!low || sheetEntries.length === 0) return 0;
+
+      for (const e of sheetEntries) {
+        if (e.low === low) return e.cost;
+      }
+
       const norm = normalizePkgKey(low);
-      if (norm && sheetCostMap.has(norm)) return sheetCostMap.get(norm);
-      for (const [k, v] of sheetCostMap.entries()) {
-        if (k && (low.includes(k) || (norm && norm.includes(k)))) return v;
+      if (norm) {
+        for (const e of sheetEntries) {
+          if (e.norm && e.norm === norm) return e.cost;
+        }
+      }
+
+      const sorted = [...sheetEntries].sort((a, b) => (b.norm || b.low).length - (a.norm || a.low).length);
+      for (const e of sorted) {
+        const key = e.norm || e.low;
+        if (key && key.length >= 2 && ((norm && norm.includes(key)) || low.includes(e.low))) {
+          return e.cost;
+        }
       }
       return 0;
     }
 
     function estimateOrderCost(order) {
       if (Array.isArray(order.items) && order.items.length > 0) {
-        return order.items.reduce((sum, it) => sum + (lookupCostForName(it.name || it.packageName || "") * (Number(it.qty) || 1)), 0);
+        return order.items.reduce((sum, it) => sum + (lookupCostForName(it.name || it.packageName || "") * Math.max(1, Number(it.qty || 1))), 0);
       }
       const qty = Math.max(1, Number(order.qty || order.quantity || 1));
       return lookupCostForName(order.packageName || "") * qty;
@@ -1863,7 +2073,7 @@
     function getConfirmedAccountingOrders() {
       return allOrders.filter(o => {
         if (!isDoneOrder(o.status)) return false;
-        const confirmedTime = Number(o.doneAt || o.updatedAt || o.createdAt || 0);
+        const confirmedTime = Number(o.doneAt || o.updatedAt || parseOrderTimestamp(o) || 0);
         if (accountingStartAt > 0 && confirmedTime <= accountingStartAt) return false;
         return true;
       });
@@ -1895,8 +2105,8 @@
       const sumEl = document.getElementById("dailySalesSummary");
       if (sumEl) {
         sumEl.textContent = lang === "my"
-          ? `အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း: ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
-          : `Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost: ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
+          ? `အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း (Sheet): ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
+          : `Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost (Sheet): ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
       }
     }
 
@@ -1942,13 +2152,18 @@
         const dispStatus = done ? "Completed" : rej ? "Rejected" : "Pending";
         const custName = getCustomerName(o);
         const isBanned = Boolean(o.userUid && usersMap[o.userUid]?.banned);
+        const isTargetedUser = Boolean(currentDiscount?.active && currentDiscount?.targetUid && o.userUid === currentDiscount.targetUid);
         const finalAmt = getOrderFinalAmount(o);
         const origAmt = getOrderOriginalAmount(o, finalAmt);
         const discAmt = getOrderDiscountAmount(o, finalAmt, origAmt);
+        const orderCost = estimateOrderCost(o);
+        const orderProfit = finalAmt - orderCost;
         const amtText = finalAmt.toLocaleString() + " MMK";
         const discTag = discAmt > 0 ? ` <span class="muted" style="text-decoration:line-through;">${origAmt.toLocaleString()}</span> <span class="badge b-done">-${discAmt.toLocaleString()} MMK</span>` : "";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
+        const slipSrc = o.slipUrl || o.slipImage || o.paymentSlip || "";
+        const orderTimeText = formatOrderDateTime(parseOrderTimestamp(o));
         const isRejectOpen = openRejectOrderId === o.orderId;
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
         const targetLabel = pendingConfirmAction?.type === "done" ? "Completed" : "Pending";
@@ -1971,8 +2186,10 @@
               </div>
             </div>
 
+            <div class="order-time-sub">🕒 ${lang === "my" ? "အော်ဒါတင်ချိန်" : "Order Time"}: <strong>${esc(orderTimeText)}</strong></div>
+
             <div class="order-user-line">
-              <span>${esc(custName)}${o.userEmail ? ` • ${esc(o.userEmail)}` : ""}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
+              <span>${esc(custName)}${o.userEmail ? ` • ${esc(o.userEmail)}` : ""}${isTargetedUser ? ` <span class="badge b-done">VIP DISCOUNT</span>` : ""}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
               ${o.userUid ? (
                 isBanned
                   ? `<button type="button" class="btn btn-ok btn-xs" onclick="unbanUser('${escAttr(o.userUid)}')">${esc(t("unbanBtn"))}</button>`
@@ -1984,6 +2201,9 @@
 
             <div class="detail-box">
               <div class="detail-row">
+                <span><strong>${lang === "my" ? "အရင်း" : "Cost"}:</strong> ${orderCost.toLocaleString()} MMK • <strong>${lang === "my" ? "အမြတ်" : "Profit"}:</strong> <span style="color:${orderProfit >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:800;">${orderProfit.toLocaleString()} MMK</span></span>
+              </div>
+              <div class="detail-row">
                 <span><strong>Player ID:</strong> ${esc(pid || "-")}</span>
                 ${pid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(pid)}')">${esc(t("copyIdBtn"))}</button>` : ""}
               </div>
@@ -1992,12 +2212,15 @@
                 ${sid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(sid)}')">${esc(t("copySrvBtn"))}</button>` : ""}
               </div>
               ${o.ign ? `<div class="detail-row"><span><strong>IGN:</strong> ${esc(o.ign)}</span></div>` : ""}
-              <div class="detail-row"><span><strong>Payment:</strong> ${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}</span></div>
+              <div class="detail-row">
+                <span><strong>Payment:</strong> ${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: <strong>${esc(o.slipRef)}</strong>` : ""}</span>
+                ${o.slipRef ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(o.slipRef)}')">Copy Ref</button>` : ""}
+              </div>
               ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
 
               <div class="detail-actions">
                 <button type="button" class="btn btn-primary btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
-                ${o.slipUrl ? `<button type="button" class="btn btn-sec btn-xs" onclick="openSlipModal('${escAttr(o.slipUrl)}')">${esc(t("viewSlipBtn"))}</button>` : ""}
+                <button type="button" class="btn btn-sec btn-xs" onclick="openSlipModal('${escAttr(o.orderId)}')">${esc(t("viewSlipBtn"))}${slipSrc ? " ✓" : ""}</button>
               </div>
 
               <div class="quick-reply-row">${quickReplyHtml}</div>
@@ -2129,7 +2352,7 @@
         `Total Cost: ${totalCost.toLocaleString()} MMK`,
         `Net Profit: ${totalProfit.toLocaleString()} MMK`,
         `----------------------------------------`,
-        ...confirmedOrders.map(o => `${o.orderId} | ${getCustomerName(o)} | ${o.packageName} | ${getOrderFinalAmount(o).toLocaleString()} MMK`)
+        ...confirmedOrders.map(o => `${o.orderId} | ${formatOrderDateTime(parseOrderTimestamp(o))} | ${getCustomerName(o)} | ${o.packageName} | ${getOrderFinalAmount(o).toLocaleString()} MMK`)
       ];
       const slipText = lines.join("\n");
       const slipBase64 = btoa(unescape(encodeURIComponent(slipText)));
@@ -2158,6 +2381,7 @@
       renderSearchQuickMatches();
       renderOrdersView();
       renderBannedUsersList();
+      renderDiscountStatus();
       rebuildChatThreadDropdown();
     });
 
@@ -2166,7 +2390,7 @@
       const list = Object.entries(v)
         .map(([k, val]) => ({ orderId: k, ...(val || {}) }))
         .filter(Boolean)
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        .sort((a, b) => parseOrderTimestamp(b) - parseOrderTimestamp(a));
       let newArrivedCount = 0;
       list.forEach(o => {
         if (o.orderId && !knownOrderIds.has(o.orderId)) {
@@ -2183,6 +2407,7 @@
       recomputeProfitAndUsers();
       renderSearchQuickMatches();
       renderOrdersView();
+      renderDiscountStatus();
 
       const todayKey = new Date().toISOString().slice(0, 10);
       if (isAllowedAdmin(auth.currentUser) && localStorage.getItem("sz_last_daily_slip") !== todayKey && allOrders.length > 0) {
@@ -2336,7 +2561,7 @@
       renderInboxList();
     });
 
-    // 4. Promotional Popup Only & Store Discount Only
+    // 4. Promotional Popup Only & Single-User Discount
     window.addPopupItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tagInp = document.getElementById("popTag");
@@ -2398,25 +2623,59 @@
     });
 
     onValue(ref(db, "discount"), snap => {
-      currentDiscount = snap.val() || { percent: 0, amount: 0 };
+      const raw = snap.val() || {};
+      const fallbackUser = computeAllCustomersList()[0];
+      currentDiscount = {
+        active: Boolean(raw.active),
+        targetUid: raw.targetUid || fallbackUser?.uid || "",
+        percent: Number(raw.percent ?? 0),
+        amount: Number(raw.amount ?? 0)
+      };
       const pctEl = document.getElementById("discPct");
       const amtEl = document.getElementById("discAmt");
-      if (pctEl && document.activeElement !== pctEl) pctEl.value = currentDiscount.percent ?? 0;
-      if (amtEl && document.activeElement !== amtEl) amtEl.value = currentDiscount.amount ?? 0;
+      if (pctEl && document.activeElement !== pctEl) pctEl.value = currentDiscount.percent;
+      if (amtEl && document.activeElement !== amtEl) amtEl.value = currentDiscount.amount;
       renderDiscountStatus();
+      renderOrdersView();
     });
 
     window.saveDiscount = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const percent = Number(document.getElementById("discPct").value || 0);
-      const amount = Number(document.getElementById("discAmt").value || 0);
-      await set(ref(db, "discount"), { percent, amount });
+      const targetUid = getEffectiveTargetUid();
+      const percent = Math.max(0, Math.min(100, Number(document.getElementById("discPct").value || 0)));
+      const amount = Math.max(0, Number(document.getElementById("discAmt").value || 0));
+
+      if (!targetUid) {
+        return showToast(lang === "my" ? "Discount ပေးချင်သော Customer ကို ရွေးပါ သို့မဟုတ် UID ရိုက်ထည့်ပါ။" : "Select a customer or enter a target UID.");
+      }
+
+      const payload = {
+        active: percent > 0 || amount > 0,
+        exclusiveSingleUser: true,
+        targetUid,
+        percent,
+        amount,
+        updatedAt: Date.now()
+      };
+
+      await set(ref(db, "discount"), payload);
+      await set(ref(db, "targetedDiscount"), payload);
       pushNotification(t("discountSaved"));
     };
 
     window.clearDiscount = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      await set(ref(db, "discount"), { percent: 0, amount: 0 });
+      const targetUid = getEffectiveTargetUid();
+      const payload = {
+        active: false,
+        exclusiveSingleUser: true,
+        targetUid,
+        percent: 0,
+        amount: 0,
+        updatedAt: Date.now()
+      };
+      await set(ref(db, "discount"), payload);
+      await set(ref(db, "targetedDiscount"), payload);
       pushNotification(t("discountReset"));
     };
 
@@ -2494,11 +2753,12 @@
     function renderChatThread(threadData) {
       const box = document.getElementById("chatBox");
       if (!box) return;
-      const msgs = Object.values(threadData || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const msgs = Object.values(threadData || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
       box.innerHTML = msgs.map(m => {
         const isAdm = m.sender === "admin";
         const senderLbl = isAdm ? "Admin" : (m.senderName || m.userEmail || resolveThreadCustomerName(activeThread, threadData));
-        const tm = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+        const ts = parseOrderTimestamp(m);
+        const tm = ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         return `
           <div class="msg ${isAdm ? "admin" : "customer"}">
             <div>${esc(m.text || "")}</div>
@@ -2541,6 +2801,7 @@
       chatsObj = snap.val() || {};
       recalculateChatUnreadTotals(true);
       rebuildChatThreadDropdown();
+      renderDiscountStatus();
       renderChatThread(chatsObj[activeThread] || {});
     });
 
