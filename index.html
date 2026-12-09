@@ -727,7 +727,7 @@
           </div>
           <div class="field">
             <label class="label" data-t="titleLbl">Title</label>
-            <input id="popTitle" type="text" class="ctrl" />
+            <input id="popHeadingInp" type="text" class="ctrl" />
           </div>
           <div class="field">
             <label class="label" data-t="descLbl">Description</label>
@@ -1141,6 +1141,49 @@
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function escAttr(s) { return String(s || "").replace(/"/g, "&quot;"); }
 
+    // Order Price & Discount Helpers (aligned with Customer Storefront & Sheet accounting)
+    function getOrderFinalAmount(o) {
+      const candidates = [
+        o?.finalPrice,
+        o?.totalPrice,
+        o?.totalAmount,
+        o?.price,
+        o?.amount
+      ];
+      for (const val of candidates) {
+        if (val !== undefined && val !== null && String(val).trim() !== "") {
+          const num = Number(String(val).replace(/[^0-9.-]/g, ""));
+          if (Number.isFinite(num) && num >= 0) return num;
+        }
+      }
+      return 0;
+    }
+
+    function getOrderOriginalAmount(o, finalAmt) {
+      const candidates = [
+        o?.originalPrice,
+        o?.basePrice,
+        o?.subtotal
+      ];
+      for (const val of candidates) {
+        if (val !== undefined && val !== null && String(val).trim() !== "") {
+          const num = Number(String(val).replace(/[^0-9.-]/g, ""));
+          if (Number.isFinite(num) && num > 0) return num;
+        }
+      }
+      const disc = Number(o?.discountAmount || 0);
+      if (disc > 0) return finalAmt + disc;
+      return finalAmt;
+    }
+
+    function getOrderDiscountAmount(o, finalAmt, origAmt) {
+      if (o?.discountAmount !== undefined && o?.discountAmount !== null && String(o.discountAmount).trim() !== "") {
+        const d = Number(String(o.discountAmount).replace(/[^0-9.-]/g, ""));
+        if (Number.isFinite(d) && d > 0) return d;
+      }
+      return Math.max(0, origAmt - finalAmt);
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       if (!el) return;
@@ -1386,13 +1429,14 @@
     window.copyOrderAll = function(orderId) {
       const o = allOrders.find(x => x.orderId === orderId);
       if (!o) return;
+      const finalAmt = getOrderFinalAmount(o);
       const parts = [
         `Order: #${o.orderId || "-"}`,
         `Package: ${o.packageName || "-"}`,
         `Player ID: ${o.playerId || "-"}`,
         (o.serverId && o.serverId !== "-") ? `Server: ${o.serverId}` : "",
         o.ign ? `IGN: ${o.ign}` : "",
-        `Amount: ${Number(o.price || 0).toLocaleString()} MMK`,
+        `Amount: ${finalAmt.toLocaleString()} MMK`,
         o.paymentMethod ? `Payment: ${o.paymentMethod}` : "",
         o.slipRef ? `Ref: ${o.slipRef}` : ""
       ].filter(Boolean);
@@ -1725,10 +1769,11 @@
         const st = isDoneOrder(o.status) ? "Completed" : (isRejectOrder(o.status) ? "Rejected" : "Pending");
         const pid = o.playerId || "-";
         const sid = (o.serverId && o.serverId !== "-") ? ` (${o.serverId})` : "";
+        const amt = getOrderFinalAmount(o);
         return `
           <div class="search-hit-item" onclick="focusMatchedOrder('${escAttr(o.orderId)}')">
             <strong>#${esc(o.orderId || "")}</strong> • <span>${esc(getCustomerName(o))}</span> • <span class="badge ${st === "Completed" ? "b-done" : st === "Rejected" ? "b-reject" : "b-pending"}">${esc(st)}</span>
-            <div class="muted">ID: ${esc(pid + sid)} • ${esc(o.packageName || "")} • ${Number(o.price || 0).toLocaleString()} MMK</div>
+            <div class="muted">ID: ${esc(pid + sid)} • ${esc(o.packageName || "")} • ${amt.toLocaleString()} MMK</div>
           </div>
         `;
       }).join("");
@@ -1767,7 +1812,7 @@
         if (lines.length < 2) return;
         const headers = parseCsvLine(lines[0]).map(x => String(x || "").trim().toLowerCase());
         let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title"));
-        const cIdx = headers.findIndex(x => x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
+        const cIdx = headers.findIndex(x => x === "cost" || x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
         if (pIdx < 0) pIdx = 0;
         if (cIdx < 0) { sheetCostMap = new Map(); recomputeProfitAndUsers(); return; }
         const map = new Map();
@@ -1800,18 +1845,19 @@
 
     function estimateOrderCost(order) {
       if (Array.isArray(order.items) && order.items.length > 0) {
-        return order.items.reduce((sum, it) => sum + (lookupCostForName(it.name || "") * (Number(it.qty) || 1)), 0);
+        return order.items.reduce((sum, it) => sum + (lookupCostForName(it.name || it.packageName || "") * (Number(it.qty) || 1)), 0);
       }
-      return lookupCostForName(order.packageName || "");
+      const qty = Math.max(1, Number(order.qty || order.quantity || 1));
+      return lookupCostForName(order.packageName || "") * qty;
     }
 
     function isDoneOrder(status) {
       const s = String(status || "").toLowerCase();
-      return s.includes("done") || s.includes("approv") || s.includes("confirm");
+      return s.includes("done") || s.includes("approv") || s.includes("confirm") || s.includes("complet");
     }
 
     function isRejectOrder(status) {
-      return String(status || "").toLowerCase().includes("reject");
+      return String(status || "").toLowerCase().includes("reject") || String(status || "").toLowerCase().includes("cancel");
     }
 
     function getConfirmedAccountingOrders() {
@@ -1836,7 +1882,7 @@
       const confirmedOrders = getConfirmedAccountingOrders();
       let doneSales = 0, doneCost = 0;
       confirmedOrders.forEach(o => {
-        doneSales += Number(o.price || 0);
+        doneSales += getOrderFinalAmount(o);
         doneCost += estimateOrderCost(o);
       });
       const profit = doneSales - doneCost;
@@ -1896,7 +1942,11 @@
         const dispStatus = done ? "Completed" : rej ? "Rejected" : "Pending";
         const custName = getCustomerName(o);
         const isBanned = Boolean(o.userUid && usersMap[o.userUid]?.banned);
-        const amt = Number(o.price || 0).toLocaleString() + " MMK";
+        const finalAmt = getOrderFinalAmount(o);
+        const origAmt = getOrderOriginalAmount(o, finalAmt);
+        const discAmt = getOrderDiscountAmount(o, finalAmt, origAmt);
+        const amtText = finalAmt.toLocaleString() + " MMK";
+        const discTag = discAmt > 0 ? ` <span class="muted" style="text-decoration:line-through;">${origAmt.toLocaleString()}</span> <span class="badge b-done">-${discAmt.toLocaleString()} MMK</span>` : "";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
         const isRejectOpen = openRejectOrderId === o.orderId;
@@ -1930,7 +1980,7 @@
               ) : ""}
             </div>
 
-            <div class="order-pkg-line">${esc(o.packageName || "")} — <span style="color:var(--ok);">${esc(amt)}</span></div>
+            <div class="order-pkg-line">${esc(o.packageName || "")} — <span style="color:var(--ok);">${esc(amtText)}</span>${discTag}</div>
 
             <div class="detail-box">
               <div class="detail-row">
@@ -2069,7 +2119,7 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const todayKey = new Date().toISOString().slice(0, 10);
       const confirmedOrders = getConfirmedAccountingOrders();
-      const totalSales = confirmedOrders.reduce((s, o) => s + Number(o.price || 0), 0);
+      const totalSales = confirmedOrders.reduce((s, o) => s + getOrderFinalAmount(o), 0);
       const totalCost = confirmedOrders.reduce((s, o) => s + estimateOrderCost(o), 0);
       const totalProfit = totalSales - totalCost;
       const lines = [
@@ -2079,7 +2129,7 @@
         `Total Cost: ${totalCost.toLocaleString()} MMK`,
         `Net Profit: ${totalProfit.toLocaleString()} MMK`,
         `----------------------------------------`,
-        ...confirmedOrders.map(o => `${o.orderId} | ${getCustomerName(o)} | ${o.packageName} | ${Number(o.price || 0).toLocaleString()} MMK`)
+        ...confirmedOrders.map(o => `${o.orderId} | ${getCustomerName(o)} | ${o.packageName} | ${getOrderFinalAmount(o).toLocaleString()} MMK`)
       ];
       const slipText = lines.join("\n");
       const slipBase64 = btoa(unescape(encodeURIComponent(slipText)));
@@ -2113,7 +2163,10 @@
 
     onValue(ref(db, "orders"), snap => {
       const v = snap.val() || {};
-      const list = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const list = Object.entries(v)
+        .map(([k, val]) => ({ orderId: k, ...(val || {}) }))
+        .filter(Boolean)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       let newArrivedCount = 0;
       list.forEach(o => {
         if (o.orderId && !knownOrderIds.has(o.orderId)) {
@@ -2287,7 +2340,7 @@
     window.addPopupItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tagInp = document.getElementById("popTag");
-      const titleInp = document.getElementById("popTitle");
+      const titleInp = document.getElementById("popHeadingInp");
       const descInp = document.getElementById("popDesc");
       const imgInp = document.getElementById("popImg");
 
