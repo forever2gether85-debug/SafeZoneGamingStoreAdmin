@@ -58,12 +58,12 @@
       background: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.55;
-      padding-bottom: 36px;
+      line-height: 1.5;
+      padding-bottom: 32px;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .wrap { max-width: 540px; margin: 0 auto; padding: 12px 14px; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 10px 12px; }
 
     .topbar {
       position: sticky;
@@ -71,16 +71,16 @@
       z-index: 40;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .hero-title {
-      font-size: 15px;
-      line-height: 1.35;
+      font-size: 14px;
+      line-height: 1.3;
       font-weight: 800;
       background: linear-gradient(90deg, var(--accent-2), #a5b4fc, #f472b6);
       -webkit-background-clip: text;
@@ -89,16 +89,16 @@
       flex-shrink: 0;
     }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .pill-btn {
-      padding: 6px 10px;
-      border-radius: 9px;
+      padding: 5px 8px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-main);
-      font-size: 11px;
-      line-height: 1.3;
+      font-size: 10.5px;
+      line-height: 1.25;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -106,26 +106,26 @@
       flex-shrink: 0;
     }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 9px; }
 
     .kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
+      border-radius: 11px;
+      padding: 8px 9px;
       min-width: 0;
     }
 
     .kpi-lbl {
-      font-size: 10.5px;
-      line-height: 1.4;
+      font-size: 10px;
+      line-height: 1.35;
       color: var(--text-muted);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .kpi-val { font-size: 12px; line-height: 1.4; font-weight: 800; margin-top: 3px; word-break: break-word; }
+    .kpi-val { font-size: 11.5px; line-height: 1.35; font-weight: 800; margin-top: 2px; word-break: break-word; }
 
     .alert-banner {
       display: none;
@@ -134,26 +134,26 @@
       gap: 8px;
       background: rgba(99, 102, 241, 0.18);
       border: 1px solid var(--accent-2);
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 11px;
-      font-size: 11.5px;
-      line-height: 1.5;
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+      font-size: 11px;
+      line-height: 1.45;
       font-weight: 600;
     }
     .alert-banner.show { display: flex; }
 
-    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 10px; }
 
     .tab {
       position: relative;
-      padding: 8px 4px;
-      border-radius: 10px;
+      padding: 7px 3px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-muted);
-      font-size: 10.5px;
-      line-height: 1.35;
+      font-size: 10px;
+      line-height: 1.3;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -168,14 +168,14 @@
       position: absolute;
       top: -4px;
       right: 2px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
       border-radius: 999px;
       background: var(--bad);
       color: #fff;
-      font-size: 10px;
-      line-height: 16px;
+      font-size: 9.5px;
+      line-height: 15px;
       display: none;
       align-items: center;
       justify-content: center;
@@ -189,43 +189,53 @@
       position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
+      border-radius: 13px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
     }
 
     .card-head-flex {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
-    .card-title { font-size: 13px; line-height: 1.45; font-weight: 800; margin: 0; min-width: 0; }
-    .muted { color: var(--text-muted); font-size: 11px; line-height: 1.5; }
+    .card-title { font-size: 12.5px; line-height: 1.4; font-weight: 800; margin: 0; min-width: 0; }
+    .muted { color: var(--text-muted); font-size: 10.5px; line-height: 1.45; }
 
     .toolbar-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
+    }
+
+    .compare-strip {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      line-height: 1.45;
     }
 
     .synced-item {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 10px;
-      margin-bottom: 8px;
+      border-radius: 10px;
+      padding: 8px 9px;
+      margin-bottom: 7px;
     }
     .synced-item:last-child { margin-bottom: 0; }
-    .synced-title { font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--text-main); word-break: break-word; }
-    .synced-sub { font-size: 10.5px; line-height: 1.45; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+    .synced-title { font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--text-main); word-break: break-word; }
+    .synced-sub { font-size: 10px; line-height: 1.4; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
     .synced-thumb {
       width: 100%;
-      max-height: 115px;
+      max-height: 105px;
       object-fit: cover;
       border-radius: 8px;
       margin-top: 6px;
@@ -233,45 +243,45 @@
       background: var(--bg-card);
     }
 
-    .guide-list { margin: 4px 0 0 0; padding-left: 16px; color: var(--text-muted); font-size: 11px; line-height: 1.65; }
-    .guide-list li { margin-bottom: 5px; }
+    .guide-list { margin: 4px 0 0 0; padding-left: 15px; color: var(--text-muted); font-size: 10.5px; line-height: 1.55; }
+    .guide-list li { margin-bottom: 4px; }
 
-    .search-box-wrap { position: relative; margin-bottom: 8px; display: flex; gap: 6px; align-items: center; }
+    .search-box-wrap { position: relative; margin-bottom: 7px; display: flex; gap: 6px; align-items: center; }
 
     .search-results-box {
       display: none;
-      margin-bottom: 10px;
-      padding: 8px;
-      border-radius: 10px;
+      margin-bottom: 8px;
+      padding: 7px;
+      border-radius: 9px;
       background: var(--bg-card-2);
       border: 1px solid var(--accent-2);
-      max-height: 210px;
+      max-height: 190px;
       overflow-y: auto;
     }
     .search-results-box.show { display: block; }
 
     .search-hit-item {
-      padding: 7px 8px;
+      padding: 6px 8px;
       border-radius: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      margin-bottom: 6px;
-      font-size: 11px;
-      line-height: 1.45;
+      margin-bottom: 5px;
+      font-size: 10.5px;
+      line-height: 1.4;
       cursor: pointer;
     }
     .search-hit-item:last-child { margin-bottom: 0; }
 
-    .period-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
-    .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+    .period-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
+    .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .flt-btn {
-      padding: 8px 6px;
-      border-radius: 9px;
+      padding: 7px 5px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-muted);
-      font-size: 11px;
-      line-height: 1.35;
+      font-size: 10.5px;
+      line-height: 1.3;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -284,10 +294,11 @@
     .order-card {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px;
-      margin-bottom: 10px;
+      border-radius: 12px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
     }
+    .order-card.loss-card { border-color: rgba(244, 63, 94, 0.55); }
     .order-card:last-child { margin-bottom: 0; }
 
     .order-head {
@@ -295,18 +306,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      padding-bottom: 6px;
+      padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
     }
     .order-meta-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 4px;
       flex-wrap: wrap;
     }
     .order-user-line {
@@ -314,67 +325,77 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--accent-2);
-      margin-top: 4px;
+      margin-top: 3px;
       flex-wrap: wrap;
     }
-    .order-pkg-line { font-size: 11.5px; font-weight: 700; margin-top: 4px; }
+    .order-pkg-line { font-size: 11px; font-weight: 700; margin-top: 3px; }
 
     .detail-box {
-      margin-top: 7px;
-      padding: 8px 9px;
-      border-radius: 9px;
+      margin-top: 6px;
+      padding: 7px 8px;
+      border-radius: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 11px;
-      line-height: 1.5;
+      font-size: 10.5px;
+      line-height: 1.45;
     }
     .detail-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 2px 0;
+      gap: 5px;
+      padding: 1.5px 0;
     }
 
     .saved-note-pill {
-      margin-top: 6px;
-      padding: 5px 8px;
-      border-radius: 7px;
+      margin-top: 5px;
+      padding: 4px 7px;
+      border-radius: 6px;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--accent-2);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       word-break: break-word;
     }
 
     .note-save-row {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
-      margin-top: 7px;
-      padding-top: 6px;
+      margin-top: 6px;
+      padding-top: 5px;
       border-top: 1px dashed var(--border);
     }
 
     .detail-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-      padding-top: 6px;
+      gap: 4px;
+      margin-top: 6px;
+      padding-top: 5px;
       border-top: 1px dashed var(--border);
     }
 
+    .quick-reply-drawer {
+      display: none;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+    }
+    .quick-reply-drawer.show { display: flex; }
+
     .confirm-action-box {
       display: none;
-      margin-top: 9px;
-      padding: 9px;
-      border-radius: 10px;
+      margin-top: 7px;
+      padding: 8px;
+      border-radius: 9px;
       background: rgba(99, 102, 241, 0.14);
       border: 1px solid var(--accent-2);
     }
@@ -382,69 +403,69 @@
 
     .reject-box {
       display: none;
-      margin-top: 9px;
-      padding: 9px;
-      border-radius: 10px;
+      margin-top: 7px;
+      padding: 8px;
+      border-radius: 9px;
       background: rgba(244, 63, 94, 0.1);
       border: 1px solid rgba(244, 63, 94, 0.4);
     }
     .reject-box.show { display: block; }
 
-    .quick-reasons { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .quick-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 
     .disc-preview-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 11px;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.14));
       border: 1px solid rgba(99, 102, 241, 0.35);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .disc-preview-main { font-size: 12px; font-weight: 800; color: var(--text-main); }
-    .disc-preview-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+    .disc-preview-main { font-size: 11.5px; font-weight: 800; color: var(--text-main); }
+    .disc-preview-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 
     .top-buyer-card {
       background: var(--bg-card-2);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 11px;
-      padding: 9px 10px;
-      margin-bottom: 10px;
-      font-size: 11px;
+      border-radius: 10px;
+      padding: 8px 9px;
+      margin-bottom: 8px;
+      font-size: 10.5px;
     }
 
-    .badge { padding: 2px 7px; border-radius: 999px; font-size: 10px; line-height: 1.3; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .badge { padding: 2px 6px; border-radius: 999px; font-size: 9.5px; line-height: 1.25; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
     .b-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
     .b-done { background: rgba(34, 197, 94, 0.2); color: var(--ok); }
     .b-reject { background: rgba(244, 63, 94, 0.2); color: var(--bad); }
 
-    .field { margin-bottom: 10px; }
-    .label { display: block; font-size: 11px; line-height: 1.45; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .field { margin-bottom: 8px; }
+    .label { display: block; font-size: 10.5px; line-height: 1.4; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
     .ctrl {
       width: 100%;
-      padding: 8px 11px;
-      border-radius: 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-main);
-      font-size: 12px;
-      line-height: 1.5;
+      font-size: 11.5px;
+      line-height: 1.45;
       font-family: inherit;
       outline: none;
     }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
-    .stock-add-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
+    .stock-add-row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
 
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 11.5px;
-      line-height: 1.35;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11px;
+      line-height: 1.3;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -462,29 +483,29 @@
     .btn-warn { background: var(--warn); color: #111; }
     .btn-bad { background: var(--bad); color: #fff; }
     .btn-sec { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-xs { padding: 4px 7px; font-size: 10px; border-radius: 7px; }
-    .btn-sm { padding: 6px 8px; font-size: 10.5px; border-radius: 8px; }
+    .btn-xs { padding: 3.5px 6.5px; font-size: 9.5px; border-radius: 6px; }
+    .btn-sm { padding: 6px 8px; font-size: 10px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
     .chat-box {
-      height: 230px;
+      height: 210px;
       overflow-y: auto;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 10px;
+      border-radius: 11px;
+      padding: 8px;
+      margin-bottom: 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
-    .msg { max-width: 82%; padding: 8px 10px; border-radius: 11px; font-size: 11.5px; line-height: 1.5; word-break: break-word; }
+    .msg { max-width: 82%; padding: 7px 9px; border-radius: 10px; font-size: 11px; line-height: 1.45; word-break: break-word; }
     .msg.admin { align-self: flex-end; background: var(--accent); color: #fff; }
     .msg.customer { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border); }
-    .msg-meta { font-size: 9.5px; opacity: 0.72; margin-top: 2px; }
+    .msg-meta { font-size: 9px; opacity: 0.72; margin-top: 2px; }
 
-    .chat-send-row { display: flex; gap: 8px; align-items: center; }
-    .chat-send-btn { min-width: 76px; height: 40px; flex-shrink: 0; }
+    .chat-send-row { display: flex; gap: 7px; align-items: center; }
+    .chat-send-btn { min-width: 72px; height: 36px; flex-shrink: 0; }
 
     .modal-backdrop {
       position: fixed;
@@ -494,24 +515,24 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
     .modal-backdrop.show { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-      max-height: 88vh;
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 86vh;
       overflow-y: auto;
     }
     .slip-zoom-img {
       width: 100%;
-      max-height: 68vh;
+      max-height: 66vh;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 9px;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
       display: block;
@@ -519,16 +540,16 @@
 
     .toast {
       position: fixed;
-      top: 58px;
+      top: 52px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--accent-2);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      line-height: 1.45;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 11px;
+      line-height: 1.4;
       font-weight: 700;
       z-index: 120;
       display: none;
@@ -542,7 +563,7 @@
   <header class="topbar">
     <div class="hero-title">SafeZone Admin</div>
     <div class="top-actions">
-      <button type="button" id="themeBtn" class="pill-btn" onclick="toggleTheme()">🌓 Theme</button>
+      <button type="button" id="themeBtn" class="pill-btn" onclick="toggleTheme()">🌓</button>
       <button type="button" id="langToggleBtn" class="pill-btn" onclick="toggleLang()">EN / MM</button>
     </div>
   </header>
@@ -579,7 +600,7 @@
         <div class="card-title" data-t="editOrderTitle">Quick Edit Order</div>
         <button type="button" class="btn btn-sec btn-xs" onclick="closeModal('editOrderModal')">✕</button>
       </div>
-      <div id="editOrderMeta" class="muted" style="margin-bottom:9px; font-weight:700;"></div>
+      <div id="editOrderMeta" class="muted" style="margin-bottom:8px; font-weight:700;"></div>
       <div class="field">
         <label class="label" data-t="editPkgLbl">Package Name</label>
         <input id="editPkgInp" type="text" class="ctrl" />
@@ -612,7 +633,7 @@
         <div class="card-title" style="color:var(--bad);" data-t="banModalTitle">Ban Customer Account</div>
         <button type="button" class="btn btn-sec btn-xs" onclick="closeModal('banModal')">✕</button>
       </div>
-      <div id="banTargetSummary" class="muted" style="margin-bottom:9px; font-weight:700;"></div>
+      <div id="banTargetSummary" class="muted" style="margin-bottom:8px; font-weight:700;"></div>
       <div class="quick-reasons" id="banQuickReasons"></div>
       <div class="field">
         <label class="label" data-t="banReasonLbl">Ban Reason</label>
@@ -654,15 +675,15 @@
 
     <!-- Admin Content -->
     <div id="adminContent" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
         <span id="admSessionInfo" class="muted" style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-        <button type="button" class="btn btn-sec btn-sm" onclick="adminLogout()" data-t="logoutBtn">Sign Out</button>
+        <button type="button" class="btn btn-sec btn-xs" onclick="adminLogout()" data-t="logoutBtn">Sign Out</button>
       </div>
 
       <!-- Notification Banner -->
       <div id="notiBanner" class="alert-banner">
         <span id="notiBannerText">Notification</span>
-        <button type="button" class="btn btn-primary btn-sm" onclick="dismissNotiBanner()">OK</button>
+        <button type="button" class="btn btn-primary btn-xs" onclick="dismissNotiBanner()">OK</button>
       </div>
 
       <!-- Summary KPIs -->
@@ -701,7 +722,7 @@
         <div class="card">
           <div class="card-head-flex" style="margin-bottom:6px;">
             <div class="card-title" data-t="ordersHeading">Order Management</div>
-            <div style="display:flex; gap:5px;">
+            <div style="display:flex; gap:4px;">
               <button type="button" id="notesToolBtn" class="btn btn-sec btn-xs" onclick="openSavedNotesModal()">📝 Notes (0)</button>
               <button type="button" id="unmatchedToolBtn" class="btn btn-sec btn-xs" onclick="openUnmatchedCostModal()">⚠️ Cost (0)</button>
             </div>
@@ -713,7 +734,8 @@
             <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Export Slip</button>
           </div>
 
-          <div id="dailySalesSummary" class="muted" style="margin-bottom:8px;"></div>
+          <div id="dailySalesSummary" class="muted" style="margin-bottom:6px;"></div>
+          <div id="todayVsYesterdayBox" class="compare-strip"></div>
 
           <div class="period-row">
             <button type="button" id="perAllBtn" class="flt-btn active" onclick="setPeriodFilter('all')" data-t="perAll">All Time</button>
@@ -750,7 +772,7 @@
           <div class="card-head-flex">
             <div class="card-title" data-t="tickerSectionTitle">Top Header Ticker</div>
           </div>
-          <div class="quick-reasons" style="margin-bottom:8px;">
+          <div class="quick-reasons" style="margin-bottom:6px;">
             <button type="button" class="btn btn-sec btn-xs" onclick="useTickerPreset('24/7 Instant Top-Up available on SafeZone Store!')">24/7 Instant</button>
             <button type="button" class="btn btn-sec btn-xs" onclick="useTickerPreset('Server / Top-Up under brief maintenance. Please check shortly.')">Maintenance</button>
           </div>
@@ -759,7 +781,7 @@
             <input id="tickerTextInp" type="text" class="ctrl" placeholder="Instant top-up available 24/7 on SafeZone Store." />
           </div>
           <button type="button" class="btn btn-primary btn-block" onclick="postTicker()" data-t="postBtn">Publish Ticker</button>
-          <div id="tickerPostsList" style="margin-top:10px;"></div>
+          <div id="tickerPostsList" style="margin-top:8px;"></div>
         </div>
 
         <div class="card">
@@ -776,7 +798,7 @@
             <input id="bannerImgInp" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../banner1.png" />
           </div>
           <button type="button" class="btn btn-ok btn-block" onclick="addHomeBanner()" data-t="addBannerBtn">Add Banner</button>
-          <div id="homeBannerList" style="margin-top:10px;"></div>
+          <div id="homeBannerList" style="margin-top:8px;"></div>
         </div>
 
         <div class="card">
@@ -796,7 +818,7 @@
             <input id="inboxImgInp" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../inbox1.png" />
           </div>
           <button type="button" class="btn btn-primary btn-block" onclick="sendInboxItem()" data-t="sendInboxBtn">Post Now</button>
-          <div id="inboxItemsList" style="margin-top:10px;"></div>
+          <div id="inboxItemsList" style="margin-top:8px;"></div>
         </div>
 
         <div class="card">
@@ -811,8 +833,23 @@
         </div>
       </section>
 
-      <!-- 3. POPUP ONLY, SINGLE-USER DISCOUNT & OUT-OF-STOCK PACKAGES -->
+      <!-- 3. POPUP ONLY, SINGLE-USER DISCOUNT, MAINTENANCE & OUT-OF-STOCK PACKAGES -->
       <section id="panel-promo" class="panel">
+        <div class="card">
+          <div class="card-head-flex">
+            <div class="card-title" data-t="maintenanceTitle">Storefront Maintenance Mode</div>
+            <span id="maintenanceStatusBadge" class="badge b-done">OPEN</span>
+          </div>
+          <div class="field">
+            <label class="label" data-t="maintenanceMsgLbl">Maintenance Notice (Shown When Closed)</label>
+            <input id="maintenanceMsgInp" type="text" class="ctrl" placeholder="Shop is under maintenance. Ordering is temporarily paused." />
+          </div>
+          <div class="row-2">
+            <button type="button" class="btn btn-bad btn-sm" onclick="setMaintenanceState(true)" data-t="pauseStoreBtn">Pause Storefront</button>
+            <button type="button" class="btn btn-ok btn-sm" onclick="setMaintenanceState(false)" data-t="resumeStoreBtn">Resume Storefront</button>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="popTitle">Promotional Popup</div>
@@ -834,7 +871,7 @@
             <input id="popImg" type="url" class="ctrl" placeholder="https://raw.githubusercontent.com/.../popup1.png" />
           </div>
           <button type="button" class="btn btn-primary btn-block" onclick="addPopupItem()" data-t="addPopupBtn">Add Popup</button>
-          <div id="popupItemsList" style="margin-top:10px;"></div>
+          <div id="popupItemsList" style="margin-top:8px;"></div>
         </div>
 
         <div class="card">
@@ -851,10 +888,14 @@
             <label class="label" data-t="manualUidLbl">Or Enter Target User UID / Email Directly</label>
             <input id="discManualUidInp" type="text" class="ctrl" placeholder="e.g. abc123Uid..." oninput="renderDiscountStatus()" />
           </div>
+          <div class="field">
+            <label class="label" data-t="basePriceRefLbl">Auto-Calc Base Order Price (MMK)</label>
+            <input id="discBasePriceInp" type="number" class="ctrl" min="0" value="10000" oninput="autoCalcDiscountFromPct()" />
+          </div>
           <div class="row-2">
             <div class="field">
               <label class="label" data-t="pctLbl">Discount (%)</label>
-              <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" oninput="renderDiscountStatus()" />
+              <input id="discPct" type="number" class="ctrl" min="0" max="100" value="0" oninput="autoCalcDiscountFromPct()" />
             </div>
             <div class="field">
               <label class="label" data-t="amtLbl">Discount (MMK)</label>
@@ -1028,6 +1069,12 @@
         editAmtLbl: "ကျသင့်ငွေ (MMK)",
         saveEditBtn: "ပြင်ဆင်မှု သိမ်းမည်",
         editSavedToast: "Order အချက်အလက်ကို ပြင်ဆင်ပြီးပါပြီ။",
+        maintenanceTitle: "Storefront Maintenance Mode",
+        maintenanceMsgLbl: "ဆိုင်ခဏပိတ်ထားကြောင်း ပြသမည့် စာသား",
+        pauseStoreBtn: "ဆိုင်ခဏပိတ်မည်",
+        resumeStoreBtn: "ဆိုင်ပြန်ဖွင့်မည်",
+        storePausedToast: "Storefront ကို ခဏပိတ်ထားပြီးပါပြီ။",
+        storeResumedToast: "Storefront ကို ပြန်ဖွင့်ပြီးပါပြီ။",
         tickerSectionTitle: "Top Header ပြေးစာ",
         tickerTextLbl: "ကြေညာချက် စာသား",
         postBtn: "တင်မည်",
@@ -1052,6 +1099,7 @@
         discTitle: "ရွေးချယ်ထားသူ တစ်ဦးတည်းအတွက် Discount",
         targetBuyerLbl: "ပေးချင်သော Customer တစ်ဦး ရွေးပါ (Order မရှိသေးသူလည်း ရွေးနိုင်သည်)",
         manualUidLbl: "သို့မဟုတ် Customer UID ကို တိုက်ရိုက်ရိုက်ထည့်ပါ",
+        basePriceRefLbl: "MMK Auto တွက်ရန် အခြေခံ Order ဈေး (MMK)",
         pctLbl: "လျှော့ဈေး (%)",
         amtLbl: "လျှော့ဈေး (MMK)",
         stockTitle: "Out-of-Stock Package များ",
@@ -1150,6 +1198,12 @@
         editAmtLbl: "Final Amount (MMK)",
         saveEditBtn: "Save Changes",
         editSavedToast: "Order updated.",
+        maintenanceTitle: "Storefront Maintenance Mode",
+        maintenanceMsgLbl: "Maintenance Notice (Shown When Closed)",
+        pauseStoreBtn: "Pause Storefront",
+        resumeStoreBtn: "Resume Storefront",
+        storePausedToast: "Storefront paused for maintenance.",
+        storeResumedToast: "Storefront resumed.",
         tickerSectionTitle: "Top Header Ticker",
         tickerTextLbl: "Announcement Text",
         postBtn: "Publish Ticker",
@@ -1174,6 +1228,7 @@
         discTitle: "Single-Customer Discount",
         targetBuyerLbl: "Choose 1 Customer (Works Even With 0 Orders)",
         manualUidLbl: "Or Enter Target User UID Directly",
+        basePriceRefLbl: "Reference Order Price for Auto MMK Calc",
         pctLbl: "Discount (%)",
         amtLbl: "Discount (MMK)",
         stockTitle: "Out-of-Stock Packages",
@@ -1241,11 +1296,13 @@
       }
     };
 
+    const PENDING_EXPIRE_MINS = 30;
     let lang = localStorage.getItem("sz_adm_lang") || "my";
     let theme = localStorage.getItem("sz_adm_theme") || "dark";
     let orderFilter = "pending";
     let periodFilter = "all";
     let openRejectOrderId = null;
+    let openQuickReplyOrderId = null;
     let pendingConfirmAction = null;
     let pendingBanTarget = null;
     let editingOrderId = null;
@@ -1265,6 +1322,7 @@
     let totalUnreadChats = 0;
     let firstChatLoad = true;
     let currentDiscount = { active: false, targetUid: "", percent: 0, amount: 0 };
+    let maintenanceState = { active: false, message: "" };
     let homeBannersList = [];
     let popupItemsList = [];
     let inboxItemsList = [];
@@ -1326,13 +1384,26 @@
       });
     }
 
-    function isTodayTimestamp(ms) {
+    function getPendingElapsedInfo(o) {
+      const ms = parseOrderTimestamp(o);
+      if (!ms) return { text: "", expired: false };
+      const mins = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+      const label = mins < 60 ? `${mins}m` : `${Math.floor(mins / 60)}h ${mins % 60}m`;
+      return { text: label, expired: mins >= PENDING_EXPIRE_MINS };
+    }
+
+    function isDateOffset(ms, dayOffset = 0) {
       if (!ms) return false;
-      const now = new Date();
+      const base = new Date();
+      base.setDate(base.getDate() + dayOffset);
       const d = new Date(Number(ms));
-      return now.getFullYear() === d.getFullYear() &&
-        now.getMonth() === d.getMonth() &&
-        now.getDate() === d.getDate();
+      return base.getFullYear() === d.getFullYear() &&
+        base.getMonth() === d.getMonth() &&
+        base.getDate() === d.getDate();
+    }
+
+    function isTodayTimestamp(ms) {
+      return isDateOffset(ms, 0);
     }
 
     function getOrderFinalAmount(o) {
@@ -1373,7 +1444,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__admToast);
-      window.__admToast = setTimeout(() => el.classList.remove("show"), 3000);
+      window.__admToast = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function pushNotification(msg, badgeType = null) {
@@ -1416,6 +1487,49 @@
       const inp = document.getElementById("tickerTextInp");
       if (inp) { inp.value = txt; inp.focus(); }
     };
+
+    window.toggleQuickReplyDrawer = function(orderId) {
+      openQuickReplyOrderId = (openQuickReplyOrderId === orderId) ? null : orderId;
+      renderOrdersView();
+    };
+
+    /* Storefront Maintenance Mode */
+    function renderMaintenanceStatus() {
+      const badge = document.getElementById("maintenanceStatusBadge");
+      const msgInp = document.getElementById("maintenanceMsgInp");
+      if (badge) {
+        badge.textContent = maintenanceState.active ? "PAUSED" : "OPEN";
+        badge.className = `badge ${maintenanceState.active ? "b-reject" : "b-done"}`;
+      }
+      if (msgInp && document.activeElement !== msgInp && maintenanceState.message) {
+        msgInp.value = maintenanceState.message;
+      }
+    }
+
+    window.setMaintenanceState = async function(paused) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const msg = document.getElementById("maintenanceMsgInp")?.value.trim() ||
+        (lang === "my" ? "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။ ခေတ္တစောင့်ဆိုင်းပေးပါ။" : "Store is currently under maintenance.");
+      try {
+        await set(ref(db, "maintenance"), {
+          active: Boolean(paused),
+          message: msg,
+          updatedAt: Date.now()
+        });
+        showToast(paused ? t("storePausedToast") : t("storeResumedToast"));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    onValue(ref(db, "maintenance"), snap => {
+      const v = snap.val() || {};
+      maintenanceState = {
+        active: Boolean(v.active),
+        message: String(v.message || "")
+      };
+      renderMaintenanceStatus();
+    });
 
     /* 1. Saved Admin Notes Modal */
     window.openSavedNotesModal = function() {
@@ -1545,6 +1659,8 @@
           orderId: o.orderId,
           createdAt: Date.now()
         });
+        openQuickReplyOrderId = null;
+        renderOrdersView();
         showToast(`${t("quickReplySentToast")} (${tpl.label})`);
       } catch (e) {
         showToast(e.message);
@@ -1912,9 +2028,26 @@
       return sel?.value || currentDiscount?.targetUid || "";
     }
 
+    window.autoCalcDiscountFromPct = function() {
+      const pctInp = document.getElementById("discPct");
+      const amtInp = document.getElementById("discAmt");
+      const baseInp = document.getElementById("discBasePriceInp");
+      const pct = Math.max(0, Math.min(100, Number(pctInp?.value || 0)));
+      const basePrice = Math.max(0, Number(baseInp?.value || 0));
+      if (amtInp && basePrice > 0) {
+        amtInp.value = String(Math.round((basePrice * pct) / 100));
+      }
+      renderDiscountStatus();
+    };
+
     window.onTargetBuyerSelectChange = function(val) {
       const manualInp = document.getElementById("discManualUidInp");
       if (manualInp && val) manualInp.value = val;
+      const lastOrder = allOrders.find(o => o.userUid === val && getOrderFinalAmount(o) > 0);
+      const baseInp = document.getElementById("discBasePriceInp");
+      if (lastOrder && baseInp && document.activeElement !== baseInp) {
+        baseInp.value = String(getOrderFinalAmount(lastOrder));
+      }
       renderDiscountStatus();
     };
 
@@ -1952,7 +2085,7 @@
 
       const hasDesired = allCust.some(x => x.uid === desiredUid);
       sel.innerHTML = allCust.map((r, idx) => {
-        const tag = idx === 0 && r.doneCount > 0 ? (lang === "my" ? " [Top]" : " [Top]") : "";
+        const tag = idx === 0 && r.doneCount > 0 ? " [Top]" : "";
         const selectedAttr = r.uid === desiredUid ? "selected" : "";
         return `<option value="${escAttr(r.uid)}" ${selectedAttr}>${esc(r.name + tag)} (${r.doneCount} ord • ${r.totalSpent.toLocaleString()} MMK)</option>`;
       }).join("");
@@ -2039,6 +2172,7 @@
       renderSearchQuickMatches();
       renderOrdersView();
       recomputeProfitAndUsers();
+      renderMaintenanceStatus();
       renderTickerList();
       renderHomeBannerList();
       renderInboxList();
@@ -2131,6 +2265,7 @@
       }
       if (name === "promo") {
         renderDiscountStatus();
+        renderMaintenanceStatus();
       }
       if (name === "chat") {
         markThreadAsRead(activeThread);
@@ -2412,6 +2547,21 @@
       });
     }
 
+    function computeDaySummary(dayOffset) {
+      let count = 0, sales = 0, profit = 0;
+      allOrders.forEach(o => {
+        if (!isDoneOrder(o.status)) return;
+        const tMs = Number(o.doneAt || parseOrderTimestamp(o) || 0);
+        if (!isDateOffset(tMs, dayOffset)) return;
+        const amt = getOrderFinalAmount(o);
+        const cst = estimateOrderCost(o);
+        count += 1;
+        sales += amt;
+        profit += (amt - cst);
+      });
+      return { count, sales, profit };
+    }
+
     function recomputeProfitAndUsers() {
       const uidSet = new Set(Object.keys(usersMap));
       allOrders.forEach(o => {
@@ -2442,6 +2592,18 @@
           ? `${scopeLbl} အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း: ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
           : `${scopeLbl} Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost: ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
       }
+
+      const cmpBox = document.getElementById("todayVsYesterdayBox");
+      if (cmpBox) {
+        const todayS = computeDaySummary(0);
+        const yestS = computeDaySummary(-1);
+        const diffSales = todayS.sales - yestS.sales;
+        const diffSign = diffSales >= 0 ? "+" : "";
+        cmpBox.innerHTML = lang === "my"
+          ? `<strong>ယနေ့:</strong> ${todayS.count} ord (${todayS.sales.toLocaleString()} MMK • အမြတ် ${todayS.profit.toLocaleString()}) <br/><strong>မနေ့က:</strong> ${yestS.count} ord (${yestS.sales.toLocaleString()} MMK • အမြတ် ${yestS.profit.toLocaleString()}) • <span style="color:${diffSales >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:700;">${diffSign}${diffSales.toLocaleString()}</span>`
+          : `<strong>Today:</strong> ${todayS.count} ord (${todayS.sales.toLocaleString()} MMK • Profit ${todayS.profit.toLocaleString()}) <br/><strong>Yesterday:</strong> ${yestS.count} ord (${yestS.sales.toLocaleString()} MMK • Profit ${yestS.profit.toLocaleString()}) • <span style="color:${diffSales >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:700;">${diffSign}${diffSales.toLocaleString()}</span>`;
+      }
+
       updateToolbarCounters();
     }
 
@@ -2514,6 +2676,7 @@
       box.innerHTML = filtered.map(o => {
         const done = isDoneOrder(o.status);
         const rej = isRejectOrder(o.status);
+        const isPending = !done && !rej;
         const cls = done ? "b-done" : rej ? "b-reject" : "b-pending";
         const dispStatus = done ? "Completed" : rej ? "Rejected" : "Pending";
         const custName = getCustomerName(o);
@@ -2525,13 +2688,16 @@
         const orderCost = estimateOrderCost(o);
         const costMissing = orderCost <= 0 && finalAmt > 0;
         const orderProfit = finalAmt - orderCost;
+        const isLoss = orderProfit < 0 && orderCost > 0;
         const amtText = finalAmt.toLocaleString() + " MMK";
-        const discTag = discAmt > 0 ? ` <span class="muted" style="text-decoration:line-through;">${origAmt.toLocaleString()}</span> <span class="badge b-done">-${discAmt.toLocaleString()} MMK</span>` : "";
+        const discTag = discAmt > 0 ? ` <span class="muted" style="text-decoration:line-through;">${origAmt.toLocaleString()}</span> <span class="badge b-done">-${discAmt.toLocaleString()}</span>` : "";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
         const slipSrc = getOrderSlipSource(o);
         const orderTimeText = formatOrderDateTime(parseOrderTimestamp(o));
+        const ageInfo = isPending ? getPendingElapsedInfo(o) : { text: "", expired: false };
         const isRejectOpen = openRejectOrderId === o.orderId;
+        const isQuickOpen = openQuickReplyOrderId === o.orderId;
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
         const targetLabel = pendingConfirmAction?.type === "done" ? "Completed" : "Pending";
         const savedNote = String(o.adminNote || "").trim();
@@ -2553,10 +2719,12 @@
         ).join("");
 
         return `
-          <div class="order-card">
+          <div class="order-card ${isLoss ? "loss-card" : ""}">
             <div class="order-head">
               <strong>#${esc(o.orderId || "")}</strong>
-              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+              <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
+                ${isLoss ? `<span class="badge b-reject">⚠️ LOSS</span>` : ""}
+                ${ageInfo.expired ? `<span class="badge b-reject">⏰ EXPIRED</span>` : ""}
                 ${isDupRef ? `<span class="badge b-reject">! DUP REF</span>` : ""}
                 ${isDupPid ? `<span class="badge b-pending">! DUP ID</span>` : ""}
                 <span class="badge ${cls}">${esc(dispStatus)}</span>
@@ -2565,7 +2733,7 @@
             </div>
 
             <div class="order-meta-bar">
-              <span>🕒 ${esc(orderTimeText)}</span>
+              <span>🕒 ${esc(orderTimeText)}${ageInfo.text ? ` • <strong>⏰ ${esc(ageInfo.text)}</strong>` : ""}</span>
               <span>${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: <strong>${esc(o.slipRef)}</strong>` : ""}</span>
             </div>
 
@@ -2582,7 +2750,7 @@
 
             <div class="detail-box">
               <div class="detail-row">
-                <span><strong>${lang === "my" ? "အရင်း" : "Cost"}:</strong> ${orderCost.toLocaleString()} MMK${costMissing ? ` <span style="color:var(--warn); font-weight:800;">(!)</span>` : ""} • <strong>${lang === "my" ? "အမြတ်" : "Profit"}:</strong> <span style="color:${orderProfit >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:800;">${orderProfit.toLocaleString()} MMK</span></span>
+                <span><strong>${lang === "my" ? "အရင်း" : "Cost"}:</strong> ${orderCost.toLocaleString()} MMK${costMissing ? ` <span style="color:var(--warn); font-weight:800;">(!)</span>` : ""} • <strong>${lang === "my" ? "အမြတ်" : "Profit"}:</strong> <span style="color:${orderProfit >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:800;">${orderProfit.toLocaleString()} MMK${isLoss ? " ⚠️ LOSS" : ""}</span></span>
               </div>
               <div class="detail-row">
                 <span><strong>ID:</strong> ${esc(pid || "-")} ${sid ? `(${esc(sid)})` : ""}${o.ign ? ` • ${esc(o.ign)}` : ""}</span>
@@ -2596,7 +2764,7 @@
               ${savedNote ? `<div class="saved-note-pill">📝 ${esc(savedNote)}</div>` : ""}
 
               <div class="note-save-row">
-                <input id="orderNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5px 8px; font-size:11px; flex:1;" placeholder="${lang === "my" ? "မှတ်စု အသစ်ရေးရန်..." : "Add/update note..."}" value="${escAttr(savedNote)}" />
+                <input id="orderNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5px 8px; font-size:10.5px; flex:1;" placeholder="${lang === "my" ? "မှတ်စု အသစ်ရေးရန်..." : "Add/update note..."}" value="${escAttr(savedNote)}" />
                 <button type="button" class="btn btn-sec btn-xs" onclick="saveOrderNote('${escAttr(o.orderId)}')">${lang === "my" ? "မှတ်မည်" : "Save"}</button>
               </div>
 
@@ -2604,8 +2772,10 @@
                 <button type="button" class="btn btn-primary btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-xs" onclick="openSlipModal('${escAttr(o.orderId)}')">${esc(t("viewSlipBtn"))}${slipSrc ? " ✓" : ""}</button>
                 <button type="button" class="btn btn-sec btn-xs" onclick="openEditOrderModal('${escAttr(o.orderId)}')">✏️ Edit</button>
-                ${quickReplyHtml}
+                <button type="button" class="btn btn-sec btn-xs" onclick="toggleQuickReplyDrawer('${escAttr(o.orderId)}')">💬 Quick ${isQuickOpen ? "▴" : "▾"}</button>
               </div>
+
+              <div class="quick-reply-drawer ${isQuickOpen ? "show" : ""}">${quickReplyHtml}</div>
             </div>
 
             <div class="row-3">
@@ -2615,7 +2785,7 @@
             </div>
 
             <div class="confirm-action-box ${isConfirmOpen ? "show" : ""}">
-              <div style="font-size:11px; font-weight:700; margin-bottom:8px;">${esc(t("askConfirmPrefix"))} <strong>${esc(targetLabel)}</strong> ${esc(t("askConfirmSuffix"))}</div>
+              <div style="font-size:10.5px; font-weight:700; margin-bottom:7px;">${esc(t("askConfirmPrefix"))} <strong>${esc(targetLabel)}</strong> ${esc(t("askConfirmSuffix"))}</div>
               <div class="row-2">
                 <button type="button" class="btn btn-ok btn-sm" onclick="executeConfirmedOrderAction()">${esc(t("confirmYesBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-sm" onclick="cancelOrderConfirm()">${esc(t("confirmNoBtn"))}</button>
@@ -2626,7 +2796,7 @@
               <label class="label" style="color:var(--bad);">${esc(t("rejectReasonLbl"))}</label>
               <div class="quick-reasons">${quickButtonsHtml}</div>
               <input id="rejectInput-${escAttr(o.orderId)}" type="text" class="ctrl" placeholder="${escAttr(t("rejectReasonPh"))}" value="${escAttr(o.rejectReason || "")}" />
-              <div class="row-2" style="margin-top:8px;">
+              <div class="row-2" style="margin-top:7px;">
                 <button type="button" class="btn btn-bad btn-sm" onclick="confirmRejectOrder('${escAttr(o.orderId)}')">${esc(t("confirmRejectBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-sm" onclick="cancelRejectPrompt()">${esc(t("cancelBtn"))}</button>
               </div>
@@ -2635,6 +2805,12 @@
         `;
       }).join("");
     }
+
+    setInterval(() => {
+      if (allOrders.some(o => !isDoneOrder(o.status) && !isRejectOrder(o.status))) {
+        renderOrdersView();
+      }
+    }, 30000);
 
     window.askOrderConfirm = function(orderId, type) {
       openRejectOrderId = null;
