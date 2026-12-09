@@ -1170,6 +1170,27 @@
       return Boolean(email) && email === String(ALLOWED_ADMIN_EMAIL || "").trim().toLowerCase();
     }
 
+    function getOrderSlipSource(o) {
+      if (!o || typeof o !== "object") return "";
+      const direct =
+        o.slipUrl ||
+        o.slipImage ||
+        o.paymentSlip ||
+        o.slip ||
+        o.slipData ||
+        o.slipBase64 ||
+        o.image ||
+        "";
+      if (!direct) return "";
+      const s = String(direct).trim();
+      if (!s) return "";
+      if (s.startsWith("data:") || s.startsWith("http://") || s.startsWith("https://") || s.startsWith("blob:")) {
+        return s;
+      }
+      const mime = String(o.slipMimeType || o.slipMime || "image/jpeg").trim();
+      return `data:${mime};base64,${s}`;
+    }
+
     function t(k) { return TXT[lang]?.[k] || TXT.my[k] || k; }
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function escAttr(s) { return String(s || "").replace(/"/g, "&quot;"); }
@@ -1284,7 +1305,7 @@
 
     window.openSlipModal = function(orderId) {
       const o = allOrders.find(x => x.orderId === orderId);
-      const url = o?.slipUrl || o?.slipImage || o?.paymentSlip || "";
+      const url = getOrderSlipSource(o);
       if (!url) return showToast(lang === "my" ? "Slip ပုံ မပါရှိပါ။ Ref သာ ပါရှိပါသည်။" : "No slip image attached; check Slip Ref.");
       const img = document.getElementById("slipPreviewImg");
       const meta = document.getElementById("slipMetaInfo");
@@ -1608,7 +1629,6 @@
       `).join("");
     }
 
-    // Collect all known customers from Firebase users, orders, and chat threads (works even with 0 orders)
     function computeAllCustomersList() {
       const map = new Map();
 
@@ -2162,7 +2182,7 @@
         const discTag = discAmt > 0 ? ` <span class="muted" style="text-decoration:line-through;">${origAmt.toLocaleString()}</span> <span class="badge b-done">-${discAmt.toLocaleString()} MMK</span>` : "";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
-        const slipSrc = o.slipUrl || o.slipImage || o.paymentSlip || "";
+        const slipSrc = getOrderSlipSource(o);
         const orderTimeText = formatOrderDateTime(parseOrderTimestamp(o));
         const isRejectOpen = openRejectOrderId === o.orderId;
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
@@ -2415,7 +2435,6 @@
       }
     });
 
-    // 1. Top Header Ticker
     window.postTicker = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById("tickerTextInp");
@@ -2455,7 +2474,6 @@
       renderTickerList();
     });
 
-    // 2. Storefront Banner Image Only
     window.addHomeBanner = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const titleInp = document.getElementById("bannerTitleInp");
@@ -2511,7 +2529,6 @@
       renderHomeBannerList();
     });
 
-    // 3. Customer Inbox Only
     window.sendInboxItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tInp = document.getElementById("inboxTitleInp");
@@ -2561,7 +2578,6 @@
       renderInboxList();
     });
 
-    // 4. Promotional Popup Only & Single-User Discount
     window.addPopupItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const tagInp = document.getElementById("popTag");
@@ -2679,7 +2695,6 @@
       pushNotification(t("discountReset"));
     };
 
-    // 5. Giveaway Campaign
     window.addGiveaway = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const title = document.getElementById("gaTitle").value.trim();
