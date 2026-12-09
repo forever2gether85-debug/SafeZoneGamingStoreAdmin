@@ -876,7 +876,7 @@
 
     const ALLOWED_ADMIN_EMAIL = "thettunzawthargyi@gmail.com";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv ";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBUEwgRmtusopMstEQQPwW3mD9GoLfA75g",
@@ -2001,13 +2001,45 @@
       return res;
     }
 
-    function normalizePkgKey(s) {
+    function stripEmojiAndSymbols(s) {
       return String(s || "")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u25A0-\u25FF◆◇★☆•]+/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizePkgKey(s) {
+      return stripEmojiAndSymbols(s)
         .toLowerCase()
         .replace(/\(.*?\)|\[.*?\]/g, " ")
         .replace(/\bx\d+\b/gi, " ")
         .replace(/[^a-z0-9\u1000-\u109f]+/g, " ")
         .trim();
+    }
+
+    function normalizeServerKey(s) {
+      const low = stripEmojiAndSymbols(s).toLowerCase().replace(/[^a-z0-9\s]+/g, " ").trim();
+      if (!low) return "";
+      if (low.includes("global")) return "global";
+      if (low.includes("myanmar")) return "myanmar";
+      if (low.includes("malaysia")) return "malaysia";
+      if (low.includes("philippines") || low.includes("ph")) return "philippines";
+      if (low.includes("singapore") || low.includes("sg")) return "singapore";
+      if (low.includes("indonesia") || low.includes("indo") || low.includes("id")) return "indonesia";
+      if (low.includes("russia") || low.includes("ru")) return "russia";
+      if (low.includes("turkey") || low.includes("tr")) return "turkey";
+      if (low.includes("taiwan") || low.includes("tw")) return "taiwan";
+      if (low.includes("risk")) return "risk id";
+      if (low.includes("wow")) return "wow coin";
+      if (low.includes("pass")) return "pass";
+      return low;
+    }
+
+    function normalizeGameKey(s) {
+      const low = stripEmojiAndSymbols(s).toLowerCase();
+      if (low.includes("mlbb") || low.includes("mobile legends")) return "mlbb";
+      if (low.includes("pubg")) return "pubg";
+      return low.replace(/[^a-z0-9\s]+/g, " ").trim();
     }
 
     window.loadSheetCosts = async function(notify = false) {
@@ -2017,9 +2049,15 @@
         const lines = (await r.text()).split(/\r?\n/).filter(x => x.trim());
         if (lines.length < 2) return;
         const headers = parseCsvLine(lines[0]).map(x => String(x || "").trim().toLowerCase());
+
+        let gIdx = headers.findIndex(x => x.includes("game"));
+        let sIdx = headers.findIndex(x => x.includes("server") || x.includes("region") || x.includes("zone"));
         let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title") || x.includes("pack"));
         const cIdx = headers.findIndex(x => x === "cost" || x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
-        if (pIdx < 0) pIdx = 0;
+
+        if (gIdx < 0) gIdx = 0;
+        if (sIdx < 0) sIdx = 1;
+        if (pIdx < 0) pIdx = 2;
         if (cIdx < 0) {
           sheetCostMap = new Map();
           sheetEntries = [];
@@ -2027,19 +2065,36 @@
           renderOrdersView();
           return;
         }
+
         const map = new Map();
         const entries = [];
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
+          const rawGame = String(cols[gIdx] || "").trim();
+          const rawServer = String(cols[sIdx] || "").trim();
           const rawName = String(cols[pIdx] || "").trim();
           const costVal = parseMoneyNum(cols[cIdx]);
           if (!rawName || !Number.isFinite(costVal) || costVal <= 0) continue;
-          const low = rawName.toLowerCase();
+
+          const low = stripEmojiAndSymbols(rawName).toLowerCase();
           const norm = normalizePkgKey(rawName);
-          map.set(low, costVal);
-          if (norm) map.set(norm, costVal);
-          entries.push({ rawName, low, norm, cost: costVal });
+          const gameKey = normalizeGameKey(rawGame);
+          const serverKey = normalizeServerKey(rawServer);
+
+          entries.push({
+            rawName,
+            low,
+            norm,
+            gameKey,
+            serverKey,
+            cost: costVal
+          });
+
+          const fullKey = `${gameKey}|${serverKey}|${norm}`;
+          if (!map.has(fullKey)) map.set(fullKey, costVal);
+          if (!map.has(norm)) map.set(norm, costVal);
         }
+
         sheetCostMap = map;
         sheetEntries = entries;
         recomputeProfitAndUsers();
@@ -2048,37 +2103,64 @@
       } catch (_) {}
     };
 
-    function lookupCostForName(nameStr) {
-      const low = String(nameStr || "").trim().toLowerCase();
-      if (!low || sheetEntries.length === 0) return 0;
+    function lookupCostForName(nameStr, gameStr = "", serverStr = "") {
+      const cleanName = stripEmojiAndSymbols(nameStr).toLowerCase();
+      const norm = normalizePkgKey(nameStr);
+      if (!norm || sheetEntries.length === 0) return 0;
 
-      for (const e of sheetEntries) {
-        if (e.low === low) return e.cost;
+      let gKey = normalizeGameKey(gameStr);
+      let sKey = normalizeServerKey(serverStr);
+
+      if (!sKey) {
+        const bracketMatch = String(nameStr || "").match(/\[(.*?)\]|\((.*?)\)/);
+        if (bracketMatch) {
+          sKey = normalizeServerKey(bracketMatch[1] || bracketMatch[2] || "");
+        }
       }
-
-      const norm = normalizePkgKey(low);
-      if (norm) {
-        for (const e of sheetEntries) {
-          if (e.norm && e.norm === norm) return e.cost;
+      if (!gKey) {
+        if (cleanName.includes("uc") || cleanName.includes("wow coin") || cleanName.includes("prime") || cleanName.includes("elite pass")) {
+          gKey = "pubg";
+        } else if (cleanName.includes("diamond") || cleanName.includes("weekly pass") || cleanName.includes("twilight") || cleanName.includes("monthly epic")) {
+          gKey = "mlbb";
         }
       }
 
-      const sorted = [...sheetEntries].sort((a, b) => (b.norm || b.low).length - (a.norm || a.low).length);
+      const pool = sheetEntries.filter(e => {
+        if (gKey && e.gameKey && e.gameKey !== gKey) return false;
+        if (sKey && e.serverKey && e.serverKey !== sKey) return false;
+        return true;
+      });
+
+      const candidates = pool.length > 0 ? pool : sheetEntries;
+
+      for (const e of candidates) {
+        if (e.norm === norm || e.low === cleanName) return e.cost;
+      }
+
+      const sorted = [...candidates].sort((a, b) => (b.norm || b.low).length - (a.norm || a.low).length);
       for (const e of sorted) {
-        const key = e.norm || e.low;
-        if (key && key.length >= 2 && ((norm && norm.includes(key)) || low.includes(e.low))) {
+        if (e.norm && e.norm.length >= 2 && (` ${norm} `.includes(` ${e.norm} `) || norm.startsWith(e.norm))) {
           return e.cost;
         }
       }
+
       return 0;
     }
 
     function estimateOrderCost(order) {
       if (Array.isArray(order.items) && order.items.length > 0) {
-        return order.items.reduce((sum, it) => sum + (lookupCostForName(it.name || it.packageName || "") * Math.max(1, Number(it.qty || 1))), 0);
+        return order.items.reduce((sum, it) => {
+          const itemPkg = it.name || it.packageName || "";
+          const itemGame = it.game || order.game || "";
+          const itemServer = it.server || it.serverId || order.server || order.serverId || "";
+          const qty = Math.max(1, Number(it.qty || 1));
+          return sum + (lookupCostForName(itemPkg, itemGame, itemServer) * qty);
+        }, 0);
       }
       const qty = Math.max(1, Number(order.qty || order.quantity || 1));
-      return lookupCostForName(order.packageName || "") * qty;
+      const gameStr = order.game || "";
+      const serverStr = order.server || order.serverId || "";
+      return lookupCostForName(order.packageName || "", gameStr, serverStr) * qty;
     }
 
     function isDoneOrder(status) {
