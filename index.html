@@ -271,6 +271,7 @@
     }
     .search-hit-item:last-child { margin-bottom: 0; }
 
+    .period-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
     .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .flt-btn {
       padding: 8px 6px;
@@ -349,6 +350,15 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .note-save-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 7px;
       padding-top: 6px;
       border-top: 1px dashed var(--border);
     }
@@ -643,7 +653,12 @@
               <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Export Slip</button>
             </div>
           </div>
-          <div id="dailySalesSummary" class="muted" style="margin-bottom:10px;"></div>
+          <div id="dailySalesSummary" class="muted" style="margin-bottom:8px;"></div>
+
+          <div class="period-row">
+            <button type="button" id="perAllBtn" class="flt-btn active" onclick="setPeriodFilter('all')" data-t="perAll">All Time</button>
+            <button type="button" id="perTodayBtn" class="flt-btn" onclick="setPeriodFilter('today')" data-t="perToday">Today Only</button>
+          </div>
 
           <div class="search-box-wrap">
             <input
@@ -660,9 +675,9 @@
           <div id="searchQuickResults" class="search-results-box"></div>
 
           <div class="filter-row">
-            <button type="button" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')" data-t="fltPending">Pending</button>
-            <button type="button" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')" data-t="fltReject">Rejected</button>
-            <button type="button" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')" data-t="fltDone">Completed</button>
+            <button type="button" id="fltBtnPending" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')">Pending (0)</button>
+            <button type="button" id="fltBtnReject" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')">Rejected (0)</button>
+            <button type="button" id="fltBtnDone" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')">Completed (0)</button>
           </div>
 
           <div id="ordersList"></div>
@@ -674,6 +689,10 @@
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="tickerSectionTitle">Top Header Ticker</div>
+          </div>
+          <div class="quick-reasons" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-sec btn-xs" onclick="useTickerPreset('24/7 Instant Top-Up available on SafeZone Store!')">24/7 Instant</button>
+            <button type="button" class="btn btn-sec btn-xs" onclick="useTickerPreset('Server / Top-Up under brief maintenance. Please check shortly.')">Maintenance</button>
           </div>
           <div class="field">
             <label class="label" data-t="tickerTextLbl">Announcement Text</label>
@@ -933,6 +952,8 @@
         syncSheetBtn: "Sheet ညှိမည်",
         resetZeroBtn: "စာရင်းပြန်စရန်",
         exportDailyBtn: "နေ့စဉ် Slip ထုတ်ရန်",
+        perAll: "အားလုံး",
+        perToday: "ယနေ့ Order များ",
         searchPh: "Order ID, Player ID, နာမည် သို့မဟုတ် Ref ရှာရန်...",
         fltPending: "Pending",
         fltReject: "Rejected",
@@ -1023,6 +1044,7 @@
         discountReset: "Customer Discount ကို 0 သို့ ပြန်လည်သတ်မှတ်ပြီးပါပြီ။",
         giveawayPublished: "Giveaway Campaign ကို အချိန်ဇယားအတိုင်း တင်ပြီးပါပြီ။",
         giveawayDeleted: "Giveaway Campaign ကို ဖယ်ရှားပြီးပါပြီ။",
+        noteSavedToast: "Order မှတ်စုကို သိမ်းဆည်းပြီးပါပြီ။",
         emptyInputErr: "လိုအပ်သော အချက်အလက်ကို ဖြည့်သွင်းပါ။"
       },
       en: {
@@ -1042,6 +1064,8 @@
         syncSheetBtn: "Sync Sheet",
         resetZeroBtn: "Reset Cycle",
         exportDailyBtn: "Export Slip",
+        perAll: "All Time",
+        perToday: "Today Only",
         searchPh: "Search order ID, player ID, name, or ref...",
         fltPending: "Pending",
         fltReject: "Rejected",
@@ -1132,6 +1156,7 @@
         discountReset: "Customer discount reset to 0.",
         giveawayPublished: "Giveaway campaign scheduled and published.",
         giveawayDeleted: "Giveaway campaign removed.",
+        noteSavedToast: "Order note saved.",
         emptyInputErr: "Please enter the required details first."
       }
     };
@@ -1139,6 +1164,7 @@
     let lang = localStorage.getItem("sz_adm_lang") || "my";
     let theme = localStorage.getItem("sz_adm_theme") || "dark";
     let orderFilter = "pending";
+    let periodFilter = "all";
     let openRejectOrderId = null;
     let pendingConfirmAction = null;
     let pendingBanTarget = null;
@@ -1230,6 +1256,15 @@
       });
     }
 
+    function isTodayTimestamp(ms) {
+      if (!ms) return false;
+      const now = new Date();
+      const d = new Date(Number(ms));
+      return now.getFullYear() === d.getFullYear() &&
+        now.getMonth() === d.getMonth() &&
+        now.getDate() === d.getDate();
+    }
+
     function getOrderFinalAmount(o) {
       const candidates = [o?.finalPrice, o?.totalPrice, o?.totalAmount, o?.price, o?.amount];
       for (const val of candidates) {
@@ -1303,6 +1338,11 @@
       document.getElementById("notiBanner")?.classList.remove("show");
     };
 
+    window.useTickerPreset = function(txt) {
+      const inp = document.getElementById("tickerTextInp");
+      if (inp) { inp.value = txt; inp.focus(); }
+    };
+
     window.openSlipModal = function(orderId) {
       const o = allOrders.find(x => x.orderId === orderId);
       const url = getOrderSlipSource(o);
@@ -1338,6 +1378,18 @@
           createdAt: Date.now()
         });
         showToast(`${t("quickReplySentToast")} (${tpl.label})`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.saveOrderNote = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const inp = document.getElementById(`orderNoteInp-${orderId}`);
+      const note = inp ? inp.value.trim() : "";
+      try {
+        await update(ref(db, `orders/${orderId}`), { adminNote: note });
+        showToast(t("noteSavedToast"));
       } catch (e) {
         showToast(e.message);
       }
@@ -1522,7 +1574,8 @@
         o.ign ? `IGN: ${o.ign}` : "",
         `Amount: ${finalAmt.toLocaleString()} MMK`,
         o.paymentMethod ? `Payment: ${o.paymentMethod}` : "",
-        o.slipRef ? `Ref: ${o.slipRef}` : ""
+        o.slipRef ? `Ref: ${o.slipRef}` : "",
+        o.adminNote ? `Note: ${o.adminNote}` : ""
       ].filter(Boolean);
       const combined = parts.join(" | ");
       navigator.clipboard?.writeText(combined)
@@ -1643,6 +1696,7 @@
             name: nm || cleanUid,
             email: uObj.email || fallbackEmail || "",
             doneCount: 0,
+            rejectCount: 0,
             totalOrders: 0,
             totalSpent: 0
           });
@@ -1668,6 +1722,8 @@
         if (isDoneOrder(o.status)) {
           entry.doneCount += 1;
           entry.totalSpent += getOrderFinalAmount(o);
+        } else if (isRejectOrder(o.status)) {
+          entry.rejectCount += 1;
         }
       });
 
@@ -1677,6 +1733,12 @@
         if (b.totalOrders !== a.totalOrders) return b.totalOrders - a.totalOrders;
         return a.name.localeCompare(b.name);
       });
+    }
+
+    function getCustomerStatsMap() {
+      const stats = new Map();
+      computeAllCustomersList().forEach(c => stats.set(c.uid, c));
+      return stats;
     }
 
     function getEffectiveTargetUid() {
@@ -1914,11 +1976,19 @@
       }
     };
 
+    window.setPeriodFilter = function(per) {
+      periodFilter = per === "today" ? "today" : "all";
+      document.getElementById("perAllBtn")?.classList.toggle("active", periodFilter === "all");
+      document.getElementById("perTodayBtn")?.classList.toggle("active", periodFilter === "today");
+      recomputeProfitAndUsers();
+      renderOrdersView();
+    };
+
     window.setOrderFilter = function(flt) {
       orderFilter = flt;
       openRejectOrderId = null;
       pendingConfirmAction = null;
-      document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === flt));
+      document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === flt));
       renderOrdersView();
     };
 
@@ -1941,7 +2011,7 @@
       if (!target) return;
       const desiredFilter = isDoneOrder(target.status) ? "done" : (isRejectOrder(target.status) ? "reject" : "pending");
       orderFilter = desiredFilter;
-      document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === desiredFilter));
+      document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === desiredFilter));
       renderOrdersView();
       showToast(`#${orderId}`);
     };
@@ -1950,7 +2020,7 @@
       if (!q) return true;
       const hay = [
         o.orderId, getCustomerName(o), o.userEmail, o.packageName,
-        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod,
+        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod, o.adminNote,
         formatOrderDateTime(parseOrderTimestamp(o))
       ].map(x => String(x || "").toLowerCase()).join(" ");
       return hay.includes(q);
@@ -2003,7 +2073,7 @@
 
     function stripEmojiAndSymbols(s) {
       return String(s || "")
-        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u25A0-\u25FF◆◇★☆•]+/gu, " ")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{25A0}-\u{25FF}◆◇★☆•]+/gu, " ")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -2172,11 +2242,16 @@
       return String(status || "").toLowerCase().includes("reject") || String(status || "").toLowerCase().includes("cancel");
     }
 
+    function getOrdersInActivePeriod() {
+      if (periodFilter !== "today") return allOrders;
+      return allOrders.filter(o => isTodayTimestamp(parseOrderTimestamp(o)));
+    }
+
     function getConfirmedAccountingOrders() {
-      return allOrders.filter(o => {
+      return getOrdersInActivePeriod().filter(o => {
         if (!isDoneOrder(o.status)) return false;
         const confirmedTime = Number(o.doneAt || o.updatedAt || parseOrderTimestamp(o) || 0);
-        if (accountingStartAt > 0 && confirmedTime <= accountingStartAt) return false;
+        if (periodFilter === "all" && accountingStartAt > 0 && confirmedTime <= accountingStartAt) return false;
         return true;
       });
     }
@@ -2206,9 +2281,10 @@
 
       const sumEl = document.getElementById("dailySalesSummary");
       if (sumEl) {
+        const scopeLbl = periodFilter === "today" ? (lang === "my" ? "[ယနေ့]" : "[Today]") : (lang === "my" ? "[အားလုံး]" : "[All]");
         sumEl.textContent = lang === "my"
-          ? `အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း (Sheet): ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
-          : `Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost (Sheet): ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
+          ? `${scopeLbl} အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း (Sheet): ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
+          : `${scopeLbl} Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost (Sheet): ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
       }
     }
 
@@ -2226,11 +2302,40 @@
       return "Customer";
     }
 
+    function updateFilterTabCounts(baseList) {
+      let pCnt = 0, rCnt = 0, dCnt = 0;
+      baseList.forEach(o => {
+        if (isDoneOrder(o.status)) dCnt += 1;
+        else if (isRejectOrder(o.status)) rCnt += 1;
+        else pCnt += 1;
+      });
+      const bP = document.getElementById("fltBtnPending");
+      const bR = document.getElementById("fltBtnReject");
+      const bD = document.getElementById("fltBtnDone");
+      if (bP) bP.textContent = `${t("fltPending")} (${pCnt})`;
+      if (bR) bR.textContent = `${t("fltReject")} (${rCnt})`;
+      if (bD) bD.textContent = `${t("fltDone")} (${dCnt})`;
+    }
+
     function renderOrdersView() {
       const box = document.getElementById("ordersList");
       if (!box) return;
 
-      const filtered = allOrders.filter(o => {
+      const periodOrders = getOrdersInActivePeriod();
+      updateFilterTabCounts(periodOrders);
+
+      const refCounts = new Map();
+      const pidCounts = new Map();
+      allOrders.forEach(x => {
+        const refKey = String(x.slipRef || "").trim().toLowerCase();
+        if (refKey) refCounts.set(refKey, (refCounts.get(refKey) || 0) + 1);
+        const pidKey = String(x.playerId || "").trim();
+        if (pidKey) pidCounts.set(pidKey, (pidCounts.get(pidKey) || 0) + 1);
+      });
+
+      const custStatsMap = getCustomerStatsMap();
+
+      const filtered = periodOrders.filter(o => {
         if (!orderMatchesQuery(o, searchQuery)) return false;
         if (searchQuery) return true;
         if (orderFilter === "pending" && (isDoneOrder(o.status) || isRejectOrder(o.status))) return false;
@@ -2259,6 +2364,7 @@
         const origAmt = getOrderOriginalAmount(o, finalAmt);
         const discAmt = getOrderDiscountAmount(o, finalAmt, origAmt);
         const orderCost = estimateOrderCost(o);
+        const costMissing = orderCost <= 0 && finalAmt > 0;
         const orderProfit = finalAmt - orderCost;
         const amtText = finalAmt.toLocaleString() + " MMK";
         const discTag = discAmt > 0 ? ` <span class="muted" style="text-decoration:line-through;">${origAmt.toLocaleString()}</span> <span class="badge b-done">-${discAmt.toLocaleString()} MMK</span>` : "";
@@ -2269,6 +2375,14 @@
         const isRejectOpen = openRejectOrderId === o.orderId;
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
         const targetLabel = pendingConfirmAction?.type === "done" ? "Completed" : "Pending";
+
+        const refKey = String(o.slipRef || "").trim().toLowerCase();
+        const isDupRef = Boolean(refKey && (refCounts.get(refKey) || 0) > 1);
+        const pidKey = String(o.playerId || "").trim();
+        const isDupPid = Boolean(pidKey && (pidCounts.get(pidKey) || 0) > 1);
+
+        const cStat = o.userUid ? custStatsMap.get(o.userUid) : null;
+        const histText = cStat ? ` (${cStat.doneCount} Done / ${cStat.rejectCount} Rej)` : "";
 
         const quickButtonsHtml = presets.map(rText =>
           `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`
@@ -2282,7 +2396,9 @@
           <div class="order-card">
             <div class="order-head">
               <strong>#${esc(o.orderId || "")}</strong>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                ${isDupRef ? `<span class="badge b-reject">! DUP REF</span>` : ""}
+                ${isDupPid ? `<span class="badge b-pending">! DUP ID</span>` : ""}
                 <span class="badge ${cls}">${esc(dispStatus)}</span>
                 <button type="button" class="btn btn-bad btn-xs" onclick="deleteOrder('${escAttr(o.orderId)}')">${esc(t("delBtn"))}</button>
               </div>
@@ -2291,7 +2407,7 @@
             <div class="order-time-sub">🕒 ${lang === "my" ? "အော်ဒါတင်ချိန်" : "Order Time"}: <strong>${esc(orderTimeText)}</strong></div>
 
             <div class="order-user-line">
-              <span>${esc(custName)}${o.userEmail ? ` • ${esc(o.userEmail)}` : ""}${isTargetedUser ? ` <span class="badge b-done">VIP DISCOUNT</span>` : ""}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
+              <span>${esc(custName)}${esc(histText)}${o.userEmail ? ` • ${esc(o.userEmail)}` : ""}${isTargetedUser ? ` <span class="badge b-done">VIP DISCOUNT</span>` : ""}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
               ${o.userUid ? (
                 isBanned
                   ? `<button type="button" class="btn btn-ok btn-xs" onclick="unbanUser('${escAttr(o.userUid)}')">${esc(t("unbanBtn"))}</button>`
@@ -2303,7 +2419,7 @@
 
             <div class="detail-box">
               <div class="detail-row">
-                <span><strong>${lang === "my" ? "အရင်း" : "Cost"}:</strong> ${orderCost.toLocaleString()} MMK • <strong>${lang === "my" ? "အမြတ်" : "Profit"}:</strong> <span style="color:${orderProfit >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:800;">${orderProfit.toLocaleString()} MMK</span></span>
+                <span><strong>${lang === "my" ? "အရင်း" : "Cost"}:</strong> ${orderCost.toLocaleString()} MMK${costMissing ? ` <span style="color:var(--warn); font-weight:800;">(!)</span>` : ""} • <strong>${lang === "my" ? "အမြတ်" : "Profit"}:</strong> <span style="color:${orderProfit >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:800;">${orderProfit.toLocaleString()} MMK</span></span>
               </div>
               <div class="detail-row">
                 <span><strong>Player ID:</strong> ${esc(pid || "-")}</span>
@@ -2319,6 +2435,11 @@
                 ${o.slipRef ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(o.slipRef)}')">Copy Ref</button>` : ""}
               </div>
               ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
+
+              <div class="note-save-row">
+                <input id="orderNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5px 8px; font-size:11px; flex:1;" placeholder="${lang === "my" ? "Admin မှတ်စု..." : "Admin note..."}" value="${escAttr(o.adminNote || "")}" />
+                <button type="button" class="btn btn-sec btn-xs" onclick="saveOrderNote('${escAttr(o.orderId)}')">${lang === "my" ? "မှတ်မည်" : "Save Note"}</button>
+              </div>
 
               <div class="detail-actions">
                 <button type="button" class="btn btn-primary btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
@@ -2385,7 +2506,7 @@
         await update(ref(db, `orders/${orderId}`), { status: "Done", rejectReason: "", doneAt: Date.now() });
         openRejectOrderId = null;
         orderFilter = "done";
-        document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "done"));
+        document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "done"));
         renderOrdersView();
         pushNotification(`${t("doneDoneToast")} (#${orderId})`);
       } catch (e) { showToast(e.message); }
@@ -2397,7 +2518,7 @@
         await update(ref(db, `orders/${orderId}`), { status: "Pending", rejectReason: "", doneAt: 0, refundedAt: Date.now() });
         openRejectOrderId = null;
         orderFilter = "pending";
-        document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "pending"));
+        document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "pending"));
         renderOrdersView();
         pushNotification(`${t("pendingDoneToast")} (#${orderId})`);
       } catch (e) { showToast(e.message); }
@@ -2423,7 +2544,7 @@
         await update(ref(db, `orders/${orderId}`), { status: "Reject", rejectReason: reason, doneAt: 0, rejectedAt: Date.now() });
         openRejectOrderId = null;
         orderFilter = "reject";
-        document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
+        document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
         renderOrdersView();
         pushNotification(`${t("rejectSentToast")} (#${orderId})`);
       } catch (e) { showToast(e.message); }
