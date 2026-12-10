@@ -373,7 +373,6 @@
     .card-title { font-size: 12px; font-weight: 800; margin: 0; }
     .muted { color: var(--text-muted); font-size: 10px; line-height: 1.45; }
 
-    /* Clean Top Action Strip inside Orders */
     .top-action-strip {
       display: flex;
       gap: 5px;
@@ -948,7 +947,6 @@
       <!-- 1. ORDERS TAB -->
       <section id="panel-orders" class="panel active">
         <div class="card">
-          <!-- Clean Top Action Bar -->
           <div class="top-action-strip">
             <button type="button" class="btn btn-sec btn-xs" onclick="loadSheetCosts(true)" data-t="syncSheetBtn">Sync Sheet</button>
             <button type="button" class="btn btn-sec btn-xs" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset Cycle</button>
@@ -962,14 +960,12 @@
             <div id="todayVsYesterdayBox" style="margin-top:3px; color:var(--text-muted);"></div>
           </div>
 
-          <!-- Status Tabs -->
           <div class="filter-row">
             <button type="button" id="fltBtnPending" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')">Pending (0)</button>
             <button type="button" id="fltBtnReject" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')">Rejected (0)</button>
             <button type="button" id="fltBtnDone" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')">Completed (0)</button>
           </div>
 
-          <!-- Single-row Quick Filter Strip -->
           <div class="sub-filter-strip">
             <button type="button" id="perAllBtn" class="flt-btn active" onclick="setPeriodFilter('all')" data-t="perAll">All Time</button>
             <button type="button" id="perTodayBtn" class="flt-btn" onclick="setPeriodFilter('today')" data-t="perToday">Today Only</button>
@@ -1646,7 +1642,6 @@
       return getAdminShortLabel(auth.currentUser?.email || "");
     }
 
-    /* Admin Workload Counter: Today's Done & Active Claim per Admin */
     function computeAdminWorkloadMap() {
       const stats = {};
       ALLOWED_ADMIN_EMAILS.forEach(em => {
@@ -2473,12 +2468,6 @@
         else if (isRejectOrder(o.status)) entry.rejectCount += 1;
       });
       return Array.from(map.values()).sort((a, b) => b.doneCount - a.doneCount || b.totalSpent - a.totalSpent || a.name.localeCompare(b.name));
-    }
-
-    function getCustomerStatsMap() {
-      const stats = new Map();
-      computeAllCustomersList().forEach(c => stats.set(c.uid, c));
-      return stats;
     }
 
     function getEffectiveTargetUid() {
