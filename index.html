@@ -150,7 +150,6 @@
       margin-bottom: 9px;
     }
 
-    /* Function #2: Online & On-Duty Status Bar */
     .admin-duty-bar {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -207,7 +206,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Function #4: Admin Sticky Notice Board */
     .sticky-board {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
@@ -244,7 +242,6 @@
       margin-top: 7px;
     }
 
-    /* Function #3 & #5: Claim Lock + Handled By + Internal Note */
     .claim-pill {
       padding: 2px 7px;
       border-radius: 999px;
@@ -434,7 +431,8 @@
     .guide-list li { margin-bottom: 4px; }
 
     .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 7px; }
-    .period-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .period-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
+    .quick-flt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .search-box-wrap { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
 
     .flt-btn {
@@ -905,7 +903,7 @@
         <button type="button" class="btn btn-sec btn-xs" onclick="adminLogout()" data-t="logoutBtn">Sign Out</button>
       </div>
 
-      <!-- Function #2: Online & On-Duty Status Bar -->
+      <!-- Online & On-Duty Status Bar -->
       <div id="adminDutyBar" class="admin-duty-bar">
         <div class="duty-header">
           <span class="card-title" style="font-size:11.5px;" data-t="dutyBarTitle">Admin Team Status (2 Admins)</span>
@@ -914,7 +912,7 @@
         <div id="adminDutyGrid" class="duty-grid"></div>
       </div>
 
-      <!-- Function #4: Admin Sticky Notice Board -->
+      <!-- Admin Sticky Notice Board -->
       <div id="adminStickyBoard" class="sticky-board">
         <div class="card-head-flex" style="margin-bottom:4px;">
           <span class="card-title" style="font-size:11.5px;" data-t="stickyBoardTitle">Admin Sticky Notice Board</span>
@@ -984,7 +982,7 @@
           <div id="dailySalesSummary" class="muted" style="margin-bottom:6px;"></div>
           <div id="todayVsYesterdayBox" class="compare-strip"></div>
 
-          <!-- Status Filter + Period First, Search Below -->
+          <!-- Status Filter + Period + Speed Filters -->
           <div class="filter-row">
             <button type="button" id="fltBtnPending" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')">Pending (0)</button>
             <button type="button" id="fltBtnReject" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')">Rejected (0)</button>
@@ -994,6 +992,11 @@
           <div class="period-row">
             <button type="button" id="perAllBtn" class="flt-btn active" onclick="setPeriodFilter('all')" data-t="perAll">All Time</button>
             <button type="button" id="perTodayBtn" class="flt-btn" onclick="setPeriodFilter('today')" data-t="perToday">Today Only</button>
+          </div>
+
+          <div class="quick-flt-row">
+            <button type="button" id="fltMineBtn" class="flt-btn" onclick="toggleMineFilter()" data-t="fltMine">My Claimed</button>
+            <button type="button" id="fltLossBtn" class="flt-btn" onclick="toggleLossFilter()" data-t="fltLoss">⚠️ Loss Only</button>
           </div>
 
           <div class="search-box-wrap">
@@ -1016,7 +1019,6 @@
 
       <!-- 2. STORE & PROMO TAB -->
       <section id="panel-promo" class="panel">
-        <!-- Storefront Maintenance Mode (Single Switch Button) -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="maintenanceTitle">Storefront Maintenance Mode</div>
@@ -1029,7 +1031,6 @@
           <button type="button" id="maintenanceToggleBtn" class="btn btn-bad btn-block" onclick="toggleMaintenanceMode()">ဆိုင်ခဏပိတ်မည်</button>
         </div>
 
-        <!-- Discount (All Customers vs Single Customer) -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="discTitle">Discount Manager</div>
@@ -1074,7 +1075,6 @@
           </div>
         </div>
 
-        <!-- Out-of-Stock Packages with Server Selection -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="stockTitle">Out-of-Stock Packages</div>
@@ -1106,7 +1106,6 @@
           <div id="oosPkgList"></div>
         </div>
 
-        <!-- Promotional Popup -->
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="popTitle">Promotional Popup</div>
@@ -1272,8 +1271,6 @@
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, onValue, update, push, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    /* Function #1: Only these 2 Admin accounts can access */
-    const ALLOWED_ADMIN_EMAIL = "thettunzawthargyi@gmail.com";
     const ALLOWED_ADMIN_EMAILS = [
       "thettunzawthargyi@gmail.com",
       "forever2gether85@gmail.com"
@@ -1339,6 +1336,8 @@
         exportDailyBtn: "နေ့စဉ် Slip ထုတ်ရန်",
         perAll: "အားလုံး",
         perToday: "ယနေ့ Order များ",
+        fltMine: "ငါယူထားသော Order",
+        fltLoss: "⚠️ အရှုံးပြ Order များ",
         searchPh: "Order ID, Player ID, နာမည် သို့မဟုတ် Ref ရှာရန်...",
         fltPending: "Pending",
         fltReject: "Rejected",
@@ -1416,6 +1415,7 @@
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All",
+        claimCopyAllBtn: "⚡ Claim & Copy All",
         copiedToast: "Clipboard သို့ ကူးယူပြီးပါပြီ။",
         notAdminToast: "ဤ Account သည် Admin ဝင်ရောက်ခွင့် မရှိပါ (Admin ၂ ယောက်သာ ခွင့်ပြုထားသည်)။",
         confirmDelOrder: "ဤ Order ကို အပြီးဖျက်ရန် သေချာပါသလား?",
@@ -1480,6 +1480,8 @@
         exportDailyBtn: "Export Slip",
         perAll: "All Time",
         perToday: "Today Only",
+        fltMine: "My Claimed",
+        fltLoss: "⚠️ Loss Only",
         searchPh: "Search order ID, player ID, name, or ref...",
         fltPending: "Pending",
         fltReject: "Rejected",
@@ -1557,6 +1559,7 @@
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All",
+        claimCopyAllBtn: "⚡ Claim & Copy All",
         copiedToast: "Copied to clipboard.",
         notAdminToast: "This account is not authorized for Admin access (2 admins only).",
         confirmDelOrder: "Permanently delete this order?",
@@ -1609,6 +1612,8 @@
     let theme = localStorage.getItem("sz_adm_theme") || "dark";
     let orderFilter = "pending";
     let periodFilter = "all";
+    let mineOnlyFilter = false;
+    let lossOnlyFilter = false;
     let openRejectOrderId = null;
     let openQuickReplyOrderId = null;
     let pendingConfirmAction = null;
@@ -1639,12 +1644,10 @@
     let giveawaysList = [];
     let oosPackagesList = [];
 
-    /* State for Admin 2-person collaboration functions */
     let adminPresenceMap = {};
     let myDutyMode = "On Duty";
     let adminStickyNotesList = [];
 
-    /* Function #1: Strict 2-Admin Check */
     function isAllowedAdmin(user) {
       const email = String(user?.email || "").trim().toLowerCase();
       if (!email) return false;
@@ -1667,7 +1670,6 @@
       return getAdminShortLabel(auth.currentUser?.email || "");
     }
 
-    /* Function #2: Online & On-Duty Status Bar */
     function renderAdminDutyBar() {
       const grid = document.getElementById("adminDutyGrid");
       const btn = document.getElementById("myDutyToggleBtn");
@@ -1746,7 +1748,6 @@
       }
     });
 
-    /* Function #3: Claim Order (Order Lock) */
     window.claimOrderLock = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const o = allOrders.find(x => x.orderId === orderId);
@@ -1768,6 +1769,26 @@
       }
     };
 
+    /* Speed Function #1: Claim + Copy All in One Tap */
+    window.claimAndCopyOrderAll = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const o = allOrders.find(x => x.orderId === orderId);
+      if (!o) return;
+      const myLabel = getCurrentAdminLabel();
+      const myEmail = String(auth.currentUser.email || "").trim().toLowerCase();
+      if (o.claimedByEmail && o.claimedByEmail !== myEmail) {
+        return showToast(`${t("claimedByPrefix")} ${o.claimedBy || o.claimedByEmail}`);
+      }
+      try {
+        await update(ref(db, `orders/${orderId}`), {
+          claimedBy: myLabel,
+          claimedByEmail: myEmail,
+          claimedAt: Date.now()
+        });
+      } catch (_) {}
+      copyOrderAll(orderId);
+    };
+
     window.releaseOrderLock = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
@@ -1782,7 +1803,32 @@
       }
     };
 
-    /* Function #4: Admin Sticky Notice Board */
+    /* Speed Function #2 & #3: Quick Filters for My Claimed & Loss Orders */
+    window.toggleMineFilter = function() {
+      mineOnlyFilter = !mineOnlyFilter;
+      document.getElementById("fltMineBtn")?.classList.toggle("active", mineOnlyFilter);
+      renderOrdersView();
+    };
+
+    window.toggleLossFilter = function() {
+      lossOnlyFilter = !lossOnlyFilter;
+      document.getElementById("fltLossBtn")?.classList.toggle("active", lossOnlyFilter);
+      renderOrdersView();
+    };
+
+    /* Speed Function #4: Processing Duration Badge */
+    function getProcessingDurationLabel(o) {
+      const startMs = parseOrderTimestamp(o);
+      if (!startMs) return "";
+      const endMs = isDoneOrder(o.status) ? Number(o.doneAt || 0) : 0;
+      if (!endMs || endMs < startMs) return "";
+      const diffSecs = Math.max(1, Math.floor((endMs - startMs) / 1000));
+      if (diffSecs < 60) return `⏱️ ${diffSecs}s`;
+      const mins = Math.floor(diffSecs / 60);
+      if (mins < 60) return `⏱️ ${mins}m`;
+      return `⏱️ ${Math.floor(mins / 60)}h ${mins % 60}m`;
+    }
+
     function renderAdminStickyNotes() {
       const listEl = document.getElementById("adminStickyList");
       const badge = document.getElementById("stickyCountBadge");
@@ -1840,7 +1886,6 @@
       renderAdminStickyNotes();
     }, () => {});
 
-    /* Function #5: Internal Note on Orders */
     window.saveOrderInternalNote = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById(`internalNoteInp-${orderId}`);
@@ -2006,7 +2051,6 @@
       renderOrdersView();
     };
 
-    /* Storefront Maintenance Mode — Single Switch Button */
     function renderMaintenanceStatus() {
       const badge = document.getElementById("maintenanceStatusBadge");
       const msgInp = document.getElementById("maintenanceMsgInp");
@@ -2062,7 +2106,6 @@
       renderMaintenanceStatus();
     }, () => {});
 
-    /* Saved Admin Notes Modal */
     window.openSavedNotesModal = function() {
       const box = document.getElementById("savedNotesModalBody");
       const noted = allOrders.filter(o => String(o.adminNote || "").trim() !== "" || String(o.internalNote || "").trim() !== "");
@@ -2086,7 +2129,6 @@
       document.getElementById("notesModal")?.classList.add("show");
     };
 
-    /* Unmatched Cost Modal */
     window.openUnmatchedCostModal = function() {
       const box = document.getElementById("unmatchedCostModalBody");
       const unmatched = allOrders.filter(o => getOrderFinalAmount(o) > 0 && estimateOrderCost(o) <= 0);
@@ -2105,7 +2147,6 @@
       document.getElementById("unmatchedCostModal")?.classList.add("show");
     };
 
-    /* Quick Order Edit Modal */
     window.openEditOrderModal = function(orderId) {
       const o = allOrders.find(x => x.orderId === orderId);
       if (!o) return;
@@ -2213,7 +2254,6 @@
       }
     };
 
-    /* Out-of-Stock Packages with Server */
     window.onOosServerChange = function(val) {
       const wrap = document.getElementById("oosCustomServerWrap");
       if (wrap) wrap.style.display = (val === "Custom") ? "block" : "none";
@@ -2518,7 +2558,6 @@
       `).join("");
     }
 
-    /* Discount: All Customers vs Single Customer */
     window.setDiscountMode = function(mode) {
       discountMode = (mode === "all") ? "all" : "single";
       document.getElementById("discModeAllBtn")?.classList.toggle("active", discountMode === "all");
@@ -3229,7 +3268,19 @@
       const filtered = periodOrders.filter(o => {
         if (!o || !o.orderId) return false;
         if (!orderMatchesQuery(o, searchQuery)) return false;
-        if (searchQuery) return true;
+
+        const finalAmt = getOrderFinalAmount(o);
+        const orderCost = estimateOrderCost(o);
+        const isLoss = (finalAmt - orderCost) < 0 && orderCost > 0;
+        if (lossOnlyFilter && !isLoss) return false;
+
+        if (mineOnlyFilter) {
+          const claimedMe = String(o.claimedByEmail || "").trim().toLowerCase() === curEmail;
+          const handledMe = String(o.handledBy || "").trim() === getCurrentAdminLabel();
+          if (!claimedMe && !handledMe) return false;
+        }
+
+        if (searchQuery || mineOnlyFilter || lossOnlyFilter) return true;
         if (orderFilter === "pending" && (isDoneOrder(o.status) || isRejectOrder(o.status))) return false;
         if (orderFilter === "reject" && !isRejectOrder(o.status)) return false;
         if (orderFilter === "done" && !isDoneOrder(o.status)) return false;
@@ -3270,6 +3321,7 @@
         const slipSrc = getOrderSlipSource(o);
         const orderTimeText = formatOrderDateTime(parseOrderTimestamp(o));
         const ageInfo = isPending ? getPendingElapsedInfo(o) : { text: "", expired: false };
+        const durationBadge = done ? getProcessingDurationLabel(o) : "";
         const isRejectOpen = openRejectOrderId === o.orderId;
         const isQuickOpen = openQuickReplyOrderId === o.orderId;
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
@@ -3277,7 +3329,6 @@
         const savedNote = String(o.adminNote || "").trim();
         const internalNote = String(o.internalNote || "").trim();
 
-        /* Function #3 & #5 fields */
         const claimedBy = String(o.claimedBy || "").trim();
         const claimedByEmail = String(o.claimedByEmail || "").trim().toLowerCase();
         const isClaimedByOther = Boolean(claimedByEmail && claimedByEmail !== curEmail);
@@ -3306,6 +3357,7 @@
               <strong>#${esc(o.orderId || "")}</strong>
               <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
                 ${claimedBy ? `<span class="claim-pill">🔒 ${esc(t("claimedByPrefix"))} ${esc(claimedBy)}</span>` : ""}
+                ${durationBadge ? `<span class="badge b-done">${esc(durationBadge)}</span>` : ""}
                 ${isLoss ? `<span class="badge b-reject">⚠️ LOSS</span>` : ""}
                 ${ageInfo.expired ? `<span class="badge b-reject">⏰ EXPIRED</span>` : ""}
                 ${isDupRef ? `<span class="badge b-reject">! DUP REF</span>` : ""}
@@ -3367,7 +3419,8 @@
               </div>
 
               <div class="detail-actions">
-                <button type="button" class="btn btn-primary btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
+                <button type="button" class="btn btn-primary btn-xs" onclick="claimAndCopyOrderAll('${escAttr(o.orderId)}')">${esc(t("claimCopyAllBtn"))}</button>
+                <button type="button" class="btn btn-sec btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-xs" onclick="openSlipModal('${escAttr(o.orderId)}')">${esc(t("viewSlipBtn"))}${slipSrc ? " ✓" : ""}</button>
                 <button type="button" class="btn btn-sec btn-xs" onclick="openEditOrderModal('${escAttr(o.orderId)}')">✏️ Edit</button>
                 <button type="button" class="btn btn-sec btn-xs" onclick="toggleQuickReplyDrawer('${escAttr(o.orderId)}')">💬 Quick ${isQuickOpen ? "▴" : "▾"}</button>
