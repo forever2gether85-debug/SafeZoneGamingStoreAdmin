@@ -150,6 +150,129 @@
       margin-bottom: 9px;
     }
 
+    /* Function #2: Online & On-Duty Status Bar */
+    .admin-duty-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+    }
+    .duty-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .duty-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .duty-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 9px;
+      min-width: 0;
+    }
+    .duty-name {
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .status-dot.online { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .status-dot.offline { background: var(--text-muted); opacity: 0.55; }
+    .duty-sub {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Function #4: Admin Sticky Notice Board */
+    .sticky-board {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+    }
+    .sticky-note-item {
+      background: var(--bg-card-2);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 9px;
+      padding: 6px 9px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .sticky-note-text {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .sticky-note-meta {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .sticky-add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    /* Function #3 & #5: Claim Lock + Handled By + Internal Note */
+    .claim-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      white-space: nowrap;
+    }
+    .handled-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-top: 3px;
+    }
+    .internal-note-pill {
+      margin-top: 5px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warn);
+      font-size: 10px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
 
     .kpi-card {
@@ -782,6 +905,28 @@
         <button type="button" class="btn btn-sec btn-xs" onclick="adminLogout()" data-t="logoutBtn">Sign Out</button>
       </div>
 
+      <!-- Function #2: Online & On-Duty Status Bar -->
+      <div id="adminDutyBar" class="admin-duty-bar">
+        <div class="duty-header">
+          <span class="card-title" style="font-size:11.5px;" data-t="dutyBarTitle">Admin Team Status (2 Admins)</span>
+          <button type="button" id="myDutyToggleBtn" class="btn btn-ok btn-xs" onclick="toggleMyDutyMode()">On Duty</button>
+        </div>
+        <div id="adminDutyGrid" class="duty-grid"></div>
+      </div>
+
+      <!-- Function #4: Admin Sticky Notice Board -->
+      <div id="adminStickyBoard" class="sticky-board">
+        <div class="card-head-flex" style="margin-bottom:4px;">
+          <span class="card-title" style="font-size:11.5px;" data-t="stickyBoardTitle">Admin Sticky Notice Board</span>
+          <span id="stickyCountBadge" class="badge b-pending">0</span>
+        </div>
+        <div id="adminStickyList"></div>
+        <div class="sticky-add-row">
+          <input id="stickyNoteInp" type="text" class="ctrl" style="padding:6px 8px; font-size:10.5px; flex:1;" placeholder="Write a notice for co-admin..." />
+          <button type="button" class="btn btn-primary btn-xs" onclick="addAdminStickyNote()" data-t="stickyAddBtn">Post</button>
+        </div>
+      </div>
+
       <!-- Notification Banner -->
       <div id="notiBanner" class="alert-banner">
         <span id="notiBannerText">Notification</span>
@@ -1127,7 +1272,13 @@
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, onValue, update, push, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
+    /* Function #1: Only these 2 Admin accounts can access */
     const ALLOWED_ADMIN_EMAIL = "thettunzawthargyi@gmail.com";
+    const ALLOWED_ADMIN_EMAILS = [
+      "thettunzawthargyi@gmail.com",
+      "forever2gether85@gmail.com"
+    ];
+
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
@@ -1266,7 +1417,7 @@
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All",
         copiedToast: "Clipboard သို့ ကူးယူပြီးပါပြီ။",
-        notAdminToast: "ဤ Account သည် Admin ဝင်ရောက်ခွင့် မရှိပါ။",
+        notAdminToast: "ဤ Account သည် Admin ဝင်ရောက်ခွင့် မရှိပါ (Admin ၂ ယောက်သာ ခွင့်ပြုထားသည်)။",
         confirmDelOrder: "ဤ Order ကို အပြီးဖျက်ရန် သေချာပါသလား?",
         orderDeletedToast: "Order ကို စနစ်ထဲမှ ဖယ်ရှားပြီးပါပြီ။",
         rejectReasonLbl: "Order တွင် မှတ်တမ်းတင်မည့် Reject အကြောင်းပြချက်",
@@ -1298,7 +1449,17 @@
         giveawayPublished: "Giveaway Campaign ကို အချိန်ဇယားအတိုင်း တင်ပြီးပါပြီ။",
         giveawayDeleted: "Giveaway Campaign ကို ဖယ်ရှားပြီးပါပြီ။",
         noteSavedToast: "Order မှတ်စုကို သိမ်းဆည်းပြီးပါပြီ။",
-        emptyInputErr: "လိုအပ်သော အချက်အလက်ကို ဖြည့်သွင်းပါ။"
+        emptyInputErr: "လိုအပ်သော အချက်အလက်ကို ဖြည့်သွင်းပါ။",
+        dutyBarTitle: "Admin အဖွဲ့ အခြေအနေ (Admin ၂ ယောက်)",
+        stickyBoardTitle: "Admin အချင်းချင်း မှတ်စုဘုတ် (Sticky Notice)",
+        stickyAddBtn: "တင်မည်",
+        claimedByPrefix: "ယူထားသူ:",
+        claimBtn: "Claim Order",
+        releaseClaimBtn: "လွှတ်မည်",
+        handledByPrefix: "ဆောင်ရွက်သူ:",
+        internalNoteLbl: "Internal Note (Admin အတွင်းရေး)",
+        internalNotePh: "တွဲဖက် Admin အတွက် မှတ်စု ရေးရန်...",
+        internalNoteSavedToast: "Internal Note ကို သိမ်းဆည်းပြီးပါပြီ။"
       },
       en: {
         loginTitle: "Admin Portal Sign-In",
@@ -1397,7 +1558,7 @@
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All",
         copiedToast: "Copied to clipboard.",
-        notAdminToast: "This account is not authorized for Admin access.",
+        notAdminToast: "This account is not authorized for Admin access (2 admins only).",
         confirmDelOrder: "Permanently delete this order?",
         orderDeletedToast: "Order removed from database.",
         rejectReasonLbl: "Reject Reason Saved on Order",
@@ -1429,7 +1590,17 @@
         giveawayPublished: "Giveaway campaign scheduled and published.",
         giveawayDeleted: "Giveaway campaign removed.",
         noteSavedToast: "Order note saved.",
-        emptyInputErr: "Please enter the required details first."
+        emptyInputErr: "Please enter the required details first.",
+        dutyBarTitle: "Admin Team Status (2 Admins)",
+        stickyBoardTitle: "Admin Sticky Notice Board",
+        stickyAddBtn: "Post",
+        claimedByPrefix: "Claimed by:",
+        claimBtn: "Claim Order",
+        releaseClaimBtn: "Release",
+        handledByPrefix: "Handled by:",
+        internalNoteLbl: "Internal Note (Admin Only)",
+        internalNotePh: "Note for co-admin...",
+        internalNoteSavedToast: "Internal Note saved."
       }
     };
 
@@ -1468,10 +1639,223 @@
     let giveawaysList = [];
     let oosPackagesList = [];
 
+    /* State for Admin 2-person collaboration functions */
+    let adminPresenceMap = {};
+    let myDutyMode = "On Duty";
+    let adminStickyNotesList = [];
+
+    /* Function #1: Strict 2-Admin Check */
     function isAllowedAdmin(user) {
       const email = String(user?.email || "").trim().toLowerCase();
-      return Boolean(email) && email === String(ALLOWED_ADMIN_EMAIL || "").trim().toLowerCase();
+      if (!email) return false;
+      const allowedSet = new Set(ALLOWED_ADMIN_EMAILS.map(e => String(e || "").trim().toLowerCase()));
+      return allowedSet.has(email);
     }
+
+    function getAdminKeyFromEmail(email) {
+      return String(email || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
+    }
+
+    function getAdminShortLabel(email) {
+      const low = String(email || "").trim().toLowerCase();
+      if (low === "thettunzawthargyi@gmail.com") return "Admin 1 (Thet Tun)";
+      if (low === "forever2gether85@gmail.com") return "Admin 2 (Forever2gether)";
+      return low || "Admin";
+    }
+
+    function getCurrentAdminLabel() {
+      return getAdminShortLabel(auth.currentUser?.email || "");
+    }
+
+    /* Function #2: Online & On-Duty Status Bar */
+    function renderAdminDutyBar() {
+      const grid = document.getElementById("adminDutyGrid");
+      const btn = document.getElementById("myDutyToggleBtn");
+      if (!grid) return;
+
+      const curEmail = String(auth.currentUser?.email || "").trim().toLowerCase();
+      const curKey = getAdminKeyFromEmail(curEmail);
+      const curData = adminPresenceMap[curKey] || {};
+      myDutyMode = curData.duty || "On Duty";
+
+      if (btn) {
+        const isOnDuty = myDutyMode === "On Duty";
+        btn.textContent = isOnDuty ? "🟢 On Duty" : "⏸️ Break";
+        btn.className = `btn ${isOnDuty ? "btn-ok" : "btn-warn"} btn-xs`;
+      }
+
+      const nowMs = Date.now();
+      grid.innerHTML = ALLOWED_ADMIN_EMAILS.map(admEmail => {
+        const k = getAdminKeyFromEmail(admEmail);
+        const rec = adminPresenceMap[k] || {};
+        const lastSeen = Number(rec.lastSeen || 0);
+        const isOnline = Boolean(rec.online) && (nowMs - lastSeen < 120000);
+        const dutyLbl = rec.duty || "On Duty";
+        return `
+          <div class="duty-card">
+            <div class="duty-name">
+              <span class="status-dot ${isOnline ? "online" : "offline"}"></span>
+              <span>${esc(getAdminShortLabel(admEmail))}</span>
+            </div>
+            <div class="duty-sub">${isOnline ? "Online" : "Offline"} • <strong>${esc(dutyLbl)}</strong></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateMyPresence(online = true, dutyOverride = null) {
+      const u = auth.currentUser;
+      if (!u || !isAllowedAdmin(u)) return;
+      const k = getAdminKeyFromEmail(u.email);
+      const duty = dutyOverride || myDutyMode || "On Duty";
+      try {
+        await set(ref(db, `adminPresence/${k}`), {
+          email: u.email,
+          label: getAdminShortLabel(u.email),
+          online: Boolean(online),
+          duty,
+          lastSeen: Date.now()
+        });
+      } catch (_) {}
+    }
+
+    window.toggleMyDutyMode = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const nextDuty = myDutyMode === "On Duty" ? "Break" : "On Duty";
+      myDutyMode = nextDuty;
+      renderAdminDutyBar();
+      await updateMyPresence(true, nextDuty);
+      showToast(`Duty: ${nextDuty}`);
+    };
+
+    onValue(ref(db, "adminPresence"), snap => {
+      adminPresenceMap = snap.val() || {};
+      renderAdminDutyBar();
+    }, () => {});
+
+    setInterval(() => {
+      if (auth.currentUser && isAllowedAdmin(auth.currentUser)) {
+        updateMyPresence(true);
+      }
+      renderAdminDutyBar();
+    }, 30000);
+
+    window.addEventListener("beforeunload", () => {
+      if (auth.currentUser && isAllowedAdmin(auth.currentUser)) {
+        updateMyPresence(false);
+      }
+    });
+
+    /* Function #3: Claim Order (Order Lock) */
+    window.claimOrderLock = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const o = allOrders.find(x => x.orderId === orderId);
+      if (!o) return;
+      const myLabel = getCurrentAdminLabel();
+      const myEmail = String(auth.currentUser.email || "").trim().toLowerCase();
+      if (o.claimedByEmail && o.claimedByEmail !== myEmail) {
+        return showToast(`${t("claimedByPrefix")} ${o.claimedBy || o.claimedByEmail}`);
+      }
+      try {
+        await update(ref(db, `orders/${orderId}`), {
+          claimedBy: myLabel,
+          claimedByEmail: myEmail,
+          claimedAt: Date.now()
+        });
+        showToast(`${t("claimBtn")} • ${myLabel}`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.releaseOrderLock = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      try {
+        await update(ref(db, `orders/${orderId}`), {
+          claimedBy: "",
+          claimedByEmail: "",
+          claimedAt: 0
+        });
+        showToast(t("releaseClaimBtn"));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    /* Function #4: Admin Sticky Notice Board */
+    function renderAdminStickyNotes() {
+      const listEl = document.getElementById("adminStickyList");
+      const badge = document.getElementById("stickyCountBadge");
+      if (badge) badge.textContent = String(adminStickyNotesList.length);
+      if (!listEl) return;
+      if (!adminStickyNotesList.length) {
+        listEl.innerHTML = `<div class="muted">${lang === "my" ? "Admin မှတ်စု မရှိသေးပါ။" : "No admin sticky notes yet."}</div>`;
+        return;
+      }
+      listEl.innerHTML = adminStickyNotesList.map(n => `
+        <div class="sticky-note-item">
+          <div style="min-width:0;">
+            <div class="sticky-note-text">📌 ${esc(n.text || "")}</div>
+            <div class="sticky-note-meta">${esc(n.author || "Admin")} ${n.createdAt ? "• " + esc(fmtDateTime(n.createdAt)) : ""}</div>
+          </div>
+          <button type="button" class="btn btn-bad btn-xs" onclick="deleteAdminStickyNote('${escAttr(n.id)}')">✕</button>
+        </div>
+      `).join("");
+    }
+
+    window.addAdminStickyNote = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const inp = document.getElementById("stickyNoteInp");
+      const text = inp?.value.trim() || "";
+      if (!text) return showToast(t("emptyInputErr"));
+      try {
+        const nRef = push(ref(db, "adminNotices"));
+        await set(nRef, {
+          text,
+          author: getCurrentAdminLabel(),
+          authorEmail: auth.currentUser.email || "",
+          createdAt: Date.now()
+        });
+        inp.value = "";
+        showToast(t("noteSavedToast"));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    window.deleteAdminStickyNote = async function(id) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      try {
+        await remove(ref(db, `adminNotices/${id}`));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
+
+    onValue(ref(db, "adminNotices"), snap => {
+      const v = snap.val() || {};
+      adminStickyNotesList = Object.entries(v)
+        .map(([id, x]) => ({ id, ...(x || {}) }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderAdminStickyNotes();
+    }, () => {});
+
+    /* Function #5: Internal Note on Orders */
+    window.saveOrderInternalNote = async function(orderId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const inp = document.getElementById(`internalNoteInp-${orderId}`);
+      const internalNote = inp ? inp.value.trim() : "";
+      try {
+        await update(ref(db, `orders/${orderId}`), {
+          internalNote,
+          internalNoteBy: getCurrentAdminLabel(),
+          internalNoteAt: Date.now()
+        });
+        showToast(t("internalNoteSavedToast"));
+      } catch (e) {
+        showToast(e.message);
+      }
+    };
 
     function getOrderSlipSource(o) {
       if (!o || typeof o !== "object") return "";
@@ -1681,7 +2065,7 @@
     /* Saved Admin Notes Modal */
     window.openSavedNotesModal = function() {
       const box = document.getElementById("savedNotesModalBody");
-      const noted = allOrders.filter(o => String(o.adminNote || "").trim() !== "");
+      const noted = allOrders.filter(o => String(o.adminNote || "").trim() !== "" || String(o.internalNote || "").trim() !== "");
       if (box) {
         if (!noted.length) {
           box.innerHTML = `<div class="muted">${lang === "my" ? "သိမ်းဆည်းထားသော Admin Note မရှိသေးပါ။" : "No saved admin notes yet."}</div>`;
@@ -1692,7 +2076,8 @@
                 <strong>#${esc(o.orderId)} • ${esc(getCustomerName(o))}</strong>
                 <span class="badge ${isDoneOrder(o.status) ? "b-done" : isRejectOrder(o.status) ? "b-reject" : "b-pending"}">${isDoneOrder(o.status) ? "Done" : isRejectOrder(o.status) ? "Reject" : "Pending"}</span>
               </div>
-              <div style="color:var(--accent-2); font-weight:700; margin-top:3px;">📝 ${esc(o.adminNote)}</div>
+              ${o.adminNote ? `<div style="color:var(--accent-2); font-weight:700; margin-top:3px;">📝 ${esc(o.adminNote)}</div>` : ""}
+              ${o.internalNote ? `<div style="color:var(--warn); font-weight:700; margin-top:2px;">🔒 ${esc(o.internalNote)}</div>` : ""}
               <div class="muted">${esc(o.packageName || "")} • ${getOrderFinalAmount(o).toLocaleString()} MMK</div>
             </div>
           `).join("");
@@ -1749,7 +2134,8 @@
           serverId,
           finalPrice,
           totalPrice: finalPrice,
-          editedAt: Date.now()
+          editedAt: Date.now(),
+          handledBy: getCurrentAdminLabel()
         });
         closeModal("editOrderModal");
         editingOrderId = null;
@@ -1760,7 +2146,7 @@
     };
 
     function updateToolbarCounters() {
-      const notedCnt = allOrders.filter(o => String(o.adminNote || "").trim() !== "").length;
+      const notedCnt = allOrders.filter(o => String(o.adminNote || "").trim() !== "" || String(o.internalNote || "").trim() !== "").length;
       const unmatchedCnt = allOrders.filter(o => getOrderFinalAmount(o) > 0 && estimateOrderCost(o) <= 0).length;
       const nBtn = document.getElementById("notesToolBtn");
       const uBtn = document.getElementById("unmatchedToolBtn");
@@ -1802,6 +2188,7 @@
       try {
         await push(ref(db, `chats/${tid}`), {
           sender: "admin",
+          senderName: getCurrentAdminLabel(),
           text: `#${o.orderId}: ${tpl.msg}`,
           orderId: o.orderId,
           createdAt: Date.now()
@@ -2356,6 +2743,10 @@
       if (chatInp) chatInp.placeholder = t("chatPh");
       const searchInp = document.getElementById("orderSearchInp");
       if (searchInp) searchInp.placeholder = t("searchPh");
+      const stickyInp = document.getElementById("stickyNoteInp");
+      if (stickyInp) stickyInp.placeholder = t("internalNotePh");
+      renderAdminDutyBar();
+      renderAdminStickyNotes();
       renderSearchQuickMatches();
       renderOrdersView();
       recomputeProfitAndUsers();
@@ -2388,7 +2779,8 @@
       const e = document.getElementById("admEmail").value.trim();
       const p = document.getElementById("admPass").value;
       if (!e || !p) return;
-      if (e.toLowerCase() !== String(ALLOWED_ADMIN_EMAIL || "").trim().toLowerCase()) {
+      const allowedSet = new Set(ALLOWED_ADMIN_EMAILS.map(x => String(x || "").trim().toLowerCase()));
+      if (!allowedSet.has(e.toLowerCase())) {
         showToast(t("notAdminToast"));
         return;
       }
@@ -2401,7 +2793,10 @@
       } catch (err) { showToast(err.message); }
     };
 
-    window.adminLogout = async function() { await signOut(auth); };
+    window.adminLogout = async function() {
+      await updateMyPresence(false);
+      await signOut(auth);
+    };
 
     function markThreadAsRead(tid) {
       if (!tid) return;
@@ -2505,7 +2900,8 @@
       if (!q) return true;
       const hay = [
         o.orderId, getCustomerName(o), o.userEmail, o.packageName,
-        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod, o.adminNote,
+        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod,
+        o.adminNote, o.internalNote, o.claimedBy, o.handledBy,
         formatOrderDateTime(parseOrderTimestamp(o))
       ].map(x => String(x || "").toLowerCase()).join(" ");
       return hay.includes(q);
@@ -2828,6 +3224,7 @@
       });
 
       const custStatsMap = getCustomerStatsMap();
+      const curEmail = String(auth.currentUser?.email || "").trim().toLowerCase();
 
       const filtered = periodOrders.filter(o => {
         if (!o || !o.orderId) return false;
@@ -2878,6 +3275,14 @@
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
         const targetLabel = pendingConfirmAction?.type === "done" ? "Completed" : "Pending";
         const savedNote = String(o.adminNote || "").trim();
+        const internalNote = String(o.internalNote || "").trim();
+
+        /* Function #3 & #5 fields */
+        const claimedBy = String(o.claimedBy || "").trim();
+        const claimedByEmail = String(o.claimedByEmail || "").trim().toLowerCase();
+        const isClaimedByOther = Boolean(claimedByEmail && claimedByEmail !== curEmail);
+        const isClaimedByMe = Boolean(claimedByEmail && claimedByEmail === curEmail);
+        const handledBy = String(o.handledBy || "").trim();
 
         const refKey = String(o.slipRef || "").trim().toLowerCase();
         const isDupRef = Boolean(refKey && (refCounts.get(refKey) || 0) > 1);
@@ -2900,6 +3305,7 @@
             <div class="order-head">
               <strong>#${esc(o.orderId || "")}</strong>
               <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
+                ${claimedBy ? `<span class="claim-pill">🔒 ${esc(t("claimedByPrefix"))} ${esc(claimedBy)}</span>` : ""}
                 ${isLoss ? `<span class="badge b-reject">⚠️ LOSS</span>` : ""}
                 ${ageInfo.expired ? `<span class="badge b-reject">⏰ EXPIRED</span>` : ""}
                 ${isDupRef ? `<span class="badge b-reject">! DUP REF</span>` : ""}
@@ -2914,13 +3320,22 @@
               <span>${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: <strong>${esc(o.slipRef)}</strong>` : ""}</span>
             </div>
 
+            ${handledBy ? `<div class="handled-tag">✅ ${esc(t("handledByPrefix"))} ${esc(handledBy)}</div>` : ""}
+
             <div class="order-user-line">
               <span>${esc(custName)}${esc(histText)}${isTargetedUser ? ` <span class="badge b-done">PROMO</span>` : ""}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
-              ${o.userUid ? (
-                isBanned
-                  ? `<button type="button" class="btn btn-ok btn-xs" onclick="unbanUser('${escAttr(o.userUid)}')">${esc(t("unbanBtn"))}</button>`
-                  : `<button type="button" class="btn btn-bad btn-xs" onclick="openBanModal('${escAttr(o.userUid)}', '${escAttr(custName)}', '${escAttr(o.userEmail || "")}')">${esc(t("banBtn"))}</button>`
-              ) : ""}
+              <div style="display:flex; gap:4px; align-items:center;">
+                ${isPending ? (
+                  isClaimedByMe
+                    ? `<button type="button" class="btn btn-sec btn-xs" onclick="releaseOrderLock('${escAttr(o.orderId)}')">${esc(t("releaseClaimBtn"))}</button>`
+                    : `<button type="button" class="btn btn-primary btn-xs" ${isClaimedByOther ? "disabled style='opacity:0.55;'" : ""} onclick="claimOrderLock('${escAttr(o.orderId)}')">${esc(t("claimBtn"))}</button>`
+                ) : ""}
+                ${o.userUid ? (
+                  isBanned
+                    ? `<button type="button" class="btn btn-ok btn-xs" onclick="unbanUser('${escAttr(o.userUid)}')">${esc(t("unbanBtn"))}</button>`
+                    : `<button type="button" class="btn btn-bad btn-xs" onclick="openBanModal('${escAttr(o.userUid)}', '${escAttr(custName)}', '${escAttr(o.userEmail || "")}')">${esc(t("banBtn"))}</button>`
+                ) : ""}
+              </div>
             </div>
 
             <div class="order-pkg-line">${esc(o.packageName || "")} — <span style="color:var(--ok);">${esc(amtText)}</span>${discTag}</div>
@@ -2939,10 +3354,16 @@
               ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
 
               ${savedNote ? `<div class="saved-note-pill">📝 ${esc(savedNote)}</div>` : ""}
+              ${internalNote ? `<div class="internal-note-pill">🔒 ${esc(t("internalNoteLbl"))}: ${esc(internalNote)}${o.internalNoteBy ? ` (${esc(o.internalNoteBy)})` : ""}</div>` : ""}
 
               <div class="note-save-row">
                 <input id="orderNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5.5px 8px; font-size:10.5px; flex:1;" placeholder="${lang === "my" ? "မှတ်စု အသစ်ရေးရန်..." : "Add/update note..."}" value="${escAttr(savedNote)}" />
                 <button type="button" class="btn btn-sec btn-xs" onclick="saveOrderNote('${escAttr(o.orderId)}')">${lang === "my" ? "မှတ်မည်" : "Save"}</button>
+              </div>
+
+              <div class="note-save-row">
+                <input id="internalNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5.5px 8px; font-size:10.5px; flex:1;" placeholder="${escAttr(t("internalNotePh"))}" value="${escAttr(internalNote)}" />
+                <button type="button" class="btn btn-warn btn-xs" onclick="saveOrderInternalNote('${escAttr(o.orderId)}')">🔒 ${lang === "my" ? "တွဲဖက်မှတ်စု" : "Internal"}</button>
               </div>
 
               <div class="detail-actions">
@@ -3014,20 +3435,36 @@
 
     async function markOrderDone(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const actor = getCurrentAdminLabel();
       try {
-        await update(ref(db, `orders/${orderId}`), { status: "Done", rejectReason: "", doneAt: Date.now() });
+        await update(ref(db, `orders/${orderId}`), {
+          status: "Done",
+          rejectReason: "",
+          doneAt: Date.now(),
+          handledBy: actor,
+          claimedBy: "",
+          claimedByEmail: "",
+          claimedAt: 0
+        });
         openRejectOrderId = null;
         orderFilter = "done";
         document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "done"));
         renderOrdersView();
-        pushNotification(`${t("doneDoneToast")} (#${orderId})`);
+        pushNotification(`${t("doneDoneToast")} (#${orderId} • ${actor})`);
       } catch (e) { showToast(e.message); }
     }
 
     async function markOrderPending(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const actor = getCurrentAdminLabel();
       try {
-        await update(ref(db, `orders/${orderId}`), { status: "Pending", rejectReason: "", doneAt: 0, refundedAt: Date.now() });
+        await update(ref(db, `orders/${orderId}`), {
+          status: "Pending",
+          rejectReason: "",
+          doneAt: 0,
+          refundedAt: Date.now(),
+          handledBy: actor
+        });
         openRejectOrderId = null;
         orderFilter = "pending";
         document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "pending"));
@@ -3052,8 +3489,18 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById(`rejectInput-${orderId}`);
       const reason = inp?.value.trim() || (lang === "my" ? "အချက်အလက် မကိုက်ညီပါ။" : "Order details could not be verified.");
+      const actor = getCurrentAdminLabel();
       try {
-        await update(ref(db, `orders/${orderId}`), { status: "Reject", rejectReason: reason, doneAt: 0, rejectedAt: Date.now() });
+        await update(ref(db, `orders/${orderId}`), {
+          status: "Reject",
+          rejectReason: reason,
+          doneAt: 0,
+          rejectedAt: Date.now(),
+          handledBy: actor,
+          claimedBy: "",
+          claimedByEmail: "",
+          claimedAt: 0
+        });
         openRejectOrderId = null;
         orderFilter = "reject";
         document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
@@ -3445,7 +3892,7 @@
       const msgs = Object.values(threadData || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
       box.innerHTML = msgs.map(m => {
         const isAdm = m.sender === "admin";
-        const senderLbl = isAdm ? "Admin" : (m.senderName || m.userEmail || resolveThreadCustomerName(activeThread, threadData));
+        const senderLbl = isAdm ? (m.senderName || "Admin") : (m.senderName || m.userEmail || resolveThreadCustomerName(activeThread, threadData));
         const ts = parseOrderTimestamp(m);
         const tm = ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         return `
@@ -3481,7 +3928,7 @@
       const text = inp?.value.trim() || "";
       if (!text) return;
       inp.value = "";
-      await push(ref(db, `chats/${activeThread}`), { sender: "admin", text, createdAt: Date.now() });
+      await push(ref(db, `chats/${activeThread}`), { sender: "admin", senderName: getCurrentAdminLabel(), text, createdAt: Date.now() });
       markThreadAsRead(activeThread);
       recalculateChatUnreadTotals(false);
     };
@@ -3507,11 +3954,13 @@
       document.getElementById("loginCard").style.display = authed ? "none" : "block";
       document.getElementById("adminContent").style.display = authed ? "block" : "none";
       const info = document.getElementById("admSessionInfo");
-      if (info) info.textContent = authed ? (u.email || u.uid) : "";
+      if (info) info.textContent = authed ? `${getAdminShortLabel(u.email)} (${u.email || u.uid})` : "";
       if (authed) {
+        updateMyPresence(true);
         loadSheetCosts();
         selectThread(activeThread);
       }
+      renderAdminDutyBar();
     });
 
     document.documentElement.setAttribute("data-theme", theme);
