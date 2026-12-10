@@ -82,7 +82,7 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .wrap { max-width: 520px; margin: 0 auto; padding: 11px 13px; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 10px 12px; }
 
     .topbar {
       position: sticky;
@@ -90,9 +90,9 @@
       z-index: 40;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 9px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -133,10 +133,9 @@
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
-      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.16s ease;
     }
-    .pill-btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
-    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:hover { border-color: var(--accent-2); }
 
     .session-bar {
       display: flex;
@@ -146,16 +145,16 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 7px 11px;
-      margin-bottom: 9px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
     }
 
     .admin-duty-bar {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 9px 11px;
-      margin-bottom: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
       box-shadow: var(--shadow);
     }
     .duty-header {
@@ -163,8 +162,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 7px;
-      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
     .duty-grid {
       display: grid;
@@ -175,11 +173,11 @@
       background: var(--bg-card-2);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 7px 9px;
+      padding: 7px 8px;
       min-width: 0;
     }
     .duty-name {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -189,14 +187,14 @@
       text-overflow: ellipsis;
     }
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       display: inline-block;
       flex-shrink: 0;
     }
-    .status-dot.online { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-    .status-dot.offline { background: var(--text-muted); opacity: 0.55; }
+    .status-dot.online { background: var(--ok); box-shadow: 0 0 7px var(--ok); }
+    .status-dot.offline { background: var(--text-muted); opacity: 0.5; }
     .duty-sub {
       font-size: 9.5px;
       color: var(--text-muted);
@@ -205,59 +203,50 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .workload-line {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--accent-2);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     .sticky-board {
       background: var(--bg-card);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 9px 11px;
-      margin-bottom: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
       box-shadow: var(--shadow);
     }
     .sticky-note-item {
       background: var(--bg-card-2);
       border-left: 3px solid var(--accent-2);
-      border-radius: 9px;
-      padding: 6px 9px;
-      margin-top: 6px;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-top: 5px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 7px;
-    }
-    .sticky-note-text {
-      font-size: 10.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-    .sticky-note-meta {
-      font-size: 9px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .sticky-add-row {
-      display: flex;
       gap: 6px;
-      margin-top: 7px;
     }
+    .sticky-note-text { font-size: 10.5px; font-weight: 600; line-height: 1.38; word-break: break-word; }
+    .sticky-note-meta { font-size: 9px; color: var(--text-muted); margin-top: 1px; }
+    .sticky-add-row { display: flex; gap: 6px; margin-top: 6px; }
 
     .claim-pill {
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       background: var(--accent-soft);
       color: var(--accent-2);
       border: 1px solid rgba(34, 211, 238, 0.35);
       white-space: nowrap;
     }
-    .handled-tag {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--ok);
-      margin-top: 3px;
-    }
+    .handled-tag { font-size: 9.5px; font-weight: 700; color: var(--ok); margin-top: 3px; }
     .internal-note-pill {
       margin-top: 5px;
       padding: 5px 8px;
@@ -270,29 +259,24 @@
       word-break: break-word;
     }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
     .kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px 10px;
+      border-radius: 13px;
+      padding: 8px 9px;
       box-shadow: var(--shadow);
       min-width: 0;
-      transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    .kpi-card:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-
     .kpi-lbl {
-      font-size: 10px;
-      line-height: 1.35;
+      font-size: 9.5px;
       color: var(--text-muted);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .kpi-val { font-size: 12px; line-height: 1.35; font-weight: 800; margin-top: 3px; word-break: break-word; }
+    .kpi-val { font-size: 11.5px; font-weight: 800; margin-top: 2px; word-break: break-word; }
 
     .alert-banner {
       display: none;
@@ -301,11 +285,10 @@
       gap: 8px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-2);
-      border-radius: 12px;
-      padding: 8px 11px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      line-height: 1.45;
+      border-radius: 11px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 10.5px;
       font-weight: 600;
     }
     .alert-banner.show { display: flex; }
@@ -313,36 +296,34 @@
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      margin-bottom: 11px;
+      gap: 4px;
+      margin-bottom: 9px;
       background: var(--bg-card);
       padding: 4px;
-      border-radius: 14px;
+      border-radius: 13px;
       border: 1px solid var(--border);
     }
 
     .tab {
       position: relative;
-      padding: 7px 4px;
-      border-radius: 10px;
+      padding: 6.5px 4px;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
       font-size: 10px;
-      line-height: 1.3;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.16s ease;
     }
     .tab:hover { color: var(--text-main); background: var(--bg-card-2); }
     .tab.active {
       background: linear-gradient(135deg, var(--accent), #4f46e5);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
     }
 
     .dot-badge {
@@ -364,21 +345,20 @@
     .dot-badge.show { display: inline-flex; }
 
     .panel { display: none; }
-    .panel.active { display: block; animation: smoothFade 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .panel.active { display: block; animation: smoothFade 0.18s ease; }
 
     @keyframes smoothFade {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 13px;
-      margin-bottom: 11px;
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
       box-shadow: var(--shadow);
-      transition: border-color 0.18s ease;
     }
 
     .card-head-flex {
@@ -386,87 +366,75 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
-    .card-title { font-size: 12.5px; line-height: 1.4; font-weight: 800; margin: 0; letter-spacing: 0.1px; }
-    .muted { color: var(--text-muted); font-size: 10.5px; line-height: 1.48; }
+    .card-title { font-size: 12px; font-weight: 800; margin: 0; }
+    .muted { color: var(--text-muted); font-size: 10px; line-height: 1.45; }
 
-    .toolbar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    /* Clean Top Action Strip inside Orders */
+    .top-action-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .top-action-strip::-webkit-scrollbar { display: none; }
 
-    .compare-strip {
+    .compact-summary {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 9px;
-      font-size: 10.5px;
-      line-height: 1.52;
+      border-radius: 11px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      line-height: 1.48;
     }
 
-    .synced-item {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
+    .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+    .sub-filter-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 3px;
       margin-bottom: 7px;
-      transition: border-color 0.15s ease;
+      scrollbar-width: none;
     }
-    .synced-item:hover { border-color: var(--border-strong); }
-    .synced-item:last-child { margin-bottom: 0; }
-    .synced-title { font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--text-main); word-break: break-word; }
-    .synced-sub { font-size: 10px; line-height: 1.4; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
-    .synced-thumb {
-      width: 100%;
-      max-height: 110px;
-      object-fit: cover;
-      border-radius: 9px;
-      margin-top: 6px;
-      display: block;
-      background: var(--bg-card);
-    }
+    .sub-filter-strip::-webkit-scrollbar { display: none; }
 
-    .guide-list { margin: 4px 0 0 0; padding-left: 15px; color: var(--text-muted); font-size: 10.5px; line-height: 1.55; }
-    .guide-list li { margin-bottom: 4px; }
-
-    .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 7px; }
-    .period-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
-    .quick-flt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
-    .search-box-wrap { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .search-box-wrap { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
 
     .flt-btn {
-      padding: 7px 6px;
-      border-radius: 10px;
+      padding: 6.5px 7px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-muted);
-      font-size: 10.5px;
-      line-height: 1.3;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
     .flt-btn:hover { color: var(--text-main); background: var(--bg-card-hover); }
     .flt-btn.active {
       background: var(--accent-2);
       color: #04101f;
       border-color: var(--accent-2);
-      box-shadow: 0 3px 10px rgba(34, 211, 238, 0.25);
     }
 
     .search-results-box {
       display: none;
       margin-bottom: 8px;
       padding: 7px;
-      border-radius: 11px;
+      border-radius: 10px;
       background: var(--bg-card-2);
       border: 1px solid var(--accent-2);
-      max-height: 190px;
+      max-height: 180px;
       overflow-y: auto;
     }
     .search-results-box.show { display: block; }
@@ -477,24 +445,23 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       margin-bottom: 5px;
-      font-size: 10.5px;
-      line-height: 1.4;
+      font-size: 10px;
+      line-height: 1.38;
       cursor: pointer;
     }
     .search-hit-item:last-child { margin-bottom: 0; }
 
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 9px; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .mode-btn {
-      padding: 7.5px 8px;
-      border-radius: 10px;
+      padding: 7px 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-muted);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.16s ease;
     }
     .mode-btn.active {
       background: linear-gradient(135deg, var(--accent), #4f46e5);
@@ -505,12 +472,10 @@
     .order-card {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 11px;
-      margin-bottom: 8px;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      border-radius: 13px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
     }
-    .order-card:hover { border-color: var(--border-strong); }
     .order-card.loss-card { border-color: rgba(251, 113, 133, 0.55); }
     .order-card:last-child { margin-bottom: 0; }
 
@@ -519,18 +484,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      padding-bottom: 6px;
+      padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 11px;
     }
     .order-meta-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 4px;
       flex-wrap: wrap;
     }
     .order-user-line {
@@ -538,40 +503,47 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--accent-2);
       margin-top: 4px;
       flex-wrap: wrap;
     }
-    .order-pkg-line { font-size: 11px; font-weight: 700; margin-top: 4px; }
+    .order-pkg-line { font-size: 10.5px; font-weight: 700; margin-top: 4px; }
 
     .detail-box {
-      margin-top: 7px;
-      padding: 8px 9px;
-      border-radius: 10px;
+      margin-top: 6px;
+      padding: 7px 8px;
+      border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 10.5px;
-      line-height: 1.45;
+      font-size: 10px;
+      line-height: 1.42;
     }
     .detail-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 5px;
-      padding: 1.5px 0;
+      gap: 4px;
     }
+
+    .more-drawer {
+      display: none;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .more-drawer.show { display: block; }
 
     .saved-note-pill {
       margin-top: 5px;
-      padding: 5px 8px;
+      padding: 4px 7px;
       border-radius: 7px;
       background: var(--accent-2-soft);
       border: 1px solid rgba(34, 211, 238, 0.28);
       color: var(--accent-2);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       word-break: break-word;
     }
@@ -580,17 +552,15 @@
       display: flex;
       gap: 5px;
       align-items: center;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
+      margin-top: 5px;
     }
 
     .detail-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-      padding-top: 6px;
+      gap: 4px;
+      margin-top: 6px;
+      padding-top: 5px;
       border-top: 1px dashed var(--border);
     }
 
@@ -598,17 +568,15 @@
       display: none;
       flex-wrap: wrap;
       gap: 4px;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
+      margin-top: 5px;
     }
     .quick-reply-drawer.show { display: flex; }
 
     .confirm-action-box {
       display: none;
-      margin-top: 7px;
-      padding: 8px;
-      border-radius: 10px;
+      margin-top: 6px;
+      padding: 7px;
+      border-radius: 9px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-2);
     }
@@ -616,71 +584,92 @@
 
     .reject-box {
       display: none;
-      margin-top: 7px;
-      padding: 8px;
-      border-radius: 10px;
+      margin-top: 6px;
+      padding: 7px;
+      border-radius: 9px;
       background: var(--bad-soft);
       border: 1px solid rgba(251, 113, 133, 0.45);
     }
     .reject-box.show { display: block; }
 
-    .quick-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .quick-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
 
     .disc-preview-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 11px;
-      border-radius: 12px;
+      padding: 8px 10px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
       border: 1px solid var(--border-strong);
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
-    .disc-preview-main { font-size: 11.5px; font-weight: 800; color: var(--text-main); }
-    .disc-preview-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+    .disc-preview-main { font-size: 11px; font-weight: 800; color: var(--text-main); }
+    .disc-preview-sub { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; }
 
     .top-buyer-card {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-      font-size: 10.5px;
+      border-radius: 11px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+      font-size: 10px;
     }
 
-    .badge { padding: 2.5px 7px; border-radius: 999px; font-size: 9.5px; line-height: 1.25; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .synced-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 9px;
+      margin-bottom: 6px;
+    }
+    .synced-item:last-child { margin-bottom: 0; }
+    .synced-title { font-size: 10.5px; font-weight: 700; line-height: 1.38; word-break: break-word; }
+    .synced-sub { font-size: 9.5px; line-height: 1.38; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+    .synced-thumb {
+      width: 100%;
+      max-height: 105px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 5px;
+      display: block;
+      background: var(--bg-card);
+    }
+
+    .guide-list { margin: 4px 0 0 0; padding-left: 15px; color: var(--text-muted); font-size: 10px; line-height: 1.5; }
+    .guide-list li { margin-bottom: 3px; }
+
+    .badge { padding: 2px 6.5px; border-radius: 999px; font-size: 9px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
     .b-pending { background: var(--warn-soft); color: var(--warn); }
     .b-done { background: var(--ok-soft); color: var(--ok); }
     .b-reject { background: var(--bad-soft); color: var(--bad); }
 
-    .field { margin-bottom: 8px; }
-    .label { display: block; font-size: 10.5px; line-height: 1.4; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+    .field { margin-bottom: 7px; }
+    .label { display: block; font-size: 10px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
     .ctrl {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 11px;
+      padding: 7.5px 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-main);
-      font-size: 11.5px;
-      line-height: 1.45;
+      font-size: 11px;
+      line-height: 1.4;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.16s ease, background 0.16s ease;
     }
     .ctrl:focus { border-color: var(--accent-2); background: var(--bg-card-hover); }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
-    .stock-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 6px; margin-bottom: 7px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+    .stock-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 6px; margin-bottom: 6px; }
 
     .btn {
       border: none;
-      border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 11px;
-      line-height: 1.3;
+      border-radius: 10px;
+      padding: 7.5px 9px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -691,38 +680,37 @@
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.15s ease;
     }
-    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; }
     .btn-ok { background: var(--ok); color: #fff; }
     .btn-warn { background: var(--warn); color: #090d16; }
     .btn-bad { background: var(--bad); color: #090d16; }
     .btn-sec { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-xs { padding: 4px 7.5px; font-size: 9.5px; border-radius: 8px; }
-    .btn-sm { padding: 6.5px 9.5px; font-size: 10.5px; border-radius: 10px; }
+    .btn-xs { padding: 4px 7px; font-size: 9px; border-radius: 7px; }
+    .btn-sm { padding: 6px 8.5px; font-size: 10px; border-radius: 9px; }
     .btn-block { width: 100%; }
 
     .chat-box {
-      height: 210px;
+      height: 200px;
       overflow-y: auto;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px;
-      margin-bottom: 8px;
+      border-radius: 11px;
+      padding: 8px;
+      margin-bottom: 7px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
-    .msg { max-width: 82%; padding: 7px 10px; border-radius: 11px; font-size: 11px; line-height: 1.45; word-break: break-word; }
+    .msg { max-width: 82%; padding: 6.5px 9px; border-radius: 10px; font-size: 10.5px; line-height: 1.42; word-break: break-word; }
     .msg.admin { align-self: flex-end; background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; }
     .msg.customer { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border); }
-    .msg-meta { font-size: 9px; opacity: 0.72; margin-top: 2px; }
+    .msg-meta { font-size: 8.5px; opacity: 0.72; margin-top: 2px; }
 
-    .chat-send-row { display: flex; gap: 7px; align-items: center; }
-    .chat-send-btn { min-width: 74px; height: 37px; flex-shrink: 0; }
+    .chat-send-row { display: flex; gap: 6px; align-items: center; }
+    .chat-send-btn { min-width: 68px; height: 35px; flex-shrink: 0; }
 
     .modal-backdrop {
       position: fixed;
@@ -741,8 +729,8 @@
       max-width: 430px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 13px;
+      border-radius: 15px;
+      padding: 12px;
       max-height: 86vh;
       overflow-y: auto;
       box-shadow: var(--shadow);
@@ -759,16 +747,15 @@
 
     .toast {
       position: fixed;
-      top: 56px;
+      top: 54px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--accent-2);
-      padding: 8px 14px;
-      border-radius: 11px;
-      font-size: 11px;
-      line-height: 1.4;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       z-index: 120;
       display: none;
@@ -793,7 +780,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- 1. Saved Admin Notes Modal -->
+  <!-- Modals -->
   <div id="notesModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head-flex" style="margin-bottom:8px;">
@@ -804,7 +791,6 @@
     </div>
   </div>
 
-  <!-- 2. Unmatched Cost Alert Modal -->
   <div id="unmatchedCostModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head-flex" style="margin-bottom:8px;">
@@ -816,7 +802,6 @@
     </div>
   </div>
 
-  <!-- 3. Quick Order Edit Modal -->
   <div id="editOrderModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head-flex" style="margin-bottom:8px;">
@@ -849,7 +834,6 @@
     </div>
   </div>
 
-  <!-- Ban User Modal -->
   <div id="banModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head-flex" style="margin-bottom:8px;">
@@ -869,7 +853,6 @@
     </div>
   </div>
 
-  <!-- Slip Zoom Modal -->
   <div id="slipModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head-flex" style="margin-bottom:8px;">
@@ -903,10 +886,10 @@
         <button type="button" class="btn btn-sec btn-xs" onclick="adminLogout()" data-t="logoutBtn">Sign Out</button>
       </div>
 
-      <!-- Online & On-Duty Status Bar -->
+      <!-- Admin Team Status + Workload Counter -->
       <div id="adminDutyBar" class="admin-duty-bar">
         <div class="duty-header">
-          <span class="card-title" style="font-size:11.5px;" data-t="dutyBarTitle">Admin Team Status (2 Admins)</span>
+          <span class="card-title" style="font-size:11px;" data-t="dutyBarTitle">Admin Team &amp; Workload</span>
           <button type="button" id="myDutyToggleBtn" class="btn btn-ok btn-xs" onclick="toggleMyDutyMode()">On Duty</button>
         </div>
         <div id="adminDutyGrid" class="duty-grid"></div>
@@ -914,13 +897,13 @@
 
       <!-- Admin Sticky Notice Board -->
       <div id="adminStickyBoard" class="sticky-board">
-        <div class="card-head-flex" style="margin-bottom:4px;">
-          <span class="card-title" style="font-size:11.5px;" data-t="stickyBoardTitle">Admin Sticky Notice Board</span>
+        <div class="card-head-flex" style="margin-bottom:3px;">
+          <span class="card-title" style="font-size:11px;" data-t="stickyBoardTitle">Admin Sticky Notice Board</span>
           <span id="stickyCountBadge" class="badge b-pending">0</span>
         </div>
         <div id="adminStickyList"></div>
         <div class="sticky-add-row">
-          <input id="stickyNoteInp" type="text" class="ctrl" style="padding:6px 8px; font-size:10.5px; flex:1;" placeholder="Write a notice for co-admin..." />
+          <input id="stickyNoteInp" type="text" class="ctrl" style="padding:5.5px 8px; font-size:10px; flex:1;" placeholder="Note for co-admin..." />
           <button type="button" class="btn btn-primary btn-xs" onclick="addAdminStickyNote()" data-t="stickyAddBtn">Post</button>
         </div>
       </div>
@@ -931,7 +914,7 @@
         <button type="button" class="btn btn-primary btn-xs" onclick="dismissNotiBanner()">OK</button>
       </div>
 
-      <!-- KPIs: Profit First, Cost Second, Users Third -->
+      <!-- KPIs -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-lbl" data-t="profitLbl">Net Profit</div>
@@ -965,36 +948,31 @@
       <!-- 1. ORDERS TAB -->
       <section id="panel-orders" class="panel active">
         <div class="card">
-          <div class="card-head-flex" style="margin-bottom:7px;">
-            <div class="card-title" data-t="ordersHeading">Order Management</div>
-            <div style="display:flex; gap:5px;">
-              <button type="button" id="notesToolBtn" class="btn btn-sec btn-xs" onclick="openSavedNotesModal()">📝 Notes (0)</button>
-              <button type="button" id="unmatchedToolBtn" class="btn btn-sec btn-xs" onclick="openUnmatchedCostModal()">⚠️ Cost (0)</button>
-            </div>
+          <!-- Clean Top Action Bar -->
+          <div class="top-action-strip">
+            <button type="button" class="btn btn-sec btn-xs" onclick="loadSheetCosts(true)" data-t="syncSheetBtn">Sync Sheet</button>
+            <button type="button" class="btn btn-sec btn-xs" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset Cycle</button>
+            <button type="button" class="btn btn-ok btn-xs" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Export Slip</button>
+            <button type="button" id="notesToolBtn" class="btn btn-sec btn-xs" onclick="openSavedNotesModal()">📝 Notes (0)</button>
+            <button type="button" id="unmatchedToolBtn" class="btn btn-sec btn-xs" onclick="openUnmatchedCostModal()">⚠️ Cost (0)</button>
           </div>
 
-          <div class="toolbar-grid">
-            <button type="button" class="btn btn-sec btn-sm" onclick="loadSheetCosts(true)" data-t="syncSheetBtn">Sync Sheet</button>
-            <button type="button" class="btn btn-sec btn-sm" onclick="resetAccountingToZero()" data-t="resetZeroBtn">Reset Cycle</button>
-            <button type="button" class="btn btn-ok btn-sm" onclick="exportDailySalesSlip(true)" data-t="exportDailyBtn">Export Slip</button>
+          <div class="compact-summary">
+            <div id="dailySalesSummary" style="font-weight:700;"></div>
+            <div id="todayVsYesterdayBox" style="margin-top:3px; color:var(--text-muted);"></div>
           </div>
 
-          <div id="dailySalesSummary" class="muted" style="margin-bottom:6px;"></div>
-          <div id="todayVsYesterdayBox" class="compare-strip"></div>
-
-          <!-- Status Filter + Period + Speed Filters -->
+          <!-- Status Tabs -->
           <div class="filter-row">
             <button type="button" id="fltBtnPending" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')">Pending (0)</button>
             <button type="button" id="fltBtnReject" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')">Rejected (0)</button>
             <button type="button" id="fltBtnDone" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')">Completed (0)</button>
           </div>
 
-          <div class="period-row">
+          <!-- Single-row Quick Filter Strip -->
+          <div class="sub-filter-strip">
             <button type="button" id="perAllBtn" class="flt-btn active" onclick="setPeriodFilter('all')" data-t="perAll">All Time</button>
             <button type="button" id="perTodayBtn" class="flt-btn" onclick="setPeriodFilter('today')" data-t="perToday">Today Only</button>
-          </div>
-
-          <div class="quick-flt-row">
             <button type="button" id="fltMineBtn" class="flt-btn" onclick="toggleMineFilter()" data-t="fltMine">My Claimed</button>
             <button type="button" id="fltLossBtn" class="flt-btn" onclick="toggleLossFilter()" data-t="fltLoss">⚠️ Loss Only</button>
           </div>
@@ -1012,7 +990,6 @@
           </div>
 
           <div id="searchQuickResults" class="search-results-box"></div>
-
           <div id="ordersList"></div>
         </div>
       </section>
@@ -1330,14 +1307,13 @@
         tabInbox: "Inbox & Banner",
         tabGiveaway: "Giveaway",
         tabChat: "Support",
-        ordersHeading: "မှာယူမှု စီမံခန့်ခွဲမှု",
-        syncSheetBtn: "Sheet ညှိမည်",
+        syncSheetBtn: "Sync Sheet",
         resetZeroBtn: "စာရင်းပြန်စရန်",
-        exportDailyBtn: "နေ့စဉ် Slip ထုတ်ရန်",
+        exportDailyBtn: "နေ့စဉ် Slip",
         perAll: "အားလုံး",
-        perToday: "ယနေ့ Order များ",
-        fltMine: "ငါယူထားသော Order",
-        fltLoss: "⚠️ အရှုံးပြ Order များ",
+        perToday: "ယနေ့",
+        fltMine: "ငါယူထားသော",
+        fltLoss: "⚠️ အရှုံးပြ",
         searchPh: "Order ID, Player ID, နာမည် သို့မဟုတ် Ref ရှာရန်...",
         fltPending: "Pending",
         fltReject: "Rejected",
@@ -1407,15 +1383,15 @@
         banReasonLbl: "Ban လုပ်ရသည့် အကြောင်းပြချက်",
         confirmBanBtn: "Ban အတည်ပြုမည်",
         slipPreviewTitle: "KBZPay / WavePay Slip စစ်ဆေးရန်",
-        viewSlipBtn: "Slip စစ်မည်",
+        viewSlipBtn: "Slip",
         quickReplySentToast: "Quick Reply ကို Customer Chat ထဲ ပို့ပြီးပါပြီ။",
         userBannedToast: "Customer account ကို Ban လုပ်ပြီးပါပြီ။",
         userUnbannedToast: "Customer account ၏ Ban ကို ပြန်လည်ဖြေလျှော့ပြီးပါပြီ။",
-        noUidBanErr: "ဤ Account အတွက် UID မတွေ့ရှိပါ (Guest သို့မဟုတ် UID မပါပါ)။",
+        noUidBanErr: "ဤ Account အတွက် UID မတွေ့ရှိပါ။",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All",
-        claimCopyAllBtn: "⚡ Claim & Copy All",
+        claimCopyAllBtn: "⚡ Claim & Copy",
         copiedToast: "Clipboard သို့ ကူးယူပြီးပါပြီ။",
         notAdminToast: "ဤ Account သည် Admin ဝင်ရောက်ခွင့် မရှိပါ (Admin ၂ ယောက်သာ ခွင့်ပြုထားသည်)။",
         confirmDelOrder: "ဤ Order ကို အပြီးဖျက်ရန် သေချာပါသလား?",
@@ -1440,7 +1416,7 @@
         tickerDeleted: "Top Header ပြေးစာကို ဖယ်ရှားပြီးပါပြီ။",
         bannerPublished: "Storefront Banner ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။",
         bannerDeleted: "Storefront Banner ကို ဖယ်ရှားပြီးပါပြီ။",
-        inboxPublished: "Inbox ကြေညာချက်ကို ပို့ပေးပြီးပါပြီ။ နောက်ထပ် post ထပ်မံတင်နိုင်ပါသည်။",
+        inboxPublished: "Inbox ကြေညာချက်ကို ပို့ပေးပြီးပါပြီ။",
         inboxDeleted: "Inbox ကြေညာချက်ကို ဖယ်ရှားပြီးပါပြီ။",
         popupPublished: "Promotional Popup ကို အောင်မြင်စွာ ဖွင့်လှစ်ပြီးပါပြီ။",
         popupDeleted: "Promotional Popup ကို ဖယ်ရှားပြီးပါပြီ။",
@@ -1450,15 +1426,15 @@
         giveawayDeleted: "Giveaway Campaign ကို ဖယ်ရှားပြီးပါပြီ။",
         noteSavedToast: "Order မှတ်စုကို သိမ်းဆည်းပြီးပါပြီ။",
         emptyInputErr: "လိုအပ်သော အချက်အလက်ကို ဖြည့်သွင်းပါ။",
-        dutyBarTitle: "Admin အဖွဲ့ အခြေအနေ (Admin ၂ ယောက်)",
-        stickyBoardTitle: "Admin အချင်းချင်း မှတ်စုဘုတ် (Sticky Notice)",
+        dutyBarTitle: "Admin အဖွဲ့ နှင့် ယနေ့ Workload",
+        stickyBoardTitle: "Admin မှတ်စုဘုတ်",
         stickyAddBtn: "တင်မည်",
         claimedByPrefix: "ယူထားသူ:",
-        claimBtn: "Claim Order",
+        claimBtn: "Claim",
         releaseClaimBtn: "လွှတ်မည်",
         handledByPrefix: "ဆောင်ရွက်သူ:",
-        internalNoteLbl: "Internal Note (Admin အတွင်းရေး)",
-        internalNotePh: "တွဲဖက် Admin အတွက် မှတ်စု ရေးရန်...",
+        internalNoteLbl: "Internal Note",
+        internalNotePh: "တွဲဖက် Admin မှတ်စု...",
         internalNoteSavedToast: "Internal Note ကို သိမ်းဆည်းပြီးပါပြီ။"
       },
       en: {
@@ -1474,12 +1450,11 @@
         tabInbox: "Inbox & Banner",
         tabGiveaway: "Giveaway",
         tabChat: "Support",
-        ordersHeading: "Order Management",
         syncSheetBtn: "Sync Sheet",
         resetZeroBtn: "Reset Cycle",
         exportDailyBtn: "Export Slip",
         perAll: "All Time",
-        perToday: "Today Only",
+        perToday: "Today",
         fltMine: "My Claimed",
         fltLoss: "⚠️ Loss Only",
         searchPh: "Search order ID, player ID, name, or ref...",
@@ -1551,15 +1526,15 @@
         banReasonLbl: "Ban Reason",
         confirmBanBtn: "Confirm Ban",
         slipPreviewTitle: "KBZPay / WavePay Slip Preview",
-        viewSlipBtn: "View Slip",
+        viewSlipBtn: "Slip",
         quickReplySentToast: "Quick reply sent to customer chat.",
         userBannedToast: "Customer account has been banned.",
         userUnbannedToast: "Customer ban has been lifted.",
-        noUidBanErr: "No UID found for this user (guest or unlinked account).",
+        noUidBanErr: "No UID found for this user.",
         copyIdBtn: "Copy ID",
         copySrvBtn: "Copy Server",
         copyAllBtn: "Copy All",
-        claimCopyAllBtn: "⚡ Claim & Copy All",
+        claimCopyAllBtn: "⚡ Claim & Copy",
         copiedToast: "Copied to clipboard.",
         notAdminToast: "This account is not authorized for Admin access (2 admins only).",
         confirmDelOrder: "Permanently delete this order?",
@@ -1584,7 +1559,7 @@
         tickerDeleted: "Top header ticker removed.",
         bannerPublished: "Storefront banner published.",
         bannerDeleted: "Storefront banner removed.",
-        inboxPublished: "Inbox notice published. Ready for another post.",
+        inboxPublished: "Inbox notice published.",
         inboxDeleted: "Inbox notice removed.",
         popupPublished: "Promotional popup published to storefront.",
         popupDeleted: "Promotional popup removed.",
@@ -1594,14 +1569,14 @@
         giveawayDeleted: "Giveaway campaign removed.",
         noteSavedToast: "Order note saved.",
         emptyInputErr: "Please enter the required details first.",
-        dutyBarTitle: "Admin Team Status (2 Admins)",
-        stickyBoardTitle: "Admin Sticky Notice Board",
+        dutyBarTitle: "Admin Team & Today Workload",
+        stickyBoardTitle: "Admin Sticky Notice",
         stickyAddBtn: "Post",
         claimedByPrefix: "Claimed by:",
-        claimBtn: "Claim Order",
+        claimBtn: "Claim",
         releaseClaimBtn: "Release",
         handledByPrefix: "Handled by:",
-        internalNoteLbl: "Internal Note (Admin Only)",
+        internalNoteLbl: "Internal Note",
         internalNotePh: "Note for co-admin...",
         internalNoteSavedToast: "Internal Note saved."
       }
@@ -1616,6 +1591,7 @@
     let lossOnlyFilter = false;
     let openRejectOrderId = null;
     let openQuickReplyOrderId = null;
+    let openMoreOrderId = null;
     let pendingConfirmAction = null;
     let pendingBanTarget = null;
     let editingOrderId = null;
@@ -1670,6 +1646,38 @@
       return getAdminShortLabel(auth.currentUser?.email || "");
     }
 
+    /* Admin Workload Counter: Today's Done & Active Claim per Admin */
+    function computeAdminWorkloadMap() {
+      const stats = {};
+      ALLOWED_ADMIN_EMAILS.forEach(em => {
+        stats[em.toLowerCase()] = { doneToday: 0, claimedNow: 0 };
+      });
+
+      allOrders.forEach(o => {
+        const claimedEmail = String(o.claimedByEmail || "").trim().toLowerCase();
+        const isPending = !isDoneOrder(o.status) && !isRejectOrder(o.status);
+        if (isPending && claimedEmail && stats[claimedEmail]) {
+          stats[claimedEmail].claimedNow += 1;
+        }
+
+        if (isDoneOrder(o.status)) {
+          const doneMs = Number(o.doneAt || o.updatedAt || parseOrderTimestamp(o) || 0);
+          if (isTodayTimestamp(doneMs)) {
+            const hLabel = String(o.handledBy || "").trim().toLowerCase();
+            ALLOWED_ADMIN_EMAILS.forEach(em => {
+              const lowEm = em.toLowerCase();
+              const shortLbl = getAdminShortLabel(em).toLowerCase();
+              if (hLabel === lowEm || hLabel === shortLbl) {
+                stats[lowEm].doneToday += 1;
+              }
+            });
+          }
+        }
+      });
+
+      return stats;
+    }
+
     function renderAdminDutyBar() {
       const grid = document.getElementById("adminDutyGrid");
       const btn = document.getElementById("myDutyToggleBtn");
@@ -1687,12 +1695,17 @@
       }
 
       const nowMs = Date.now();
+      const wkMap = computeAdminWorkloadMap();
+
       grid.innerHTML = ALLOWED_ADMIN_EMAILS.map(admEmail => {
-        const k = getAdminKeyFromEmail(admEmail);
+        const lowEm = admEmail.toLowerCase();
+        const k = getAdminKeyFromEmail(lowEm);
         const rec = adminPresenceMap[k] || {};
         const lastSeen = Number(rec.lastSeen || 0);
         const isOnline = Boolean(rec.online) && (nowMs - lastSeen < 120000);
         const dutyLbl = rec.duty || "On Duty";
+        const wk = wkMap[lowEm] || { doneToday: 0, claimedNow: 0 };
+
         return `
           <div class="duty-card">
             <div class="duty-name">
@@ -1700,6 +1713,10 @@
               <span>${esc(getAdminShortLabel(admEmail))}</span>
             </div>
             <div class="duty-sub">${isOnline ? "Online" : "Offline"} • <strong>${esc(dutyLbl)}</strong></div>
+            <div class="workload-line">
+              <span>✅ Today Done: ${wk.doneToday}</span>
+              <span>🔒 Claim: ${wk.claimedNow}</span>
+            </div>
           </div>
         `;
       }).join("");
@@ -1736,16 +1753,12 @@
     }, () => {});
 
     setInterval(() => {
-      if (auth.currentUser && isAllowedAdmin(auth.currentUser)) {
-        updateMyPresence(true);
-      }
+      if (auth.currentUser && isAllowedAdmin(auth.currentUser)) updateMyPresence(true);
       renderAdminDutyBar();
     }, 30000);
 
     window.addEventListener("beforeunload", () => {
-      if (auth.currentUser && isAllowedAdmin(auth.currentUser)) {
-        updateMyPresence(false);
-      }
+      if (auth.currentUser && isAllowedAdmin(auth.currentUser)) updateMyPresence(false);
     });
 
     window.claimOrderLock = async function(orderId) {
@@ -1764,12 +1777,9 @@
           claimedAt: Date.now()
         });
         showToast(`${t("claimBtn")} • ${myLabel}`);
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
-    /* Speed Function #1: Claim + Copy All in One Tap */
     window.claimAndCopyOrderAll = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const o = allOrders.find(x => x.orderId === orderId);
@@ -1792,18 +1802,11 @@
     window.releaseOrderLock = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          claimedBy: "",
-          claimedByEmail: "",
-          claimedAt: 0
-        });
+        await update(ref(db, `orders/${orderId}`), { claimedBy: "", claimedByEmail: "", claimedAt: 0 });
         showToast(t("releaseClaimBtn"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
-    /* Speed Function #2 & #3: Quick Filters for My Claimed & Loss Orders */
     window.toggleMineFilter = function() {
       mineOnlyFilter = !mineOnlyFilter;
       document.getElementById("fltMineBtn")?.classList.toggle("active", mineOnlyFilter);
@@ -1816,7 +1819,11 @@
       renderOrdersView();
     };
 
-    /* Speed Function #4: Processing Duration Badge */
+    window.toggleOrderMoreDrawer = function(orderId) {
+      openMoreOrderId = (openMoreOrderId === orderId) ? null : orderId;
+      renderOrdersView();
+    };
+
     function getProcessingDurationLabel(o) {
       const startMs = parseOrderTimestamp(o);
       if (!startMs) return "";
@@ -1856,33 +1863,20 @@
       if (!text) return showToast(t("emptyInputErr"));
       try {
         const nRef = push(ref(db, "adminNotices"));
-        await set(nRef, {
-          text,
-          author: getCurrentAdminLabel(),
-          authorEmail: auth.currentUser.email || "",
-          createdAt: Date.now()
-        });
+        await set(nRef, { text, author: getCurrentAdminLabel(), authorEmail: auth.currentUser.email || "", createdAt: Date.now() });
         inp.value = "";
         showToast(t("noteSavedToast"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.deleteAdminStickyNote = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      try {
-        await remove(ref(db, `adminNotices/${id}`));
-      } catch (e) {
-        showToast(e.message);
-      }
+      try { await remove(ref(db, `adminNotices/${id}`)); } catch (e) { showToast(e.message); }
     };
 
     onValue(ref(db, "adminNotices"), snap => {
       const v = snap.val() || {};
-      adminStickyNotesList = Object.entries(v)
-        .map(([id, x]) => ({ id, ...(x || {}) }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      adminStickyNotesList = Object.entries(v).map(([id, x]) => ({ id, ...(x || {}) })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderAdminStickyNotes();
     }, () => {});
 
@@ -1891,15 +1885,9 @@
       const inp = document.getElementById(`internalNoteInp-${orderId}`);
       const internalNote = inp ? inp.value.trim() : "";
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          internalNote,
-          internalNoteBy: getCurrentAdminLabel(),
-          internalNoteAt: Date.now()
-        });
+        await update(ref(db, `orders/${orderId}`), { internalNote, internalNoteBy: getCurrentAdminLabel(), internalNoteAt: Date.now() });
         showToast(t("internalNoteSavedToast"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     function getOrderSlipSource(o) {
@@ -1942,13 +1930,7 @@
       if (!ms || Number.isNaN(Number(ms))) return "-";
       const d = new Date(Number(ms));
       if (Number.isNaN(d.getTime())) return "-";
-      return d.toLocaleString([], {
-        year: "numeric",
-        month: "short",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+      return d.toLocaleString([], { year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
 
     function getPendingElapsedInfo(o) {
@@ -1964,9 +1946,7 @@
       const base = new Date();
       base.setDate(base.getDate() + dayOffset);
       const d = new Date(Number(ms));
-      return base.getFullYear() === d.getFullYear() &&
-        base.getMonth() === d.getMonth() &&
-        base.getDate() === d.getDate();
+      return base.getFullYear() === d.getFullYear() && base.getMonth() === d.getMonth() && base.getDate() === d.getDate();
     }
 
     function isTodayTimestamp(ms) { return isDateOffset(ms, 0); }
@@ -2009,7 +1989,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__admToast);
-      window.__admToast = setTimeout(() => el.classList.remove("show"), 2800);
+      window.__admToast = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function pushNotification(msg, badgeType = null) {
@@ -2018,7 +1998,6 @@
       const bTxt = document.getElementById("notiBannerText");
       if (bTxt) bTxt.textContent = msg;
       if (banner) banner.classList.add("show");
-
       if (badgeType === "orders") {
         const badge = document.getElementById("ordAlertBadge");
         if (badge) {
@@ -2055,22 +2034,14 @@
       const badge = document.getElementById("maintenanceStatusBadge");
       const msgInp = document.getElementById("maintenanceMsgInp");
       const btn = document.getElementById("maintenanceToggleBtn");
-
       if (badge) {
         badge.textContent = maintenanceState.active ? "PAUSED" : "OPEN";
         badge.className = `badge ${maintenanceState.active ? "b-reject" : "b-done"}`;
       }
-      if (msgInp && document.activeElement !== msgInp && maintenanceState.message) {
-        msgInp.value = maintenanceState.message;
-      }
+      if (msgInp && document.activeElement !== msgInp && maintenanceState.message) msgInp.value = maintenanceState.message;
       if (btn) {
-        if (maintenanceState.active) {
-          btn.textContent = t("resumeStoreBtn");
-          btn.className = "btn btn-ok btn-block";
-        } else {
-          btn.textContent = t("pauseStoreBtn");
-          btn.className = "btn btn-bad btn-block";
-        }
+        btn.textContent = maintenanceState.active ? t("resumeStoreBtn") : t("pauseStoreBtn");
+        btn.className = `btn ${maintenanceState.active ? "btn-ok" : "btn-bad"} btn-block`;
       }
     }
 
@@ -2079,16 +2050,10 @@
       const nextPaused = !maintenanceState.active;
       const msg = document.getElementById("maintenanceMsgInp")?.value.trim() ||
         (lang === "my" ? "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။ ခေတ္တစောင့်ဆိုင်းပေးပါ။" : "Store is currently under maintenance.");
-
       maintenanceState = { active: nextPaused, message: msg };
       renderMaintenanceStatus();
-
       try {
-        await set(ref(db, "maintenance"), {
-          active: nextPaused,
-          message: msg,
-          updatedAt: Date.now()
-        });
+        await set(ref(db, "maintenance"), { active: nextPaused, message: msg, updatedAt: Date.now() });
         showToast(nextPaused ? t("storePausedToast") : t("storeResumedToast"));
       } catch (e) {
         maintenanceState.active = !nextPaused;
@@ -2099,10 +2064,7 @@
 
     onValue(ref(db, "maintenance"), snap => {
       const v = snap.val() || {};
-      maintenanceState = {
-        active: Boolean(v.active),
-        message: String(v.message || "")
-      };
+      maintenanceState = { active: Boolean(v.active), message: String(v.message || "") };
       renderMaintenanceStatus();
     }, () => {});
 
@@ -2110,10 +2072,9 @@
       const box = document.getElementById("savedNotesModalBody");
       const noted = allOrders.filter(o => String(o.adminNote || "").trim() !== "" || String(o.internalNote || "").trim() !== "");
       if (box) {
-        if (!noted.length) {
-          box.innerHTML = `<div class="muted">${lang === "my" ? "သိမ်းဆည်းထားသော Admin Note မရှိသေးပါ။" : "No saved admin notes yet."}</div>`;
-        } else {
-          box.innerHTML = noted.map(o => `
+        box.innerHTML = !noted.length
+          ? `<div class="muted">${lang === "my" ? "သိမ်းဆည်းထားသော Admin Note မရှိသေးပါ။" : "No saved admin notes yet."}</div>`
+          : noted.map(o => `
             <div class="search-hit-item" onclick="closeModal('notesModal'); focusMatchedOrder('${escAttr(o.orderId)}');">
               <div style="display:flex; justify-content:space-between; gap:6px;">
                 <strong>#${esc(o.orderId)} • ${esc(getCustomerName(o))}</strong>
@@ -2121,10 +2082,8 @@
               </div>
               ${o.adminNote ? `<div style="color:var(--accent-2); font-weight:700; margin-top:3px;">📝 ${esc(o.adminNote)}</div>` : ""}
               ${o.internalNote ? `<div style="color:var(--warn); font-weight:700; margin-top:2px;">🔒 ${esc(o.internalNote)}</div>` : ""}
-              <div class="muted">${esc(o.packageName || "")} • ${getOrderFinalAmount(o).toLocaleString()} MMK</div>
             </div>
           `).join("");
-        }
       }
       document.getElementById("notesModal")?.classList.add("show");
     };
@@ -2133,16 +2092,14 @@
       const box = document.getElementById("unmatchedCostModalBody");
       const unmatched = allOrders.filter(o => getOrderFinalAmount(o) > 0 && estimateOrderCost(o) <= 0);
       if (box) {
-        if (!unmatched.length) {
-          box.innerHTML = `<div class="muted">${lang === "my" ? "Order အားလုံး Google Sheet နှင့် အရင်းဈေး ကိုက်ညီပါသည်။" : "All orders match Google Sheet costs."}</div>`;
-        } else {
-          box.innerHTML = unmatched.map(o => `
+        box.innerHTML = !unmatched.length
+          ? `<div class="muted">${lang === "my" ? "Order အားလုံး Google Sheet နှင့် အရင်းဈေး ကိုက်ညီပါသည်။" : "All orders match Google Sheet costs."}</div>`
+          : unmatched.map(o => `
             <div class="search-hit-item" onclick="closeModal('unmatchedCostModal'); focusMatchedOrder('${escAttr(o.orderId)}');">
               <strong>#${esc(o.orderId)}</strong> • <span>${esc(o.packageName || "-")}</span>
-              <div class="muted">Server: ${esc(o.serverId || "-")} • Amount: ${getOrderFinalAmount(o).toLocaleString()} MMK</div>
+              <div class="muted">${getOrderFinalAmount(o).toLocaleString()} MMK</div>
             </div>
           `).join("");
-        }
       }
       document.getElementById("unmatchedCostModal")?.classList.add("show");
     };
@@ -2169,21 +2126,11 @@
       const finalPrice = Math.max(0, Number(document.getElementById("editAmtInp")?.value || 0));
       if (!packageName) return showToast(t("emptyInputErr"));
       try {
-        await update(ref(db, `orders/${editingOrderId}`), {
-          packageName,
-          playerId,
-          serverId,
-          finalPrice,
-          totalPrice: finalPrice,
-          editedAt: Date.now(),
-          handledBy: getCurrentAdminLabel()
-        });
+        await update(ref(db, `orders/${editingOrderId}`), { packageName, playerId, serverId, finalPrice, totalPrice: finalPrice, editedAt: Date.now(), handledBy: getCurrentAdminLabel() });
         closeModal("editOrderModal");
         editingOrderId = null;
         showToast(t("editSavedToast"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     function updateToolbarCounters() {
@@ -2202,14 +2149,11 @@
     window.openSlipModal = function(orderId) {
       const o = allOrders.find(x => x.orderId === orderId);
       const url = getOrderSlipSource(o);
-      if (!url) return showToast(lang === "my" ? "Slip ပုံ မပါရှိပါ။ Ref သာ ပါရှိပါသည်။" : "No slip image attached; check Slip Ref.");
+      if (!url) return showToast(lang === "my" ? "Slip ပုံ မပါရှိပါ။" : "No slip image attached.");
       const img = document.getElementById("slipPreviewImg");
       const meta = document.getElementById("slipMetaInfo");
       if (img) img.src = url;
-      if (meta) {
-        const amt = o ? getOrderFinalAmount(o).toLocaleString() + " MMK" : "";
-        meta.textContent = `#${o?.orderId || ""} • ${o?.paymentMethod || "Slip"} • ${amt}${o?.slipRef ? ` • Ref: ${o.slipRef}` : ""}`;
-      }
+      if (meta) meta.textContent = `#${o?.orderId || ""} • ${o?.paymentMethod || "Slip"} • ${getOrderFinalAmount(o).toLocaleString()} MMK`;
       document.getElementById("slipModal")?.classList.add("show");
     };
 
@@ -2227,19 +2171,11 @@
       if (!o || !tpl) return;
       const tid = o.userUid || "guest_thread";
       try {
-        await push(ref(db, `chats/${tid}`), {
-          sender: "admin",
-          senderName: getCurrentAdminLabel(),
-          text: `#${o.orderId}: ${tpl.msg}`,
-          orderId: o.orderId,
-          createdAt: Date.now()
-        });
+        await push(ref(db, `chats/${tid}`), { sender: "admin", senderName: getCurrentAdminLabel(), text: `#${o.orderId}: ${tpl.msg}`, orderId: o.orderId, createdAt: Date.now() });
         openQuickReplyOrderId = null;
         renderOrdersView();
         showToast(`${t("quickReplySentToast")} (${tpl.label})`);
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.saveOrderNote = async function(orderId) {
@@ -2249,9 +2185,7 @@
       try {
         await update(ref(db, `orders/${orderId}`), { adminNote: note });
         showToast(t("noteSavedToast"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.onOosServerChange = function(val) {
@@ -2261,9 +2195,7 @@
 
     function getSelectedOosServer() {
       const sel = document.getElementById("oosServerSel")?.value || "All Servers";
-      if (sel === "Custom") {
-        return document.getElementById("oosCustomServerInp")?.value.trim() || "All Servers";
-      }
+      if (sel === "Custom") return document.getElementById("oosCustomServerInp")?.value.trim() || "All Servers";
       return sel;
     }
 
@@ -2272,24 +2204,19 @@
       if (badge) badge.textContent = String(oosPackagesList.length);
       const box = document.getElementById("oosPkgList");
       if (!box) return;
-      if (!oosPackagesList.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "Out-of-Stock သတ်မှတ်ထားသော Package မရှိပါ။" : "No packages marked out of stock."}</div>`;
-        return;
-      }
-      box.innerHTML = oosPackagesList.map(p => {
-        const srvLbl = p.server || "All Servers";
-        return `
+      box.innerHTML = !oosPackagesList.length
+        ? `<div class="muted">${lang === "my" ? "Out-of-Stock သတ်မှတ်ထားသော Package မရှိပါ။" : "No packages marked out of stock."}</div>`
+        : oosPackagesList.map(p => `
           <div class="synced-item">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0;">
                 <div class="synced-title">${esc(p.name || p.id)}</div>
-                <div class="synced-sub">Server: <strong>${esc(srvLbl)}</strong></div>
+                <div class="synced-sub">Server: <strong>${esc(p.server || "All Servers")}</strong></div>
               </div>
               <button type="button" class="btn btn-ok btn-xs" onclick="removeOutOfStockPkg('${escAttr(p.id)}')">${lang === "my" ? "ပြန်ဖွင့်မည်" : "In Stock"}</button>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("");
     }
 
     window.addOutOfStockPkg = async function() {
@@ -2305,9 +2232,7 @@
         const cInp = document.getElementById("oosCustomServerInp");
         if (cInp) cInp.value = "";
         pushNotification(`${t("oosAddedToast")} (${name} • ${server})`);
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.removeOutOfStockPkg = async function(id) {
@@ -2315,9 +2240,7 @@
       try {
         await remove(ref(db, `outOfStockPackages/${id}`));
         pushNotification(t("oosRemovedToast"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     onValue(ref(db, "outOfStockPackages"), snap => {
@@ -2330,9 +2253,7 @@
       const box = document.getElementById("banQuickReasons");
       if (!box) return;
       const list = QUICK_BAN_REASONS[lang] || QUICK_BAN_REASONS.my;
-      box.innerHTML = list.map(r =>
-        `<button type="button" class="btn btn-sec btn-xs" onclick="pickBanReason('${escAttr(r)}')">${esc(r)}</button>`
-      ).join("");
+      box.innerHTML = list.map(r => `<button type="button" class="btn btn-sec btn-xs" onclick="pickBanReason('${escAttr(r)}')">${esc(r)}</button>`).join("");
     }
 
     window.pickBanReason = function(txtReason) {
@@ -2342,15 +2263,10 @@
 
     window.openBanModal = function(uid, name, email) {
       const cleanUid = String(uid || "").trim();
-      if (!cleanUid || cleanUid === "guest_thread") {
-        showToast(t("noUidBanErr"));
-        return;
-      }
+      if (!cleanUid || cleanUid === "guest_thread") return showToast(t("noUidBanErr"));
       pendingBanTarget = { uid: cleanUid, name: name || "Customer", email: email || "" };
       const sum = document.getElementById("banTargetSummary");
-      if (sum) {
-        sum.textContent = `${pendingBanTarget.name}${pendingBanTarget.email ? ` (${pendingBanTarget.email})` : ""} • UID: ${pendingBanTarget.uid}`;
-      }
+      if (sum) sum.textContent = `${pendingBanTarget.name} • UID: ${pendingBanTarget.uid}`;
       const inp = document.getElementById("banReasonInput");
       if (inp) inp.value = usersMap[cleanUid]?.banReason || "";
       renderBanQuickReasons();
@@ -2359,48 +2275,30 @@
     };
 
     window.openBanFromActiveThread = function() {
-      if (!activeThread || activeThread === "guest_thread") {
-        showToast(t("noUidBanErr"));
-        return;
-      }
+      if (!activeThread || activeThread === "guest_thread") return showToast(t("noUidBanErr"));
       const th = chatsObj[activeThread] || {};
       const name = resolveThreadCustomerName(activeThread, th);
-      const msgs = Object.values(th);
-      const email = msgs.find(m => m && m.userEmail)?.userEmail || usersMap[activeThread]?.email || "";
-      openBanModal(activeThread, name, email);
+      openBanModal(activeThread, name, usersMap[activeThread]?.email || "");
     };
 
     window.confirmBanUser = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       if (!pendingBanTarget?.uid) return;
-      const reason = document.getElementById("banReasonInput")?.value.trim() ||
-        (lang === "my" ? "စည်းကမ်းချိုးဖောက်မှုကြောင့် Ban လုပ်ထားပါသည်။" : "Banned for policy or order violation.");
+      const reason = document.getElementById("banReasonInput")?.value.trim() || "Banned";
       try {
-        await update(ref(db, `users/${pendingBanTarget.uid}`), {
-          banned: true,
-          banReason: reason,
-          bannedAt: Date.now()
-        });
+        await update(ref(db, `users/${pendingBanTarget.uid}`), { banned: true, banReason: reason, bannedAt: Date.now() });
         closeModal("banModal");
         pushNotification(`${t("userBannedToast")} (${pendingBanTarget.name})`);
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     window.unbanUser = async function(uid) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       if (!uid) return;
       try {
-        await update(ref(db, `users/${uid}`), {
-          banned: false,
-          banReason: "",
-          unbannedAt: Date.now()
-        });
+        await update(ref(db, `users/${uid}`), { banned: false, banReason: "", unbannedAt: Date.now() });
         pushNotification(t("userUnbannedToast"));
-      } catch (e) {
-        showToast(e.message);
-      }
+      } catch (e) { showToast(e.message); }
     };
 
     function renderBannedUsersList() {
@@ -2409,24 +2307,19 @@
       const bannedEntries = Object.entries(usersMap || {}).filter(([, u]) => Boolean(u && u.banned));
       if (badge) badge.textContent = String(bannedEntries.length);
       if (!box) return;
-      if (!bannedEntries.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "Ban ထားသော User မရှိပါ။" : "No banned users."}</div>`;
-        return;
-      }
-      box.innerHTML = bannedEntries.map(([uid, u]) => {
-        const display = u.displayName || u.name || u.email || uid;
-        return `
+      box.innerHTML = !bannedEntries.length
+        ? `<div class="muted">${lang === "my" ? "Ban ထားသော User မရှိပါ။" : "No banned users."}</div>`
+        : bannedEntries.map(([uid, u]) => `
           <div class="synced-item">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0;">
-                <div class="synced-title">${esc(display)}</div>
-                <div class="synced-sub">${esc(u.email || uid)}${u.banReason ? ` • ${esc(u.banReason)}` : ""}</div>
+                <div class="synced-title">${esc(u.displayName || u.name || u.email || uid)}</div>
+                <div class="synced-sub">${esc(u.banReason || uid)}</div>
               </div>
               <button type="button" class="btn btn-ok btn-xs" onclick="unbanUser('${escAttr(uid)}')">${esc(t("unbanBtn"))}</button>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("");
     }
 
     window.copyVal = function(val) {
@@ -2440,21 +2333,16 @@
       const o = allOrders.find(x => x.orderId === orderId);
       if (!o) return;
       const finalAmt = getOrderFinalAmount(o);
-      const timeStr = formatOrderDateTime(parseOrderTimestamp(o));
       const parts = [
         `Order: #${o.orderId || "-"}`,
-        `Time: ${timeStr}`,
         `Package: ${o.packageName || "-"}`,
-        `Player ID: ${o.playerId || "-"}`,
+        `ID: ${o.playerId || "-"}`,
         (o.serverId && o.serverId !== "-") ? `Server: ${o.serverId}` : "",
-        o.ign ? `IGN: ${o.ign}` : "",
         `Amount: ${finalAmt.toLocaleString()} MMK`,
-        o.paymentMethod ? `Payment: ${o.paymentMethod}` : "",
         o.slipRef ? `Ref: ${o.slipRef}` : "",
         o.adminNote ? `Note: ${o.adminNote}` : ""
       ].filter(Boolean);
-      const combined = parts.join(" | ");
-      navigator.clipboard?.writeText(combined)
+      navigator.clipboard?.writeText(parts.join(" | "))
         .then(() => showToast(`${t("copiedToast")} (${o.orderId})`))
         .catch(() => showToast(`${t("copiedToast")} (${o.orderId})`));
     };
@@ -2479,18 +2367,16 @@
     function renderTickerList() {
       const box = document.getElementById("tickerPostsList");
       if (!box) return;
-      if (!tickerPosts.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော ပြေးစာ မရှိပါ။" : "No active ticker announcements."}</div>`;
-        return;
-      }
-      box.innerHTML = tickerPosts.map(item => `
-        <div class="synced-item">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div class="synced-title">${esc(item.text || item.title || "")}</div>
-            <button type="button" class="btn btn-bad btn-xs" onclick="deleteTickerPost('${escAttr(item.id)}')">${esc(t("delBtn"))}</button>
+      box.innerHTML = !tickerPosts.length
+        ? `<div class="muted">${lang === "my" ? "တင်ထားသော ပြေးစာ မရှိပါ။" : "No active ticker announcements."}</div>`
+        : tickerPosts.map(item => `
+          <div class="synced-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div class="synced-title">${esc(item.text || item.title || "")}</div>
+              <button type="button" class="btn btn-bad btn-xs" onclick="deleteTickerPost('${escAttr(item.id)}')">${esc(t("delBtn"))}</button>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `).join("");
     }
 
     function renderHomeBannerList() {
@@ -2498,64 +2384,58 @@
       if (badge) badge.textContent = String(homeBannersList.length);
       const box = document.getElementById("homeBannerList");
       if (!box) return;
-      if (!homeBannersList.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော Banner မရှိပါ။" : "No storefront banners added."}</div>`;
-        return;
-      }
-      box.innerHTML = homeBannersList.map((b, idx) => `
-        <div class="synced-item">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div style="min-width:0;">
-              <div class="synced-title">${esc(b.title || `Banner #${idx + 1}`)}</div>
-              <div class="synced-sub" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(b.imageUrl || "")}</div>
+      box.innerHTML = !homeBannersList.length
+        ? `<div class="muted">${lang === "my" ? "တင်ထားသော Banner မရှိပါ။" : "No storefront banners added."}</div>`
+        : homeBannersList.map((b, idx) => `
+          <div class="synced-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="min-width:0;">
+                <div class="synced-title">${esc(b.title || `Banner #${idx + 1}`)}</div>
+                <div class="synced-sub" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(b.imageUrl || "")}</div>
+              </div>
+              <button type="button" class="btn btn-bad btn-xs" onclick="deleteHomeBanner('${escAttr(b.id)}')">${esc(t("delBtn"))}</button>
             </div>
-            <button type="button" class="btn btn-bad btn-xs" onclick="deleteHomeBanner('${escAttr(b.id)}')">${esc(t("delBtn"))}</button>
+            ${b.imageUrl ? `<img class="synced-thumb" src="${escAttr(b.imageUrl)}" alt="" />` : ""}
           </div>
-          ${b.imageUrl ? `<img class="synced-thumb" src="${escAttr(b.imageUrl)}" alt="" />` : ""}
-        </div>
-      `).join("");
+        `).join("");
     }
 
     function renderInboxList() {
       const box = document.getElementById("inboxItemsList");
       if (!box) return;
-      if (!inboxItemsList.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "Inbox စာများ မရှိပါ။" : "No inbox notices posted."}</div>`;
-        return;
-      }
-      box.innerHTML = inboxItemsList.map(it => `
-        <div class="synced-item">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div style="min-width:0;">
-              <div class="synced-title">${esc(it.title || "Inbox Notice")}</div>
-              ${it.body ? `<div class="synced-sub">${esc(it.body)}</div>` : ""}
+      box.innerHTML = !inboxItemsList.length
+        ? `<div class="muted">${lang === "my" ? "Inbox စာများ မရှိပါ။" : "No inbox notices posted."}</div>`
+        : inboxItemsList.map(it => `
+          <div class="synced-item">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="min-width:0;">
+                <div class="synced-title">${esc(it.title || "Inbox Notice")}</div>
+                ${it.body ? `<div class="synced-sub">${esc(it.body)}</div>` : ""}
+              </div>
+              <button type="button" class="btn btn-bad btn-xs" onclick="delInboxItem('${escAttr(it.id)}')">${esc(t("delBtn"))}</button>
             </div>
-            <button type="button" class="btn btn-bad btn-xs" onclick="delInboxItem('${escAttr(it.id)}')">${esc(t("delBtn"))}</button>
+            ${it.imageUrl ? `<img class="synced-thumb" src="${escAttr(it.imageUrl)}" alt="" />` : ""}
           </div>
-          ${it.imageUrl ? `<img class="synced-thumb" src="${escAttr(it.imageUrl)}" alt="" />` : ""}
-        </div>
-      `).join("");
+        `).join("");
     }
 
     function renderPopupList() {
       const box = document.getElementById("popupItemsList");
       if (!box) return;
-      if (!popupItemsList.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? "တင်ထားသော Popup မရှိပါ။" : "No active popups."}</div>`;
-        return;
-      }
-      box.innerHTML = popupItemsList.map(p => `
-        <div class="synced-item">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div style="min-width:0;">
-              <div class="synced-title">${esc(p.title || p.tag || "Popup")}</div>
-              ${p.description ? `<div class="synced-sub">${esc(p.description)}</div>` : ""}
+      box.innerHTML = !popupItemsList.length
+        ? `<div class="muted">${lang === "my" ? "တင်ထားသော Popup မရှိပါ။" : "No active popups."}</div>`
+        : popupItemsList.map(p => `
+          <div class="synced-item">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="min-width:0;">
+                <div class="synced-title">${esc(p.title || p.tag || "Popup")}</div>
+                ${p.description ? `<div class="synced-sub">${esc(p.description)}</div>` : ""}
+              </div>
+              <button type="button" class="btn btn-bad btn-xs" onclick="deletePopupItem('${escAttr(p.id)}')">${esc(t("delBtn"))}</button>
             </div>
-            <button type="button" class="btn btn-bad btn-xs" onclick="deletePopupItem('${escAttr(p.id)}')">${esc(t("delBtn"))}</button>
+            ${p.imageUrl ? `<img class="synced-thumb" src="${escAttr(p.imageUrl)}" alt="" />` : ""}
           </div>
-          ${p.imageUrl ? `<img class="synced-thumb" src="${escAttr(p.imageUrl)}" alt="" />` : ""}
-        </div>
-      `).join("");
+        `).join("");
     }
 
     window.setDiscountMode = function(mode) {
@@ -2575,48 +2455,24 @@
         if (!map.has(cleanUid)) {
           const uObj = usersMap[cleanUid] || {};
           const nm = (uObj.displayName || uObj.name || fallbackName || (uObj.email || fallbackEmail || "").split("@")[0] || cleanUid).trim();
-          map.set(cleanUid, {
-            uid: cleanUid,
-            name: nm || cleanUid,
-            email: uObj.email || fallbackEmail || "",
-            doneCount: 0,
-            rejectCount: 0,
-            totalOrders: 0,
-            totalSpent: 0
-          });
+          map.set(cleanUid, { uid: cleanUid, name: nm || cleanUid, email: uObj.email || fallbackEmail || "", doneCount: 0, rejectCount: 0, totalOrders: 0, totalSpent: 0 });
         }
         return map.get(cleanUid);
       };
-
-      Object.entries(usersMap || {}).forEach(([uid, u]) => {
-        ensureEntry(uid, u?.displayName || u?.name || "", u?.email || "");
-      });
-
+      Object.entries(usersMap || {}).forEach(([uid, u]) => ensureEntry(uid, u?.displayName || u?.name || "", u?.email || ""));
       Object.entries(chatsObj || {}).forEach(([tid, th]) => {
-        const msgs = Object.values(th || {});
-        const custMsg = msgs.find(m => m && m.sender !== "admin");
+        const custMsg = Object.values(th || {}).find(m => m && m.sender !== "admin");
         ensureEntry(tid, custMsg?.senderName || "", custMsg?.userEmail || "");
       });
-
       allOrders.forEach(o => {
         if (!o.userUid) return;
         const entry = ensureEntry(o.userUid, getCustomerName(o), o.userEmail || "");
         if (!entry) return;
         entry.totalOrders += 1;
-        if (isDoneOrder(o.status)) {
-          entry.doneCount += 1;
-          entry.totalSpent += getOrderFinalAmount(o);
-        } else if (isRejectOrder(o.status)) {
-          entry.rejectCount += 1;
-        }
+        if (isDoneOrder(o.status)) { entry.doneCount += 1; entry.totalSpent += getOrderFinalAmount(o); }
+        else if (isRejectOrder(o.status)) entry.rejectCount += 1;
       });
-
-      return Array.from(map.values()).sort((a, b) => {
-        if (b.doneCount !== a.doneCount) return b.doneCount - a.doneCount;
-        if (b.totalSpent !== a.totalSpent) return b.totalSpent - a.totalSpent;
-        if (b.totalOrders !== a.totalOrders) return b.totalOrders - a.totalOrders;
-        return a.name.localeCompare(b.name);
-      });
+      return Array.from(map.values()).sort((a, b) => b.doneCount - a.doneCount || b.totalSpent - a.totalSpent || a.name.localeCompare(b.name));
     }
 
     function getCustomerStatsMap() {
@@ -2626,33 +2482,22 @@
     }
 
     function getEffectiveTargetUid() {
-      const manualInp = document.getElementById("discManualUidInp");
-      const manualVal = manualInp?.value.trim() || "";
+      const manualVal = document.getElementById("discManualUidInp")?.value.trim() || "";
       if (manualVal) return manualVal;
-      const sel = document.getElementById("discTargetBuyerSel");
-      return sel?.value || currentDiscount?.targetUid || "";
+      return document.getElementById("discTargetBuyerSel")?.value || currentDiscount?.targetUid || "";
     }
 
     window.autoCalcDiscountFromPct = function() {
-      const pctInp = document.getElementById("discPct");
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById("discPct")?.value || 0)));
+      const basePrice = Math.max(0, Number(document.getElementById("discBasePriceInp")?.value || 0));
       const amtInp = document.getElementById("discAmt");
-      const baseInp = document.getElementById("discBasePriceInp");
-      const pct = Math.max(0, Math.min(100, Number(pctInp?.value || 0)));
-      const basePrice = Math.max(0, Number(baseInp?.value || 0));
-      if (amtInp && basePrice > 0) {
-        amtInp.value = String(Math.round((basePrice * pct) / 100));
-      }
+      if (amtInp && basePrice > 0) amtInp.value = String(Math.round((basePrice * pct) / 100));
       renderDiscountStatus();
     };
 
     window.onTargetBuyerSelectChange = function(val) {
       const manualInp = document.getElementById("discManualUidInp");
       if (manualInp && val) manualInp.value = val;
-      const lastOrder = allOrders.find(o => o.userUid === val && getOrderFinalAmount(o) > 0);
-      const baseInp = document.getElementById("discBasePriceInp");
-      if (lastOrder && baseInp && document.activeElement !== baseInp) {
-        baseInp.value = String(getOrderFinalAmount(lastOrder));
-      }
       renderDiscountStatus();
     };
 
@@ -2662,38 +2507,16 @@
       const manualInp = document.getElementById("discManualUidInp");
       const allCust = computeAllCustomersList();
       const topBuyer = allCust[0] || null;
-
       if (box) {
-        if (!topBuyer) {
-          box.innerHTML = `<div class="muted">${lang === "my" ? "Customer စာရင်းထဲမှ ကိုယ်ပေးချင်သူ တစ်ဦးတည်းကို ရွေးချယ်နိုင်ပါသည်။" : "Select any single customer to receive the discount."}</div>`;
-        } else {
-          box.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div>
-                <div style="font-weight:800; color:var(--ok);">👤 ${lang === "my" ? "အဝယ်အများဆုံး / ထိပ်ဆုံး" : "Top User"}: ${esc(topBuyer.name)}</div>
-                <div class="muted">${lang === "my" ? "ပြီးစီးပြီး Order" : "Completed"}: <strong>${topBuyer.doneCount}</strong> • ${lang === "my" ? "စုစုပေါင်း" : "Total"}: <strong>${topBuyer.totalSpent.toLocaleString()} MMK</strong></div>
-              </div>
-              <span class="badge b-done">SINGLE</span>
-            </div>
-          `;
-        }
+        box.innerHTML = !topBuyer
+          ? `<div class="muted">${lang === "my" ? "Customer တစ်ဦးတည်းကို ရွေးချယ်နိုင်ပါသည်။" : "Select a single customer."}</div>`
+          : `<div style="font-weight:800; color:var(--ok);">👤 Top: ${esc(topBuyer.name)} (${topBuyer.doneCount} ord • ${topBuyer.totalSpent.toLocaleString()} MMK)</div>`;
       }
-
       if (!sel) return;
-      const manualVal = manualInp?.value.trim() || "";
-      const desiredUid = manualVal || sel.value || currentDiscount?.targetUid || topBuyer?.uid || "";
-
-      if (!allCust.length) {
-        sel.innerHTML = `<option value="">${lang === "my" ? "အောက်ပါ UID ကွက်တွင် ရိုက်ထည့်ပါ" : "Enter UID in the box below"}</option>`;
-        return;
-      }
-
-      sel.innerHTML = allCust.map((r, idx) => {
-        const tag = idx === 0 && r.doneCount > 0 ? " [Top]" : "";
-        const selectedAttr = r.uid === desiredUid ? "selected" : "";
-        return `<option value="${escAttr(r.uid)}" ${selectedAttr}>${esc(r.name + tag)} (${r.doneCount} ord • ${r.totalSpent.toLocaleString()} MMK)</option>`;
-      }).join("");
-
+      const desiredUid = manualInp?.value.trim() || sel.value || currentDiscount?.targetUid || topBuyer?.uid || "";
+      sel.innerHTML = !allCust.length
+        ? `<option value="">${lang === "my" ? "အောက်တွင် UID ရိုက်ထည့်ပါ" : "Enter UID below"}</option>`
+        : allCust.map(r => `<option value="${escAttr(r.uid)}" ${r.uid === desiredUid ? "selected" : ""}>${esc(r.name)} (${r.doneCount} ord)</option>`).join("");
       if (manualInp && document.activeElement !== manualInp && currentDiscount?.targetUid && !manualInp.value) {
         manualInp.value = currentDiscount.targetUid;
       }
@@ -2708,26 +2531,16 @@
       const pct = pctInp && document.activeElement === pctInp ? Number(pctInp.value || 0) : Number(currentDiscount?.percent || 0);
       const amt = amtInp && document.activeElement === amtInp ? Number(amtInp.value || 0) : Number(currentDiscount?.amount || 0);
       const active = pct > 0 || amt > 0;
+      const targetUid = getEffectiveTargetUid();
+      const targetName = targetUid ? (usersMap[targetUid]?.displayName || usersMap[targetUid]?.email || targetUid) : "-";
 
-      if (discountMode === "all") {
-        box.innerHTML = `
-          <div>
-            <div class="disc-preview-main">${pct}%  •  ${amt.toLocaleString()} MMK</div>
-            <div class="disc-preview-sub">${lang === "my" ? "Customer <strong>အားလုံး (All Users)</strong> အတွက်" : "Applies to <strong>All Customers</strong>"}</div>
-          </div>
-          <span class="badge ${active ? "b-done" : "b-pending"}">${active ? "ALL USERS" : "OFF"}</span>
-        `;
-      } else {
-        const targetUid = getEffectiveTargetUid();
-        const targetName = targetUid ? (usersMap[targetUid]?.displayName || usersMap[targetUid]?.email || targetUid) : "-";
-        box.innerHTML = `
-          <div>
-            <div class="disc-preview-main">${pct}%  •  ${amt.toLocaleString()} MMK</div>
-            <div class="disc-preview-sub">${lang === "my" ? `တစ်ဦးချင်း (Single User): <strong>${esc(targetName)}</strong>` : `Single User: <strong>${esc(targetName)}</strong>`}</div>
-          </div>
-          <span class="badge ${active && targetUid ? "b-done" : "b-pending"}">${active && targetUid ? "1 USER" : "OFF"}</span>
-        `;
-      }
+      box.innerHTML = `
+        <div>
+          <div class="disc-preview-main">${pct}% • ${amt.toLocaleString()} MMK</div>
+          <div class="disc-preview-sub">${discountMode === "all" ? "All Customers" : `Single: <strong>${esc(targetName)}</strong>`}</div>
+        </div>
+        <span class="badge ${active ? "b-done" : "b-pending"}">${active ? (discountMode === "all" ? "ALL" : "1 USER") : "OFF"}</span>
+      `;
     }
 
     function getGiveawayScheduleState(g, nowMs = Date.now()) {
@@ -2741,8 +2554,7 @@
     function fmtDateTime(ms) {
       if (!ms) return "-";
       const d = new Date(Number(ms));
-      if (Number.isNaN(d.getTime())) return "-";
-      return d.toLocaleString([], { month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+      return Number.isNaN(d.getTime()) ? "-" : d.toLocaleString([], { month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
 
     function renderGiveawayList() {
@@ -2752,17 +2564,15 @@
       box.innerHTML = giveawaysList.map(g => {
         const st = getGiveawayScheduleState(g, nowMs);
         const badgeCls = st === "live" ? "b-done" : (st === "scheduled" ? "b-pending" : "b-reject");
-        const badgeLbl = st === "live" ? "LIVE" : (st === "scheduled" ? "SCHEDULED" : "ENDED");
         return `
           <div class="synced-item">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0;">
                 <div class="synced-title">${esc(g.title || "Giveaway")}</div>
-                ${g.detail ? `<div class="synced-sub">${esc(g.detail)}</div>` : ""}
                 <div class="synced-sub">${esc(fmtDateTime(g.startAt))} -> ${esc(fmtDateTime(g.endAt))}</div>
               </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                <span class="badge ${badgeCls}">${badgeLbl}</span>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <span class="badge ${badgeCls}">${st.toUpperCase()}</span>
                 <button type="button" class="btn btn-bad btn-xs" onclick="delGiveaway('${escAttr(g.id)}')">${esc(t("delBtn"))}</button>
               </div>
             </div>
@@ -2819,16 +2629,10 @@
       const p = document.getElementById("admPass").value;
       if (!e || !p) return;
       const allowedSet = new Set(ALLOWED_ADMIN_EMAILS.map(x => String(x || "").trim().toLowerCase()));
-      if (!allowedSet.has(e.toLowerCase())) {
-        showToast(t("notAdminToast"));
-        return;
-      }
+      if (!allowedSet.has(e.toLowerCase())) return showToast(t("notAdminToast"));
       try {
         const cred = await signInWithEmailAndPassword(auth, e, p);
-        if (!isAllowedAdmin(cred.user)) {
-          await signOut(auth);
-          showToast(t("notAdminToast"));
-        }
+        if (!isAllowedAdmin(cred.user)) { await signOut(auth); showToast(t("notAdminToast")); }
       } catch (err) { showToast(err.message); }
     };
 
@@ -2839,40 +2643,29 @@
 
     function markThreadAsRead(tid) {
       if (!tid) return;
-      const msgs = Object.values(chatsObj[tid] || {});
-      const custCount = msgs.filter(m => m && m.sender !== "admin").length;
-      seenThreadMsgCounts[tid] = custCount;
+      seenThreadMsgCounts[tid] = Object.values(chatsObj[tid] || {}).filter(m => m && m.sender !== "admin").length;
     }
 
     function recalculateChatUnreadTotals(notifyNew = false) {
       let newAlertCount = 0, unreadSum = 0, latestSender = "";
       const chatPanelActive = document.getElementById("panel-chat")?.classList.contains("active");
-
       Object.entries(chatsObj).forEach(([tid, th]) => {
-        const msgsArr = Object.values(th || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
-        const custMsgs = msgsArr.filter(m => m && m.sender !== "admin");
+        const custMsgs = Object.values(th || {}).filter(m => m && m.sender !== "admin");
         const custCount = custMsgs.length;
-
         if (firstChatLoad) { seenThreadMsgCounts[tid] = custCount; return; }
         const prevSeen = seenThreadMsgCounts[tid] ?? custCount;
         if (custCount > prevSeen) {
           const diff = custCount - prevSeen;
-          const lastM = custMsgs[custMsgs.length - 1];
-          latestSender = lastM?.senderName || resolveThreadCustomerName(tid, th);
+          latestSender = custMsgs[custMsgs.length - 1]?.senderName || resolveThreadCustomerName(tid, th);
           if (chatPanelActive && tid === activeThread) seenThreadMsgCounts[tid] = custCount;
           else { newAlertCount += diff; unreadSum += diff; }
-        } else if (custCount < prevSeen) {
-          seenThreadMsgCounts[tid] = custCount;
-        }
+        } else if (custCount < prevSeen) seenThreadMsgCounts[tid] = custCount;
       });
-
       totalUnreadChats = unreadSum;
       syncChatUnreadBadge();
-
       if (!firstChatLoad && notifyNew && newAlertCount > 0) {
         playAlertBeep();
-        const detailMsg = latestSender ? `${t("newChatToast")} (${latestSender})` : `${t("newChatToast")} (+${newAlertCount})`;
-        pushNotification(detailMsg, null);
+        pushNotification(latestSender ? `${t("newChatToast")} (${latestSender})` : t("newChatToast"), null);
       }
       firstChatLoad = false;
     }
@@ -2884,15 +2677,8 @@
         const badge = document.getElementById("ordAlertBadge");
         if (badge) { badge.textContent = "0"; badge.classList.remove("show"); }
       }
-      if (name === "promo") {
-        renderDiscountStatus();
-        renderMaintenanceStatus();
-      }
-      if (name === "chat") {
-        markThreadAsRead(activeThread);
-        recalculateChatUnreadTotals(false);
-        rebuildChatThreadDropdown();
-      }
+      if (name === "promo") { renderDiscountStatus(); renderMaintenanceStatus(); }
+      if (name === "chat") { markThreadAsRead(activeThread); recalculateChatUnreadTotals(false); rebuildChatThreadDropdown(); }
     };
 
     window.setPeriodFilter = function(per) {
@@ -2937,12 +2723,8 @@
 
     function orderMatchesQuery(o, q) {
       if (!q) return true;
-      const hay = [
-        o.orderId, getCustomerName(o), o.userEmail, o.packageName,
-        o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.paymentMethod,
-        o.adminNote, o.internalNote, o.claimedBy, o.handledBy,
-        formatOrderDateTime(parseOrderTimestamp(o))
-      ].map(x => String(x || "").toLowerCase()).join(" ");
+      const hay = [o.orderId, getCustomerName(o), o.userEmail, o.packageName, o.playerId, o.serverId, o.ign, o.slipRef, o.rejectReason, o.adminNote, o.internalNote, o.claimedBy, o.handledBy]
+        .map(x => String(x || "").toLowerCase()).join(" ");
       return hay.includes(q);
     }
 
@@ -2951,23 +2733,13 @@
       if (!box) return;
       if (!searchQuery) { box.classList.remove("show"); box.innerHTML = ""; return; }
       const matches = allOrders.filter(o => orderMatchesQuery(o, searchQuery)).slice(0, 8);
-      if (!matches.length) {
-        box.innerHTML = `<div class="muted">${lang === "my" ? `"${esc(searchQuery)}" နှင့် ကိုက်ညီသော Order မရှိပါ။` : `No match for "${esc(searchQuery)}".`}</div>`;
-        box.classList.add("show");
-        return;
-      }
-      box.innerHTML = matches.map(o => {
-        const st = isDoneOrder(o.status) ? "Completed" : (isRejectOrder(o.status) ? "Rejected" : "Pending");
-        const pid = o.playerId || "-";
-        const sid = (o.serverId && o.serverId !== "-") ? ` (${o.serverId})` : "";
-        const amt = getOrderFinalAmount(o);
-        return `
+      box.innerHTML = !matches.length
+        ? `<div class="muted">${lang === "my" ? "ကိုက်ညီသော Order မရှိပါ။" : "No match."}</div>`
+        : matches.map(o => `
           <div class="search-hit-item" onclick="focusMatchedOrder('${escAttr(o.orderId)}')">
-            <strong>#${esc(o.orderId || "")}</strong> • <span>${esc(getCustomerName(o))}</span> • <span class="badge ${st === "Completed" ? "b-done" : st === "Rejected" ? "b-reject" : "b-pending"}">${esc(st)}</span>
-            <div class="muted">ID: ${esc(pid + sid)} • ${esc(o.packageName || "")} • ${amt.toLocaleString()} MMK</div>
+            <strong>#${esc(o.orderId)}</strong> • <span>${esc(getCustomerName(o))}</span> • <span>${esc(o.packageName || "")}</span>
           </div>
-        `;
-      }).join("");
+        `).join("");
       box.classList.add("show");
     }
 
@@ -2981,30 +2753,20 @@
       let cur = "", q = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
-        if (ch === '"') {
-          if (q && line[i + 1] === '"') { cur += '"'; i += 1; }
-          else { q = !q; }
-        } else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
-        else { cur += ch; }
+        if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i += 1; } else { q = !q; } }
+        else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
+        else cur += ch;
       }
       res.push(cur.trim());
       return res;
     }
 
     function stripEmojiAndSymbols(s) {
-      return String(s || "")
-        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{25A0}-\u{25FF}◆◇★☆•]+/gu, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+      return String(s || "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{25A0}-\u{25FF}◆◇★☆•]+/gu, " ").replace(/\s+/g, " ").trim();
     }
 
     function normalizePkgKey(s) {
-      return stripEmojiAndSymbols(s)
-        .toLowerCase()
-        .replace(/\(.*?\)|\[.*?\]/g, " ")
-        .replace(/\bx\d+\b/gi, " ")
-        .replace(/[^a-z0-9\u1000-\u109f]+/g, " ")
-        .trim();
+      return stripEmojiAndSymbols(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, " ").replace(/\bx\d+\b/gi, " ").replace(/[^a-z0-9\u1000-\u109f]+/g, " ").trim();
     }
 
     function normalizeServerKey(s) {
@@ -3016,9 +2778,6 @@
       if (low.includes("philippines") || low.includes("ph")) return "philippines";
       if (low.includes("singapore") || low.includes("sg")) return "singapore";
       if (low.includes("indonesia") || low.includes("indo") || low.includes("id")) return "indonesia";
-      if (low.includes("russia") || low.includes("ru")) return "russia";
-      if (low.includes("turkey") || low.includes("tr")) return "turkey";
-      if (low.includes("taiwan") || low.includes("tw")) return "taiwan";
       return low;
     }
 
@@ -3036,45 +2795,26 @@
         const lines = (await r.text()).split(/\r?\n/).filter(x => x.trim());
         if (lines.length < 2) return;
         const headers = parseCsvLine(lines[0]).map(x => String(x || "").trim().toLowerCase());
-
         let gIdx = headers.findIndex(x => x.includes("game"));
         let sIdx = headers.findIndex(x => x.includes("server") || x.includes("region") || x.includes("zone"));
         let pIdx = headers.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("item") || x.includes("name") || x.includes("title") || x.includes("pack"));
         const cIdx = headers.findIndex(x => x === "cost" || x.includes("cost") || x.includes("buy") || x.includes("capital") || x.includes("wholesale") || x.includes("အရင်း"));
-
-        if (gIdx < 0) gIdx = 0;
-        if (sIdx < 0) sIdx = 1;
-        if (pIdx < 0) pIdx = 2;
-        if (cIdx < 0) {
-          sheetCostMap = new Map();
-          sheetEntries = [];
-          recomputeProfitAndUsers();
-          renderOrdersView();
-          return;
-        }
+        if (gIdx < 0) gIdx = 0; if (sIdx < 0) sIdx = 1; if (pIdx < 0) pIdx = 2;
+        if (cIdx < 0) { sheetCostMap = new Map(); sheetEntries = []; recomputeProfitAndUsers(); renderOrdersView(); return; }
 
         const map = new Map();
         const entries = [];
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCsvLine(lines[i]);
-          const rawGame = String(cols[gIdx] || "").trim();
-          const rawServer = String(cols[sIdx] || "").trim();
           const rawName = String(cols[pIdx] || "").trim();
           const costVal = parseMoneyNum(cols[cIdx]);
           if (!rawName || !Number.isFinite(costVal) || costVal <= 0) continue;
-
-          const low = stripEmojiAndSymbols(rawName).toLowerCase();
           const norm = normalizePkgKey(rawName);
-          const gameKey = normalizeGameKey(rawGame);
-          const serverKey = normalizeServerKey(rawServer);
-
-          entries.push({ rawName, low, norm, gameKey, serverKey, cost: costVal });
-
-          const fullKey = `${gameKey}|${serverKey}|${norm}`;
-          if (!map.has(fullKey)) map.set(fullKey, costVal);
+          const gameKey = normalizeGameKey(cols[gIdx] || "");
+          const serverKey = normalizeServerKey(cols[sIdx] || "");
+          entries.push({ rawName, low: stripEmojiAndSymbols(rawName).toLowerCase(), norm, gameKey, serverKey, cost: costVal });
           if (!map.has(norm)) map.set(norm, costVal);
         }
-
         sheetCostMap = map;
         sheetEntries = entries;
         recomputeProfitAndUsers();
@@ -3087,50 +2827,25 @@
       const cleanName = stripEmojiAndSymbols(nameStr).toLowerCase();
       const norm = normalizePkgKey(nameStr);
       if (!norm || sheetEntries.length === 0) return 0;
-
       let gKey = normalizeGameKey(gameStr);
       let sKey = normalizeServerKey(serverStr);
-
-      if (!sKey || sKey === "all") {
-        const bracketMatch = String(nameStr || "").match(/\[(.*?)\]|\((.*?)\)/);
-        if (bracketMatch) sKey = normalizeServerKey(bracketMatch[1] || bracketMatch[2] || "");
-      }
       if (!gKey) {
-        if (cleanName.includes("uc") || cleanName.includes("wow coin") || cleanName.includes("prime") || cleanName.includes("elite pass")) gKey = "pubg";
-        else if (cleanName.includes("diamond") || cleanName.includes("weekly pass") || cleanName.includes("twilight") || cleanName.includes("monthly epic")) gKey = "mlbb";
+        if (cleanName.includes("uc") || cleanName.includes("wow coin") || cleanName.includes("prime")) gKey = "pubg";
+        else if (cleanName.includes("diamond") || cleanName.includes("weekly pass") || cleanName.includes("twilight")) gKey = "mlbb";
       }
-
-      const pool = sheetEntries.filter(e => {
-        if (gKey && e.gameKey && e.gameKey !== gKey) return false;
-        if (sKey && sKey !== "all" && e.serverKey && e.serverKey !== "all" && e.serverKey !== sKey) return false;
-        return true;
-      });
-
+      const pool = sheetEntries.filter(e => (!gKey || !e.gameKey || e.gameKey === gKey) && (!sKey || sKey === "all" || !e.serverKey || e.serverKey === "all" || e.serverKey === sKey));
       const candidates = pool.length > 0 ? pool : sheetEntries;
-      for (const e of candidates) {
-        if (e.norm === norm || e.low === cleanName) return e.cost;
-      }
+      for (const e of candidates) { if (e.norm === norm || e.low === cleanName) return e.cost; }
       const sorted = [...candidates].sort((a, b) => (b.norm || b.low).length - (a.norm || a.low).length);
-      for (const e of sorted) {
-        if (e.norm && e.norm.length >= 2 && (` ${norm} `.includes(` ${e.norm} `) || norm.startsWith(e.norm))) {
-          return e.cost;
-        }
-      }
+      for (const e of sorted) { if (e.norm && e.norm.length >= 2 && (` ${norm} `.includes(` ${e.norm} `) || norm.startsWith(e.norm))) return e.cost; }
       return 0;
     }
 
     function estimateOrderCost(order) {
       if (Array.isArray(order.items) && order.items.length > 0) {
-        return order.items.reduce((sum, it) => {
-          const itemPkg = it.name || it.packageName || "";
-          const itemGame = it.game || order.game || "";
-          const itemServer = it.server || it.serverId || order.server || order.serverId || "";
-          const qty = Math.max(1, Number(it.qty || 1));
-          return sum + (lookupCostForName(itemPkg, itemGame, itemServer) * qty);
-        }, 0);
+        return order.items.reduce((sum, it) => sum + (lookupCostForName(it.name || it.packageName || "", it.game || order.game || "", it.server || it.serverId || order.server || order.serverId || "") * Math.max(1, Number(it.qty || 1))), 0);
       }
-      const qty = Math.max(1, Number(order.qty || order.quantity || 1));
-      return lookupCostForName(order.packageName || "", order.game || "", order.server || order.serverId || "") * qty;
+      return lookupCostForName(order.packageName || "", order.game || "", order.server || order.serverId || "") * Math.max(1, Number(order.qty || order.quantity || 1));
     }
 
     function isDoneOrder(status) {
@@ -3143,16 +2858,14 @@
     }
 
     function getOrdersInActivePeriod() {
-      if (periodFilter !== "today") return allOrders;
-      return allOrders.filter(o => isTodayTimestamp(parseOrderTimestamp(o)));
+      return periodFilter !== "today" ? allOrders : allOrders.filter(o => isTodayTimestamp(parseOrderTimestamp(o)));
     }
 
     function getConfirmedAccountingOrders() {
       return getOrdersInActivePeriod().filter(o => {
         if (!isDoneOrder(o.status)) return false;
         const confirmedTime = Number(o.doneAt || o.updatedAt || parseOrderTimestamp(o) || 0);
-        if (periodFilter === "all" && accountingStartAt > 0 && confirmedTime <= accountingStartAt) return false;
-        return true;
+        return !(periodFilter === "all" && accountingStartAt > 0 && confirmedTime <= accountingStartAt);
       });
     }
 
@@ -3163,30 +2876,20 @@
         const tMs = Number(o.doneAt || parseOrderTimestamp(o) || 0);
         if (!isDateOffset(tMs, dayOffset)) return;
         const amt = getOrderFinalAmount(o);
-        const cst = estimateOrderCost(o);
-        count += 1;
-        sales += amt;
-        profit += (amt - cst);
+        count += 1; sales += amt; profit += (amt - estimateOrderCost(o));
       });
       return { count, sales, profit };
     }
 
     function recomputeProfitAndUsers() {
       const uidSet = new Set(Object.keys(usersMap));
-      allOrders.forEach(o => {
-        if (o.userUid) uidSet.add(o.userUid);
-        else if (o.userEmail) uidSet.add(o.userEmail);
-      });
-      const totalUsers = Math.max(registeredUsersCount, uidSet.size);
+      allOrders.forEach(o => { if (o.userUid) uidSet.add(o.userUid); else if (o.userEmail) uidSet.add(o.userEmail); });
       const elUsers = document.getElementById("kpiUsers");
-      if (elUsers) elUsers.textContent = String(totalUsers);
+      if (elUsers) elUsers.textContent = String(Math.max(registeredUsersCount, uidSet.size));
 
       const confirmedOrders = getConfirmedAccountingOrders();
       let doneSales = 0, doneCost = 0;
-      confirmedOrders.forEach(o => {
-        doneSales += getOrderFinalAmount(o);
-        doneCost += estimateOrderCost(o);
-      });
+      confirmedOrders.forEach(o => { doneSales += getOrderFinalAmount(o); doneCost += estimateOrderCost(o); });
       const profit = doneSales - doneCost;
 
       const elCost = document.getElementById("kpiCost");
@@ -3196,10 +2899,9 @@
 
       const sumEl = document.getElementById("dailySalesSummary");
       if (sumEl) {
-        const scopeLbl = periodFilter === "today" ? (lang === "my" ? "[ယနေ့]" : "[Today]") : (lang === "my" ? "[အားလုံး]" : "[All]");
         sumEl.textContent = lang === "my"
-          ? `${scopeLbl} အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရငွေ: ${doneSales.toLocaleString()} MMK • အရင်း: ${doneCost.toLocaleString()} MMK • အမြတ်: ${profit.toLocaleString()} MMK`
-          : `${scopeLbl} Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} MMK • Cost: ${doneCost.toLocaleString()} MMK • Profit: ${profit.toLocaleString()} MMK`;
+          ? `အတည်ပြုပြီး (${confirmedOrders.length}) • ရောင်းရ: ${doneSales.toLocaleString()} • အရင်း: ${doneCost.toLocaleString()} • အမြတ်: ${profit.toLocaleString()} MMK`
+          : `Confirmed (${confirmedOrders.length}) • Sales: ${doneSales.toLocaleString()} • Cost: ${doneCost.toLocaleString()} • Profit: ${profit.toLocaleString()} MMK`;
       }
 
       const cmpBox = document.getElementById("todayVsYesterdayBox");
@@ -3207,12 +2909,10 @@
         const todayS = computeDaySummary(0);
         const yestS = computeDaySummary(-1);
         const diffSales = todayS.sales - yestS.sales;
-        const diffSign = diffSales >= 0 ? "+" : "";
         cmpBox.innerHTML = lang === "my"
-          ? `<strong>ယနေ့:</strong> ${todayS.count} ord (${todayS.sales.toLocaleString()} MMK • အမြတ် ${todayS.profit.toLocaleString()}) <br/><strong>မနေ့က:</strong> ${yestS.count} ord (${yestS.sales.toLocaleString()} MMK • အမြတ် ${yestS.profit.toLocaleString()}) • <span style="color:${diffSales >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:700;">${diffSign}${diffSales.toLocaleString()}</span>`
-          : `<strong>Today:</strong> ${todayS.count} ord (${todayS.sales.toLocaleString()} MMK • Profit ${todayS.profit.toLocaleString()}) <br/><strong>Yesterday:</strong> ${yestS.count} ord (${yestS.sales.toLocaleString()} MMK • Profit ${yestS.profit.toLocaleString()}) • <span style="color:${diffSales >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:700;">${diffSign}${diffSales.toLocaleString()}</span>`;
+          ? `ယနေ့: <strong>${todayS.count}</strong> (${todayS.sales.toLocaleString()}) • မနေ့က: <strong>${yestS.count}</strong> (${yestS.sales.toLocaleString()}) • <span style="color:${diffSales >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:700;">${diffSales >= 0 ? "+" : ""}${diffSales.toLocaleString()}</span>`
+          : `Today: <strong>${todayS.count}</strong> (${todayS.sales.toLocaleString()}) • Yesterday: <strong>${yestS.count}</strong> (${yestS.sales.toLocaleString()}) • <span style="color:${diffSales >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:700;">${diffSales >= 0 ? "+" : ""}${diffSales.toLocaleString()}</span>`;
       }
-
       updateToolbarCounters();
     }
 
@@ -3232,11 +2932,7 @@
 
     function updateFilterTabCounts(baseList) {
       let pCnt = 0, rCnt = 0, dCnt = 0;
-      baseList.forEach(o => {
-        if (isDoneOrder(o.status)) dCnt += 1;
-        else if (isRejectOrder(o.status)) rCnt += 1;
-        else pCnt += 1;
-      });
+      baseList.forEach(o => { if (isDoneOrder(o.status)) dCnt += 1; else if (isRejectOrder(o.status)) rCnt += 1; else pCnt += 1; });
       const bP = document.getElementById("fltBtnPending");
       const bR = document.getElementById("fltBtnReject");
       const bD = document.getElementById("fltBtnDone");
@@ -3252,34 +2948,21 @@
       const periodOrders = getOrdersInActivePeriod();
       updateFilterTabCounts(periodOrders);
       updateToolbarCounters();
+      renderAdminDutyBar();
 
-      const refCounts = new Map();
-      const pidCounts = new Map();
-      allOrders.forEach(x => {
-        const refKey = String(x.slipRef || "").trim().toLowerCase();
-        if (refKey) refCounts.set(refKey, (refCounts.get(refKey) || 0) + 1);
-        const pidKey = String(x.playerId || "").trim();
-        if (pidKey) pidCounts.set(pidKey, (pidCounts.get(pidKey) || 0) + 1);
-      });
-
-      const custStatsMap = getCustomerStatsMap();
       const curEmail = String(auth.currentUser?.email || "").trim().toLowerCase();
-
       const filtered = periodOrders.filter(o => {
         if (!o || !o.orderId) return false;
         if (!orderMatchesQuery(o, searchQuery)) return false;
-
         const finalAmt = getOrderFinalAmount(o);
         const orderCost = estimateOrderCost(o);
         const isLoss = (finalAmt - orderCost) < 0 && orderCost > 0;
         if (lossOnlyFilter && !isLoss) return false;
-
         if (mineOnlyFilter) {
           const claimedMe = String(o.claimedByEmail || "").trim().toLowerCase() === curEmail;
           const handledMe = String(o.handledBy || "").trim() === getCurrentAdminLabel();
           if (!claimedMe && !handledMe) return false;
         }
-
         if (searchQuery || mineOnlyFilter || lossOnlyFilter) return true;
         if (orderFilter === "pending" && (isDoneOrder(o.status) || isRejectOrder(o.status))) return false;
         if (orderFilter === "reject" && !isRejectOrder(o.status)) return false;
@@ -3303,19 +2986,10 @@
         const dispStatus = done ? "Completed" : rej ? "Rejected" : "Pending";
         const custName = getCustomerName(o);
         const isBanned = Boolean(o.userUid && usersMap[o.userUid]?.banned);
-        const isTargetedUser = Boolean(
-          currentDiscount?.active &&
-          (currentDiscount.mode === "all" || (currentDiscount.targetUid && o.userUid === currentDiscount.targetUid))
-        );
         const finalAmt = getOrderFinalAmount(o);
-        const origAmt = getOrderOriginalAmount(o, finalAmt);
-        const discAmt = getOrderDiscountAmount(o, finalAmt, origAmt);
         const orderCost = estimateOrderCost(o);
-        const costMissing = orderCost <= 0 && finalAmt > 0;
         const orderProfit = finalAmt - orderCost;
         const isLoss = orderProfit < 0 && orderCost > 0;
-        const amtText = finalAmt.toLocaleString() + " MMK";
-        const discTag = discAmt > 0 ? ` <span class="muted" style="text-decoration:line-through;">${origAmt.toLocaleString()}</span> <span class="badge b-done">-${discAmt.toLocaleString()}</span>` : "";
         const pid = o.playerId || "";
         const sid = (o.serverId && o.serverId !== "-") ? o.serverId : "";
         const slipSrc = getOrderSlipSource(o);
@@ -3324,6 +2998,7 @@
         const durationBadge = done ? getProcessingDurationLabel(o) : "";
         const isRejectOpen = openRejectOrderId === o.orderId;
         const isQuickOpen = openQuickReplyOrderId === o.orderId;
+        const isMoreOpen = openMoreOrderId === o.orderId;
         const isConfirmOpen = pendingConfirmAction && pendingConfirmAction.orderId === o.orderId;
         const targetLabel = pendingConfirmAction?.type === "done" ? "Completed" : "Pending";
         const savedNote = String(o.adminNote || "").trim();
@@ -3335,33 +3010,18 @@
         const isClaimedByMe = Boolean(claimedByEmail && claimedByEmail === curEmail);
         const handledBy = String(o.handledBy || "").trim();
 
-        const refKey = String(o.slipRef || "").trim().toLowerCase();
-        const isDupRef = Boolean(refKey && (refCounts.get(refKey) || 0) > 1);
-        const pidKey = String(o.playerId || "").trim();
-        const isDupPid = Boolean(pidKey && (pidCounts.get(pidKey) || 0) > 1);
-
-        const cStat = o.userUid ? custStatsMap.get(o.userUid) : null;
-        const histText = cStat ? ` (${cStat.doneCount}D/${cStat.rejectCount}R)` : "";
-
-        const quickButtonsHtml = presets.map(rText =>
-          `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`
-        ).join("");
-
-        const quickReplyHtml = quickTpls.map((qt, idx) =>
-          `<button type="button" class="btn btn-sec btn-xs" onclick="sendOrderQuickReply('${escAttr(o.orderId)}', ${idx})">${esc(qt.label)}</button>`
-        ).join("");
+        const quickButtonsHtml = presets.map(rText => `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`).join("");
+        const quickReplyHtml = quickTpls.map((qt, idx) => `<button type="button" class="btn btn-sec btn-xs" onclick="sendOrderQuickReply('${escAttr(o.orderId)}', ${idx})">${esc(qt.label)}</button>`).join("");
 
         return `
           <div class="order-card ${isLoss ? "loss-card" : ""}">
             <div class="order-head">
               <strong>#${esc(o.orderId || "")}</strong>
               <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
-                ${claimedBy ? `<span class="claim-pill">🔒 ${esc(t("claimedByPrefix"))} ${esc(claimedBy)}</span>` : ""}
+                ${claimedBy ? `<span class="claim-pill">🔒 ${esc(claimedBy)}</span>` : ""}
                 ${durationBadge ? `<span class="badge b-done">${esc(durationBadge)}</span>` : ""}
                 ${isLoss ? `<span class="badge b-reject">⚠️ LOSS</span>` : ""}
                 ${ageInfo.expired ? `<span class="badge b-reject">⏰ EXPIRED</span>` : ""}
-                ${isDupRef ? `<span class="badge b-reject">! DUP REF</span>` : ""}
-                ${isDupPid ? `<span class="badge b-pending">! DUP ID</span>` : ""}
                 <span class="badge ${cls}">${esc(dispStatus)}</span>
                 <button type="button" class="btn btn-bad btn-xs" onclick="deleteOrder('${escAttr(o.orderId)}')">${esc(t("delBtn"))}</button>
               </div>
@@ -3375,7 +3035,7 @@
             ${handledBy ? `<div class="handled-tag">✅ ${esc(t("handledByPrefix"))} ${esc(handledBy)}</div>` : ""}
 
             <div class="order-user-line">
-              <span>${esc(custName)}${esc(histText)}${isTargetedUser ? ` <span class="badge b-done">PROMO</span>` : ""}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
+              <span>${esc(custName)}${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}</span>
               <div style="display:flex; gap:4px; align-items:center;">
                 ${isPending ? (
                   isClaimedByMe
@@ -3390,43 +3050,45 @@
               </div>
             </div>
 
-            <div class="order-pkg-line">${esc(o.packageName || "")} — <span style="color:var(--ok);">${esc(amtText)}</span>${discTag}</div>
+            <div class="order-pkg-line">${esc(o.packageName || "")} — <span style="color:var(--ok);">${finalAmt.toLocaleString()} MMK</span></div>
 
             <div class="detail-box">
               <div class="detail-row">
-                <span><strong>${lang === "my" ? "အရင်း" : "Cost"}:</strong> ${orderCost.toLocaleString()} MMK${costMissing ? ` <span style="color:var(--warn); font-weight:800;">(!)</span>` : ""} • <strong>${lang === "my" ? "အမြတ်" : "Profit"}:</strong> <span style="color:${orderProfit >= 0 ? "var(--ok)" : "var(--bad)"}; font-weight:800;">${orderProfit.toLocaleString()} MMK${isLoss ? " ⚠️ LOSS" : ""}</span></span>
-              </div>
-              <div class="detail-row">
-                <span><strong>ID:</strong> ${esc(pid || "-")} ${sid ? `(${esc(sid)})` : ""}${o.ign ? ` • ${esc(o.ign)}` : ""}</span>
-                <div style="display:flex; gap:4px;">
-                  ${pid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(pid)}')">${esc(t("copyIdBtn"))}</button>` : ""}
-                  ${sid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(sid)}')">${esc(t("copySrvBtn"))}</button>` : ""}
+                <span><strong>ID:</strong> ${esc(pid || "-")} ${sid ? `(${esc(sid)})` : ""}</span>
+                <div style="display:flex; gap:3px;">
+                  ${pid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(pid)}')">ID</button>` : ""}
+                  ${sid ? `<button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(sid)}')">SRV</button>` : ""}
                 </div>
               </div>
-              ${o.rejectReason ? `<div class="detail-row" style="color:var(--bad);"><span><strong>Reason:</strong> ${esc(o.rejectReason)}</span></div>` : ""}
-
+              <div class="muted" style="margin-top:3px;">
+                Profit: <strong style="color:${orderProfit >= 0 ? "var(--ok)" : "var(--bad)"};">${orderProfit.toLocaleString()} MMK</strong> (Cost ${orderCost.toLocaleString()})
+              </div>
+              ${o.rejectReason ? `<div class="muted" style="color:var(--bad); margin-top:2px;">Reason: ${esc(o.rejectReason)}</div>` : ""}
               ${savedNote ? `<div class="saved-note-pill">📝 ${esc(savedNote)}</div>` : ""}
-              ${internalNote ? `<div class="internal-note-pill">🔒 ${esc(t("internalNoteLbl"))}: ${esc(internalNote)}${o.internalNoteBy ? ` (${esc(o.internalNoteBy)})` : ""}</div>` : ""}
-
-              <div class="note-save-row">
-                <input id="orderNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5.5px 8px; font-size:10.5px; flex:1;" placeholder="${lang === "my" ? "မှတ်စု အသစ်ရေးရန်..." : "Add/update note..."}" value="${escAttr(savedNote)}" />
-                <button type="button" class="btn btn-sec btn-xs" onclick="saveOrderNote('${escAttr(o.orderId)}')">${lang === "my" ? "မှတ်မည်" : "Save"}</button>
-              </div>
-
-              <div class="note-save-row">
-                <input id="internalNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5.5px 8px; font-size:10.5px; flex:1;" placeholder="${escAttr(t("internalNotePh"))}" value="${escAttr(internalNote)}" />
-                <button type="button" class="btn btn-warn btn-xs" onclick="saveOrderInternalNote('${escAttr(o.orderId)}')">🔒 ${lang === "my" ? "တွဲဖက်မှတ်စု" : "Internal"}</button>
-              </div>
+              ${internalNote ? `<div class="internal-note-pill">🔒 ${esc(internalNote)}</div>` : ""}
 
               <div class="detail-actions">
                 <button type="button" class="btn btn-primary btn-xs" onclick="claimAndCopyOrderAll('${escAttr(o.orderId)}')">${esc(t("claimCopyAllBtn"))}</button>
-                <button type="button" class="btn btn-sec btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-xs" onclick="openSlipModal('${escAttr(o.orderId)}')">${esc(t("viewSlipBtn"))}${slipSrc ? " ✓" : ""}</button>
-                <button type="button" class="btn btn-sec btn-xs" onclick="openEditOrderModal('${escAttr(o.orderId)}')">✏️ Edit</button>
-                <button type="button" class="btn btn-sec btn-xs" onclick="toggleQuickReplyDrawer('${escAttr(o.orderId)}')">💬 Quick ${isQuickOpen ? "▴" : "▾"}</button>
+                <button type="button" class="btn btn-sec btn-xs" onclick="toggleOrderMoreDrawer('${escAttr(o.orderId)}')">⚙️ More ${isMoreOpen ? "▴" : "▾"}</button>
               </div>
 
-              <div class="quick-reply-drawer ${isQuickOpen ? "show" : ""}">${quickReplyHtml}</div>
+              <div class="more-drawer ${isMoreOpen ? "show" : ""}">
+                <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:5px;">
+                  <button type="button" class="btn btn-sec btn-xs" onclick="copyOrderAll('${escAttr(o.orderId)}')">${esc(t("copyAllBtn"))}</button>
+                  <button type="button" class="btn btn-sec btn-xs" onclick="openEditOrderModal('${escAttr(o.orderId)}')">✏️ Edit</button>
+                  <button type="button" class="btn btn-sec btn-xs" onclick="toggleQuickReplyDrawer('${escAttr(o.orderId)}')">💬 Quick</button>
+                </div>
+                <div class="quick-reply-drawer ${isQuickOpen ? "show" : ""}">${quickReplyHtml}</div>
+                <div class="note-save-row">
+                  <input id="orderNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5px 7px; font-size:10px; flex:1;" placeholder="Order note..." value="${escAttr(savedNote)}" />
+                  <button type="button" class="btn btn-sec btn-xs" onclick="saveOrderNote('${escAttr(o.orderId)}')">Save</button>
+                </div>
+                <div class="note-save-row">
+                  <input id="internalNoteInp-${escAttr(o.orderId)}" type="text" class="ctrl" style="padding:5px 7px; font-size:10px; flex:1;" placeholder="${escAttr(t("internalNotePh"))}" value="${escAttr(internalNote)}" />
+                  <button type="button" class="btn btn-warn btn-xs" onclick="saveOrderInternalNote('${escAttr(o.orderId)}')">🔒 Note</button>
+                </div>
+              </div>
             </div>
 
             <div class="row-3">
@@ -3436,7 +3098,7 @@
             </div>
 
             <div class="confirm-action-box ${isConfirmOpen ? "show" : ""}">
-              <div style="font-size:10.5px; font-weight:700; margin-bottom:7px;">${esc(t("askConfirmPrefix"))} <strong>${esc(targetLabel)}</strong> ${esc(t("askConfirmSuffix"))}</div>
+              <div style="font-size:10px; font-weight:700; margin-bottom:6px;">${esc(t("askConfirmPrefix"))} <strong>${esc(targetLabel)}</strong> ${esc(t("askConfirmSuffix"))}</div>
               <div class="row-2">
                 <button type="button" class="btn btn-ok btn-sm" onclick="executeConfirmedOrderAction()">${esc(t("confirmYesBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-sm" onclick="cancelOrderConfirm()">${esc(t("confirmNoBtn"))}</button>
@@ -3447,7 +3109,7 @@
               <label class="label" style="color:var(--bad);">${esc(t("rejectReasonLbl"))}</label>
               <div class="quick-reasons">${quickButtonsHtml}</div>
               <input id="rejectInput-${escAttr(o.orderId)}" type="text" class="ctrl" placeholder="${escAttr(t("rejectReasonPh"))}" value="${escAttr(o.rejectReason || "")}" />
-              <div class="row-2" style="margin-top:7px;">
+              <div class="row-2" style="margin-top:6px;">
                 <button type="button" class="btn btn-bad btn-sm" onclick="confirmRejectOrder('${escAttr(o.orderId)}')">${esc(t("confirmRejectBtn"))}</button>
                 <button type="button" class="btn btn-sec btn-sm" onclick="cancelRejectPrompt()">${esc(t("cancelBtn"))}</button>
               </div>
@@ -3458,25 +3120,16 @@
     }
 
     setInterval(() => {
-      if (allOrders.some(o => !isDoneOrder(o.status) && !isRejectOrder(o.status))) {
-        renderOrdersView();
-      }
+      if (allOrders.some(o => !isDoneOrder(o.status) && !isRejectOrder(o.status))) renderOrdersView();
     }, 30000);
 
     window.askOrderConfirm = function(orderId, type) {
       openRejectOrderId = null;
-      if (pendingConfirmAction && pendingConfirmAction.orderId === orderId && pendingConfirmAction.type === type) {
-        pendingConfirmAction = null;
-      } else {
-        pendingConfirmAction = { orderId, type };
-      }
+      pendingConfirmAction = (pendingConfirmAction && pendingConfirmAction.orderId === orderId && pendingConfirmAction.type === type) ? null : { orderId, type };
       renderOrdersView();
     };
 
-    window.cancelOrderConfirm = function() {
-      pendingConfirmAction = null;
-      renderOrdersView();
-    };
+    window.cancelOrderConfirm = function() { pendingConfirmAction = null; renderOrdersView(); };
 
     window.executeConfirmedOrderAction = async function() {
       if (!pendingConfirmAction) return;
@@ -3490,20 +3143,12 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const actor = getCurrentAdminLabel();
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          status: "Done",
-          rejectReason: "",
-          doneAt: Date.now(),
-          handledBy: actor,
-          claimedBy: "",
-          claimedByEmail: "",
-          claimedAt: 0
-        });
+        await update(ref(db, `orders/${orderId}`), { status: "Done", rejectReason: "", doneAt: Date.now(), handledBy: actor, claimedBy: "", claimedByEmail: "", claimedAt: 0 });
         openRejectOrderId = null;
         orderFilter = "done";
         document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "done"));
         renderOrdersView();
-        pushNotification(`${t("doneDoneToast")} (#${orderId} • ${actor})`);
+        pushNotification(`${t("doneDoneToast")} (#${orderId})`);
       } catch (e) { showToast(e.message); }
     }
 
@@ -3511,13 +3156,7 @@
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const actor = getCurrentAdminLabel();
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          status: "Pending",
-          rejectReason: "",
-          doneAt: 0,
-          refundedAt: Date.now(),
-          handledBy: actor
-        });
+        await update(ref(db, `orders/${orderId}`), { status: "Pending", rejectReason: "", doneAt: 0, refundedAt: Date.now(), handledBy: actor });
         openRejectOrderId = null;
         orderFilter = "pending";
         document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "pending"));
@@ -3533,27 +3172,14 @@
       if (openRejectOrderId) setTimeout(() => document.getElementById(`rejectInput-${orderId}`)?.focus(), 40);
     };
 
-    window.cancelRejectPrompt = function() {
-      openRejectOrderId = null;
-      renderOrdersView();
-    };
+    window.cancelRejectPrompt = function() { openRejectOrderId = null; renderOrdersView(); };
 
     window.confirmRejectOrder = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const inp = document.getElementById(`rejectInput-${orderId}`);
-      const reason = inp?.value.trim() || (lang === "my" ? "အချက်အလက် မကိုက်ညီပါ။" : "Order details could not be verified.");
+      const reason = document.getElementById(`rejectInput-${orderId}`)?.value.trim() || "Rejected";
       const actor = getCurrentAdminLabel();
       try {
-        await update(ref(db, `orders/${orderId}`), {
-          status: "Reject",
-          rejectReason: reason,
-          doneAt: 0,
-          rejectedAt: Date.now(),
-          handledBy: actor,
-          claimedBy: "",
-          claimedByEmail: "",
-          claimedAt: 0
-        });
+        await update(ref(db, `orders/${orderId}`), { status: "Reject", rejectReason: reason, doneAt: 0, rejectedAt: Date.now(), handledBy: actor, claimedBy: "", claimedByEmail: "", claimedAt: 0 });
         openRejectOrderId = null;
         orderFilter = "reject";
         document.querySelectorAll(".flt-btn[data-flt]").forEach(b => b.classList.toggle("active", b.dataset.flt === "reject"));
@@ -3564,8 +3190,7 @@
 
     window.deleteOrder = async function(orderId) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      if (!orderId) return;
-      if (!confirm(`${t("confirmDelOrder")} (#${orderId})`)) return;
+      if (!orderId || !confirm(`${t("confirmDelOrder")} (#${orderId})`)) return;
       try {
         await remove(ref(db, `orders/${orderId}`));
         knownOrderIds.delete(orderId);
@@ -3580,23 +3205,13 @@
       const totalSales = confirmedOrders.reduce((s, o) => s + getOrderFinalAmount(o), 0);
       const totalCost = confirmedOrders.reduce((s, o) => s + estimateOrderCost(o), 0);
       const totalProfit = totalSales - totalCost;
-      const lines = [
-        `SafeZone Daily Sales Slip (${todayKey})`,
-        `Confirmed Orders: ${confirmedOrders.length}`,
-        `Total Sales: ${totalSales.toLocaleString()} MMK`,
-        `Total Cost: ${totalCost.toLocaleString()} MMK`,
-        `Net Profit: ${totalProfit.toLocaleString()} MMK`,
-        `----------------------------------------`,
-        ...confirmedOrders.map(o => `${o.orderId} | ${formatOrderDateTime(parseOrderTimestamp(o))} | ${getCustomerName(o)} | ${o.packageName} | ${getOrderFinalAmount(o).toLocaleString()} MMK`)
-      ];
-      const slipText = lines.join("\n");
-      const slipBase64 = btoa(unescape(encodeURIComponent(slipText)));
+      const slipText = [`SafeZone Daily Sales Slip (${todayKey})`, `Orders: ${confirmedOrders.length}`, `Sales: ${totalSales.toLocaleString()} MMK`, `Profit: ${totalProfit.toLocaleString()} MMK`].join("\n");
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify({
             action: "daily_slip", date: todayKey, fileName: `SafeZone_Daily_Slip_${todayKey}.txt`,
-            slipBase64, slipMimeType: "text/plain",
+            slipBase64: btoa(unescape(encodeURIComponent(slipText))), slipMimeType: "text/plain",
             summary: { date: todayKey, orders: confirmedOrders.length, totalSales, totalCost, totalProfit }
           })
         });
@@ -3610,44 +3225,19 @@
 
     onValue(ref(db, "users"), snap => {
       const v = snap.val() || {};
-      usersMap = v;
-      registeredUsersCount = Object.keys(v).length;
-      recomputeProfitAndUsers();
-      renderSearchQuickMatches();
-      renderOrdersView();
-      renderBannedUsersList();
-      renderDiscountStatus();
-      rebuildChatThreadDropdown();
+      usersMap = v; registeredUsersCount = Object.keys(v).length;
+      recomputeProfitAndUsers(); renderSearchQuickMatches(); renderOrdersView(); renderBannedUsersList(); renderDiscountStatus(); rebuildChatThreadDropdown();
     }, () => {});
 
     onValue(ref(db, "orders"), snap => {
       const v = snap.val() || {};
-      const list = Object.entries(v)
-        .map(([k, val]) => ({ orderId: k, ...(val || {}) }))
-        .filter(Boolean)
-        .sort((a, b) => parseOrderTimestamp(b) - parseOrderTimestamp(a));
+      const list = Object.entries(v).map(([k, val]) => ({ orderId: k, ...(val || {}) })).filter(Boolean).sort((a, b) => parseOrderTimestamp(b) - parseOrderTimestamp(a));
       let newArrivedCount = 0;
-      list.forEach(o => {
-        if (o.orderId && !knownOrderIds.has(o.orderId)) {
-          if (!firstOrderLoad) newArrivedCount += 1;
-          knownOrderIds.add(o.orderId);
-        }
-      });
+      list.forEach(o => { if (o.orderId && !knownOrderIds.has(o.orderId)) { if (!firstOrderLoad) newArrivedCount += 1; knownOrderIds.add(o.orderId); } });
       firstOrderLoad = false;
-      if (newArrivedCount > 0) {
-        playAlertBeep();
-        pushNotification(`${t("newOrderAlert")} (+${newArrivedCount})`, "orders");
-      }
+      if (newArrivedCount > 0) { playAlertBeep(); pushNotification(`${t("newOrderAlert")} (+${newArrivedCount})`, "orders"); }
       allOrders = list;
-      recomputeProfitAndUsers();
-      renderSearchQuickMatches();
-      renderOrdersView();
-      renderDiscountStatus();
-
-      const todayKey = new Date().toISOString().slice(0, 10);
-      if (isAllowedAdmin(auth.currentUser) && localStorage.getItem("sz_last_daily_slip") !== todayKey && allOrders.length > 0) {
-        exportDailySalesSlip(false);
-      }
+      recomputeProfitAndUsers(); renderSearchQuickMatches(); renderOrdersView(); renderDiscountStatus();
     }, () => {});
 
     window.postTicker = async function() {
@@ -3670,18 +3260,13 @@
       try {
         await remove(ref(db, `topTickers/${id}`));
         const remaining = tickerPosts.filter(x => x.id !== id);
-        if (remaining.length > 0) {
-          await set(ref(db, "ticker"), { active: true, text: remaining[0].text || "", id: remaining[0].id, updatedAt: Date.now() });
-        } else {
-          await set(ref(db, "ticker"), { active: false, text: "", id: "", updatedAt: Date.now() });
-        }
+        await set(ref(db, "ticker"), remaining.length > 0 ? { active: true, text: remaining[0].text || "", id: remaining[0].id, updatedAt: Date.now() } : { active: false, text: "", id: "", updatedAt: Date.now() });
         pushNotification(t("tickerDeleted"));
       } catch (e) { showToast(e.message); }
     };
 
     onValue(ref(db, "topTickers"), snap => {
-      const v = snap.val() || {};
-      tickerPosts = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      tickerPosts = Object.entries(snap.val() || {}).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderTickerList();
     }, () => {});
 
@@ -3695,13 +3280,11 @@
       try {
         const now = Date.now();
         const bRef = push(ref(db, "homeBanners"));
-        const nextItem = { id: bRef.key, title, imageUrl, active: true, createdAt: now };
         await set(bRef, { title, imageUrl, active: true, createdAt: now });
-        const updatedList = [nextItem, ...homeBannersList];
+        const updatedList = [{ id: bRef.key, title, imageUrl, active: true, createdAt: now }, ...homeBannersList];
         const urls = updatedList.map(x => x.imageUrl).filter(Boolean);
         await set(ref(db, "banner"), { active: true, imageUrl: urls[0] || imageUrl, images: urls, updatedAt: now });
-        if (titleInp) titleInp.value = "";
-        if (imgInp) imgInp.value = "";
+        if (titleInp) titleInp.value = ""; if (imgInp) imgInp.value = "";
         pushNotification(t("bannerPublished"));
       } catch (e) { showToast(e.message); }
     };
@@ -3718,8 +3301,7 @@
     };
 
     onValue(ref(db, "homeBanners"), snap => {
-      const v = snap.val() || {};
-      homeBannersList = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      homeBannersList = Object.entries(snap.val() || {}).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderHomeBannerList();
     }, () => {});
 
@@ -3737,9 +3319,7 @@
         const inbRef = push(ref(db, "inboxNotices"));
         await set(inbRef, { title, body, imageUrl, createdAt: now });
         await set(ref(db, `announcements/${inbRef.key}`), { tag: "INBOX", type: "inbox", title, description: body, imageUrl, createdAt: now });
-        if (tInp) tInp.value = "";
-        if (bInp) bInp.value = "";
-        if (iInp) iInp.value = "";
+        if (tInp) tInp.value = ""; if (bInp) bInp.value = ""; if (iInp) iInp.value = "";
         pushNotification(t("inboxPublished"));
       } catch (e) { showToast(e.message); }
     };
@@ -3754,21 +3334,16 @@
     };
 
     onValue(ref(db, "inboxNotices"), snap => {
-      const v = snap.val() || {};
-      inboxItemsList = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      inboxItemsList = Object.entries(snap.val() || {}).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderInboxList();
     }, () => {});
 
     window.addPopupItem = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const tagInp = document.getElementById("popTag");
-      const titleInp = document.getElementById("popHeadingInp");
-      const descInp = document.getElementById("popDesc");
-      const imgInp = document.getElementById("popImg");
-      const tag = tagInp?.value.trim() || "PROMO";
-      const title = titleInp?.value.trim() || "";
-      const description = descInp?.value.trim() || "";
-      const imageUrl = imgInp?.value.trim() || "";
+      const tag = document.getElementById("popTag")?.value.trim() || "PROMO";
+      const title = document.getElementById("popHeadingInp")?.value.trim() || "";
+      const description = document.getElementById("popDesc")?.value.trim() || "";
+      const imageUrl = document.getElementById("popImg")?.value.trim() || "";
       if (!title && !description && !imageUrl) return showToast(t("emptyInputErr"));
       try {
         const now = Date.now();
@@ -3776,9 +3351,9 @@
         const payload = { id: pRef.key, active: true, tag, title, description, imageUrl, createdAt: now };
         await set(pRef, payload);
         await set(ref(db, "popup"), payload);
-        if (titleInp) titleInp.value = "";
-        if (descInp) descInp.value = "";
-        if (imgInp) imgInp.value = "";
+        document.getElementById("popHeadingInp").value = "";
+        document.getElementById("popDesc").value = "";
+        document.getElementById("popImg").value = "";
         pushNotification(t("popupPublished"));
       } catch (e) { showToast(e.message); }
     };
@@ -3788,19 +3363,13 @@
       try {
         await remove(ref(db, `popupItems/${id}`));
         const updated = popupItemsList.filter(x => x.id !== id);
-        if (updated.length > 0) {
-          const top = updated[0];
-          await set(ref(db, "popup"), { id: top.id, active: true, tag: top.tag || "PROMO", title: top.title || "", description: top.description || "", imageUrl: top.imageUrl || "" });
-        } else {
-          await set(ref(db, "popup"), { id: "", active: false, tag: "", title: "", description: "", imageUrl: "" });
-        }
+        await set(ref(db, "popup"), updated.length > 0 ? { id: updated[0].id, active: true, tag: updated[0].tag || "PROMO", title: updated[0].title || "", description: updated[0].description || "", imageUrl: updated[0].imageUrl || "" } : { id: "", active: false, tag: "", title: "", description: "", imageUrl: "" });
         pushNotification(t("popupDeleted"));
       } catch (e) { showToast(e.message); }
     };
 
     onValue(ref(db, "popupItems"), snap => {
-      const v = snap.val() || {};
-      popupItemsList = Object.entries(v).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      popupItemsList = Object.entries(snap.val() || {}).map(([id, x]) => ({ id, ...x })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderPopupList();
     }, () => {});
 
@@ -3812,21 +3381,12 @@
       document.getElementById("discModeSingleBtn")?.classList.toggle("active", discountMode === "single");
       const singleBox = document.getElementById("singleCustomerBox");
       if (singleBox) singleBox.style.display = (discountMode === "single") ? "block" : "none";
-
-      const fallbackUser = computeAllCustomersList()[0];
-      currentDiscount = {
-        mode,
-        active: Boolean(raw.active),
-        targetUid: mode === "all" ? "" : (raw.targetUid || fallbackUser?.uid || ""),
-        percent: Number(raw.percent ?? 0),
-        amount: Number(raw.amount ?? 0)
-      };
+      currentDiscount = { mode, active: Boolean(raw.active), targetUid: mode === "all" ? "" : (raw.targetUid || ""), percent: Number(raw.percent ?? 0), amount: Number(raw.amount ?? 0) };
       const pctEl = document.getElementById("discPct");
       const amtEl = document.getElementById("discAmt");
       if (pctEl && document.activeElement !== pctEl) pctEl.value = currentDiscount.percent;
       if (amtEl && document.activeElement !== amtEl) amtEl.value = currentDiscount.amount;
-      renderDiscountStatus();
-      renderOrdersView();
+      renderDiscountStatus(); renderOrdersView();
     }, () => {});
 
     window.saveDiscount = async function() {
@@ -3834,38 +3394,15 @@
       const percent = Math.max(0, Math.min(100, Number(document.getElementById("discPct").value || 0)));
       const amount = Math.max(0, Number(document.getElementById("discAmt").value || 0));
       const targetUid = discountMode === "all" ? "" : getEffectiveTargetUid();
-
-      if (discountMode === "single" && !targetUid) {
-        return showToast(lang === "my" ? "Discount ပေးချင်သော Customer ကို ရွေးပါ သို့မဟုတ် UID ရိုက်ထည့်ပါ။" : "Select a customer or enter a target UID.");
-      }
-
-      const payload = {
-        mode: discountMode,
-        active: percent > 0 || amount > 0,
-        exclusiveSingleUser: discountMode === "single",
-        targetUid,
-        percent,
-        amount,
-        updatedAt: Date.now()
-      };
-
-      await set(ref(db, "discount"), payload);
+      if (discountMode === "single" && !targetUid) return showToast("Select a customer or enter UID.");
+      await set(ref(db, "discount"), { mode: discountMode, active: percent > 0 || amount > 0, exclusiveSingleUser: discountMode === "single", targetUid, percent, amount, updatedAt: Date.now() });
       pushNotification(t("discountSaved"));
     };
 
     window.clearDiscount = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const targetUid = discountMode === "all" ? "" : getEffectiveTargetUid();
-      const payload = {
-        mode: discountMode,
-        active: false,
-        exclusiveSingleUser: discountMode === "single",
-        targetUid,
-        percent: 0,
-        amount: 0,
-        updatedAt: Date.now()
-      };
-      await set(ref(db, "discount"), payload);
+      await set(ref(db, "discount"), { mode: discountMode, active: false, exclusiveSingleUser: discountMode === "single", targetUid, percent: 0, amount: 0, updatedAt: Date.now() });
       pushNotification(t("discountReset"));
     };
 
@@ -3874,17 +3411,11 @@
       const title = document.getElementById("gaTitle").value.trim();
       const detail = document.getElementById("gaDetail").value.trim();
       const imageUrl = document.getElementById("gaImg").value.trim();
-      const startStr = document.getElementById("gaStartAt")?.value || "";
-      const endStr = document.getElementById("gaEndAt")?.value || "";
-      const startAt = startStr ? new Date(startStr).getTime() : 0;
-      const endAt = endStr ? new Date(endStr).getTime() : 0;
+      const startAt = document.getElementById("gaStartAt")?.value ? new Date(document.getElementById("gaStartAt").value).getTime() : 0;
+      const endAt = document.getElementById("gaEndAt")?.value ? new Date(document.getElementById("gaEndAt").value).getTime() : 0;
       if (!title && !detail) return showToast(t("emptyInputErr"));
       await push(ref(db, "giveaways"), { title, detail, imageUrl, startAt, endAt, createdAt: Date.now() });
-      document.getElementById("gaTitle").value = "";
-      document.getElementById("gaDetail").value = "";
-      document.getElementById("gaImg").value = "";
-      document.getElementById("gaStartAt").value = "";
-      document.getElementById("gaEndAt").value = "";
+      document.getElementById("gaTitle").value = ""; document.getElementById("gaDetail").value = ""; document.getElementById("gaImg").value = "";
       pushNotification(t("giveawayPublished"));
     };
 
@@ -3895,34 +3426,23 @@
     };
 
     onValue(ref(db, "giveaways"), snap => {
-      const v = snap.val() || {};
-      giveawaysList = Object.entries(v).map(([id, x]) => ({ id, ...x })).reverse();
+      giveawaysList = Object.entries(snap.val() || {}).map(([id, x]) => ({ id, ...x })).reverse();
       renderGiveawayList();
     }, () => {});
 
-    setInterval(() => { if (giveawaysList.length) renderGiveawayList(); }, 30000);
-
     function resolveThreadCustomerName(threadKey, threadObj) {
-      if (usersMap[threadKey]?.displayName && usersMap[threadKey].displayName.trim()) {
-        return usersMap[threadKey].displayName.trim();
-      }
+      if (usersMap[threadKey]?.displayName?.trim()) return usersMap[threadKey].displayName.trim();
       const msgs = Object.values(threadObj || {});
       for (let i = msgs.length - 1; i >= 0; i--) {
         const m = msgs[i];
-        if (m && m.sender !== "admin") {
-          if (m.senderName && m.senderName.trim()) return m.senderName.trim();
-          if (m.userEmail) return m.userEmail.split("@")[0];
-        }
+        if (m && m.sender !== "admin") return m.senderName?.trim() || m.userEmail?.split("@")[0] || threadKey;
       }
-      const linkedOrder = allOrders.find(o => o.userUid === threadKey);
-      if (linkedOrder) return getCustomerName(linkedOrder);
       return threadKey === "guest_thread" ? "Guest Customer" : threadKey;
     }
 
     function getThreadUnreadCount(threadKey) {
       const custCount = Object.values(chatsObj[threadKey] || {}).filter(m => m && m.sender !== "admin").length;
-      const seen = seenThreadMsgCounts[threadKey] ?? custCount;
-      return Math.max(0, custCount - seen);
+      return Math.max(0, custCount - (seenThreadMsgCounts[threadKey] ?? custCount));
     }
 
     function rebuildChatThreadDropdown() {
@@ -3931,11 +3451,8 @@
       const keys = Object.keys(chatsObj);
       if (!keys.includes("guest_thread")) keys.unshift("guest_thread");
       sel.innerHTML = keys.map(k => {
-        const labelName = resolveThreadCustomerName(k, chatsObj[k]);
-        const unread = getThreadUnreadCount(k);
-        const unreadTag = unread > 0 ? ` (${unread})` : "";
-        const bannedTag = usersMap[k]?.banned ? " [BANNED]" : "";
-        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName + unreadTag + bannedTag)}</option>`;
+        const u = getThreadUnreadCount(k);
+        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(resolveThreadCustomerName(k, chatsObj[k]) + (u > 0 ? ` (${u})` : "") + (usersMap[k]?.banned ? " [BANNED]" : ""))}</option>`;
       }).join("");
     }
 
@@ -3945,15 +3462,7 @@
       const msgs = Object.values(threadData || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
       box.innerHTML = msgs.map(m => {
         const isAdm = m.sender === "admin";
-        const senderLbl = isAdm ? (m.senderName || "Admin") : (m.senderName || m.userEmail || resolveThreadCustomerName(activeThread, threadData));
-        const ts = parseOrderTimestamp(m);
-        const tm = ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-        return `
-          <div class="msg ${isAdm ? "admin" : "customer"}">
-            <div>${esc(m.text || "")}</div>
-            <div class="msg-meta">${esc(senderLbl)} ${tm ? "• " + tm : ""}</div>
-          </div>
-        `;
+        return `<div class="msg ${isAdm ? "admin" : "customer"}"><div>${esc(m.text || "")}</div><div class="msg-meta">${esc(isAdm ? (m.senderName || "Admin") : (m.senderName || "Customer"))}</div></div>`;
       }).join("");
       box.scrollTop = box.scrollHeight;
     }
@@ -3963,15 +3472,10 @@
       markThreadAsRead(activeThread);
       recalculateChatUnreadTotals(false);
       rebuildChatThreadDropdown();
-
       if (typeof threadUnsub === "function") threadUnsub();
       threadUnsub = onValue(ref(db, `chats/${activeThread}`), snap => {
-        const data = snap.val() || {};
-        if (document.getElementById("panel-chat")?.classList.contains("active")) {
-          markThreadAsRead(activeThread);
-          recalculateChatUnreadTotals(false);
-        }
-        renderChatThread(data);
+        if (document.getElementById("panel-chat")?.classList.contains("active")) { markThreadAsRead(activeThread); recalculateChatUnreadTotals(false); }
+        renderChatThread(snap.val() || {});
       });
     };
 
@@ -4002,17 +3506,12 @@
         document.getElementById("adminContent").style.display = "none";
         return;
       }
-
       const authed = Boolean(u) && isAllowedAdmin(u);
       document.getElementById("loginCard").style.display = authed ? "none" : "block";
       document.getElementById("adminContent").style.display = authed ? "block" : "none";
       const info = document.getElementById("admSessionInfo");
       if (info) info.textContent = authed ? `${getAdminShortLabel(u.email)} (${u.email || u.uid})` : "";
-      if (authed) {
-        updateMyPresence(true);
-        loadSheetCosts();
-        selectThread(activeThread);
-      }
+      if (authed) { updateMyPresence(true); loadSheetCosts(); selectThread(activeThread); }
       renderAdminDutyBar();
     });
 
