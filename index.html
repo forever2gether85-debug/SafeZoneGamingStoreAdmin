@@ -248,6 +248,17 @@
       border: 1px solid rgba(245, 158, 11, 0.45);
       white-space: nowrap;
     }
+    .tier-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(34, 211, 238, 0.22));
+      color: var(--accent-2);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      white-space: nowrap;
+    }
     .lock-notice-bar {
       margin-top: 6px;
       padding: 5px 8px;
@@ -321,7 +332,6 @@
     }
     .alert-banner.show { display: flex; }
 
-    /* Stylish 5-Column Tab Bar */
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -937,7 +947,7 @@
     </div>
   </div>
 
-  <!-- 5. Customer Profile & Wallet Detail Modal -->
+  <!-- 5. Customer Profile, Card Tier & Wallet Detail Modal -->
   <div id="customerProfileModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="card-head-flex" style="margin-bottom:8px;">
@@ -1086,7 +1096,6 @@
             </div>
           </div>
 
-          <!-- Bulk Action Bar -->
           <div id="bulkActionBar" class="bulk-bar">
             <div style="display:flex; align-items:center; gap:6px;">
               <button type="button" class="btn btn-sec btn-xs" onclick="selectAllVisibleOrders()">All</button>
@@ -1108,14 +1117,12 @@
           <div id="dailySalesSummary" class="muted" style="margin-bottom:6px;"></div>
           <div id="todayVsYesterdayBox" class="compare-strip"></div>
 
-          <!-- Primary Status Filter -->
           <div class="filter-row">
             <button type="button" id="fltBtnPending" class="flt-btn active" data-flt="pending" onclick="setOrderFilter('pending')">Pending (0)</button>
             <button type="button" id="fltBtnReject" class="flt-btn" data-flt="reject" onclick="setOrderFilter('reject')">Rejected (0)</button>
             <button type="button" id="fltBtnDone" class="flt-btn" data-flt="done" onclick="setOrderFilter('done')">Completed (0)</button>
           </div>
 
-          <!-- Compact Chip Strip -->
           <div class="quick-chip-strip">
             <button type="button" id="perAllBtn" class="flt-btn active" onclick="setPeriodFilter('all')" data-t="perAll">All Time</button>
             <button type="button" id="perTodayBtn" class="flt-btn" onclick="setPeriodFilter('today')" data-t="perToday">Today</button>
@@ -1137,7 +1144,6 @@
           </div>
 
           <div id="searchQuickResults" class="search-results-box"></div>
-
           <div id="ordersList"></div>
         </div>
       </section>
@@ -1834,6 +1840,17 @@
     let orderViewingMap = {};
     let lastPublishedViewKey = "";
 
+    function resolveCustomerCardTier(userObj = {}, totalSpent = 0) {
+      const manualTier = String(userObj?.cardTier || "").trim().toUpperCase();
+      if (manualTier && manualTier !== "AUTO") {
+        if (["MEMBER", "ELITE", "VIP", "LEGEND"].includes(manualTier)) return manualTier;
+      }
+      if (totalSpent >= 500000) return "LEGEND";
+      if (totalSpent >= 200000) return "VIP";
+      if (totalSpent >= 50000) return "ELITE";
+      return "MEMBER";
+    }
+
     function isAllowedAdmin(user) {
       const email = String(user?.email || "").trim().toLowerCase();
       if (!email) return false;
@@ -1863,7 +1880,6 @@
       return Boolean(claimedEmail && claimedEmail !== curEmail);
     }
 
-    /* Real-Time Viewing / Typing Alert per Order */
     async function setOrderViewingActivity(orderId, activity = "viewing") {
       const u = auth.currentUser;
       if (!u || !isAllowedAdmin(u)) return;
@@ -1925,7 +1941,6 @@
       return `<span class="viewing-pill">👀 ${esc(v.label || "Co-Admin")} ${esc(actTxt)}</span>`;
     }
 
-    /* Admin Workload Counter */
     function getAdminWorkloadStats() {
       const stats = {};
       ALLOWED_ADMIN_EMAILS.forEach(em => {
@@ -2055,7 +2070,6 @@
       }
     });
 
-    /* Bulk / Batch Action */
     window.toggleBulkMode = function() {
       bulkMode = !bulkMode;
       if (!bulkMode) selectedOrderIds.clear();
@@ -3117,6 +3131,8 @@
             name: nm || cleanUid,
             email: uObj.email || fallbackEmail || "",
             walletBalance: wBal,
+            rawCardTier: String(uObj.cardTier || "AUTO").toUpperCase(),
+            cardTier: "MEMBER",
             banned: Boolean(uObj.banned),
             banReason: String(uObj.banReason || ""),
             lastActiveAt: lastAct,
@@ -3158,6 +3174,10 @@
         }
       });
 
+      map.forEach((entry, uid) => {
+        entry.cardTier = resolveCustomerCardTier(usersMap[uid] || {}, entry.totalSpent);
+      });
+
       return Array.from(map.values()).sort((a, b) => {
         if (b.doneCount !== a.doneCount) return b.doneCount - a.doneCount;
         if (b.totalSpent !== a.totalSpent) return b.totalSpent - a.totalSpent;
@@ -3172,10 +3192,9 @@
       return stats;
     }
 
-    /* Accurate Customer Active Count */
     function computeActiveCustomersCount(customersList) {
       const nowMs = Date.now();
-      const activeWindowMs = 30 * 24 * 60 * 60 * 1000; // 30 days active window
+      const activeWindowMs = 30 * 24 * 60 * 60 * 1000;
       const activeUsers = customersList.filter(c => {
         if (c.banned) return false;
         if (c.totalOrders > 0 || c.walletBalance > 0) return true;
@@ -3203,7 +3222,7 @@
       const allCust = computeAllCustomersList();
       const filtered = customerSearchQuery
         ? allCust.filter(c =>
-            [c.name, c.email, c.uid].some(v => String(v || "").toLowerCase().includes(customerSearchQuery))
+            [c.name, c.email, c.uid, c.cardTier].some(v => String(v || "").toLowerCase().includes(customerSearchQuery))
           )
         : allCust;
 
@@ -3223,6 +3242,7 @@
               <div style="min-width:0;">
                 <div class="synced-title">
                   ${esc(c.name)}
+                  <span class="tier-badge">${esc(c.cardTier)}</span>
                   ${c.banned ? ` <span class="badge b-reject">BANNED</span>` : ` <span class="badge b-done">ACTIVE</span>`}
                 </div>
                 <div class="synced-sub">${esc(c.email || c.uid)}</div>
@@ -3248,7 +3268,7 @@
       if (!c) return;
       const titleEl = document.getElementById("custProfileModalTitle");
       const bodyEl = document.getElementById("custProfileModalBody");
-      if (titleEl) titleEl.textContent = `👤 ${c.name}`;
+      if (titleEl) titleEl.textContent = `👤 ${c.name} (${c.cardTier})`;
       if (!bodyEl) return;
 
       const userOrders = allOrders.filter(o => o.userUid === c.uid).slice(0, 6);
@@ -3256,11 +3276,26 @@
         <div class="synced-item" style="margin-bottom:9px;">
           <div class="synced-sub"><strong>UID:</strong> ${esc(c.uid)} <button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(c.uid)}')">Copy</button></div>
           <div class="synced-sub"><strong>Email:</strong> ${esc(c.email || "-")}</div>
+          <div class="synced-sub"><strong>Card Type:</strong> <span class="tier-badge">${esc(c.cardTier)}</span> (${esc(c.rawCardTier)})</div>
           <div class="synced-sub"><strong>Status:</strong> ${c.banned ? `<span style="color:var(--bad); font-weight:800;">BANNED (${esc(c.banReason || "")})</span>` : `<span style="color:var(--ok); font-weight:800;">ACTIVE</span>`}</div>
           <div class="synced-sub" style="margin-top:4px; font-size:11.5px; color:var(--accent-2); font-weight:800;">
             💳 Current Wallet Balance: ${c.walletBalance.toLocaleString()} MMK
           </div>
           <div class="synced-sub">Completed Orders: <strong>${c.doneCount}</strong> • Total Spent: <strong>${c.totalSpent.toLocaleString()} MMK</strong></div>
+        </div>
+
+        <div class="field">
+          <label class="label">${lang === "my" ? "Member Card Type သတ်မှတ်ရန်" : "Member Card Type"}</label>
+          <div style="display:flex; gap:6px;">
+            <select id="custCardTierSel" class="ctrl" style="flex:1;">
+              <option value="AUTO" ${c.rawCardTier === "AUTO" ? "selected" : ""}>AUTO (Spending / Points)</option>
+              <option value="MEMBER" ${c.rawCardTier === "MEMBER" ? "selected" : ""}>MEMBER</option>
+              <option value="ELITE" ${c.rawCardTier === "ELITE" ? "selected" : ""}>ELITE</option>
+              <option value="VIP" ${c.rawCardTier === "VIP" ? "selected" : ""}>VIP</option>
+              <option value="LEGEND" ${c.rawCardTier === "LEGEND" ? "selected" : ""}>LEGEND</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveCustomerCardTier('${escAttr(c.uid)}')">Save Tier</button>
+          </div>
         </div>
 
         <div class="field">
@@ -3285,6 +3320,21 @@
         `).join("") : `<div class="muted">${lang === "my" ? "Order မှတ်တမ်း မရှိသေးပါ။" : "No orders yet."}</div>`}
       `;
       document.getElementById("customerProfileModal")?.classList.add("show");
+    };
+
+    window.saveCustomerCardTier = async function(uid) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const selVal = String(document.getElementById("custCardTierSel")?.value || "AUTO").toUpperCase();
+      try {
+        await update(ref(db, `users/${uid}`), {
+          cardTier: selVal,
+          cardTierUpdatedAt: Date.now()
+        });
+        showToast(lang === "my" ? `Card Type (${selVal}) သိမ်းဆည်းပြီးပါပြီ။` : `Card tier (${selVal}) saved.`);
+        openCustomerProfileModal(uid);
+      } catch (e) {
+        showToast("Tier error: " + e.message);
+      }
     };
 
     window.adjustCustomerWallet = async function(uid, mode = "credit") {
@@ -3332,7 +3382,6 @@
       }
     };
 
-    /* Wallet Top-Up Requests Renderer & Approve/Reject */
     function renderWalletTopupsList() {
       syncWalletAlertBadge();
       const badge = document.getElementById("topupPendingBadge");
@@ -3568,7 +3617,7 @@
           box.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div>
-                <div style="font-weight:800; color:var(--ok);">👤 ${lang === "my" ? "အဝယ်အများဆုံး / ထိပ်ဆုံး" : "Top User"}: ${esc(topBuyer.name)}</div>
+                <div style="font-weight:800; color:var(--ok);">👤 ${lang === "my" ? "အဝယ်အများဆုံး / ထိပ်ဆုံး" : "Top User"}: ${esc(topBuyer.name)} <span class="tier-badge">${esc(topBuyer.cardTier)}</span></div>
                 <div class="muted">${lang === "my" ? "ပြီးစီးပြီး Order" : "Completed"}: <strong>${topBuyer.doneCount}</strong> • ${lang === "my" ? "စုစုပေါင်း" : "Total"}: <strong>${topBuyer.totalSpent.toLocaleString()} MMK</strong> • Wallet: <strong>${topBuyer.walletBalance.toLocaleString()} MMK</strong></div>
               </div>
               <span class="badge b-done">SINGLE</span>
@@ -3589,7 +3638,7 @@
       sel.innerHTML = allCust.map((r, idx) => {
         const tag = idx === 0 && r.doneCount > 0 ? " [Top]" : "";
         const selectedAttr = r.uid === desiredUid ? "selected" : "";
-        return `<option value="${escAttr(r.uid)}" ${selectedAttr}>${esc(r.name + tag)} (${r.doneCount} ord • ${r.walletBalance.toLocaleString()} W)</option>`;
+        return `<option value="${escAttr(r.uid)}" ${selectedAttr}>${esc(r.name + tag)} • ${esc(r.cardTier)} (${r.doneCount} ord • ${r.walletBalance.toLocaleString()} W)</option>`;
       }).join("");
 
       if (manualInp && document.activeElement !== manualInp && currentDiscount?.targetUid && !manualInp.value) {
@@ -4298,7 +4347,7 @@
         const isDupPid = Boolean(pidKey && (pidCounts.get(pidKey) || 0) > 1);
 
         const cStat = o.userUid ? custStatsMap.get(o.userUid) : null;
-        const histText = cStat ? ` (${cStat.doneCount}D/${cStat.rejectCount}R • W:${cStat.walletBalance.toLocaleString()})` : "";
+        const histText = cStat ? ` (${cStat.doneCount}D/${cStat.rejectCount}R • ${cStat.cardTier} • W:${cStat.walletBalance.toLocaleString()})` : "";
 
         const quickButtonsHtml = presets.map(rText =>
           `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`
@@ -4806,125 +4855,99 @@
       renderPopupList();
     }, () => {});
 
+    window.saveDiscount = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById("discPct")?.value || 0)));
+      const amt = Math.max(0, Number(document.getElementById("discAmt")?.value || 0));
+      const targetUid = discountMode === "single" ? getEffectiveTargetUid() : "";
+      if (discountMode === "single" && !targetUid) return showToast(t("emptyInputErr"));
+      try {
+        await set(ref(db, "discount"), { mode: discountMode, targetUid, percent: pct, amount: amt, active: pct > 0 || amt > 0 });
+        pushNotification(t("discountSaved"));
+      } catch (e) { showToast(e.message); }
+    };
+
+    window.clearDiscount = async function() {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const targetUid = discountMode === "single" ? getEffectiveTargetUid() : "";
+      if (document.getElementById("discPct")) document.getElementById("discPct").value = "0";
+      if (document.getElementById("discAmt")) document.getElementById("discAmt").value = "0";
+      try {
+        await set(ref(db, "discount"), { mode: discountMode, targetUid, percent: 0, amount: 0, active: false });
+        pushNotification(t("discountReset"));
+      } catch (e) { showToast(e.message); }
+    };
+
     onValue(ref(db, "discount"), snap => {
-      const raw = snap.val() || {};
-      const mode = raw.mode === "all" ? "all" : "single";
-      discountMode = mode;
+      const v = snap.val() || {};
+      currentDiscount = {
+        mode: v.mode || "single",
+        active: Boolean(v.active),
+        targetUid: v.targetUid || "",
+        percent: Number(v.percent || 0),
+        amount: Number(v.amount || 0)
+      };
+      discountMode = currentDiscount.mode;
       document.getElementById("discModeAllBtn")?.classList.toggle("active", discountMode === "all");
       document.getElementById("discModeSingleBtn")?.classList.toggle("active", discountMode === "single");
       const singleBox = document.getElementById("singleCustomerBox");
       if (singleBox) singleBox.style.display = (discountMode === "single") ? "block" : "none";
 
-      const fallbackUser = computeAllCustomersList()[0];
-      currentDiscount = {
-        mode,
-        active: Boolean(raw.active),
-        targetUid: mode === "all" ? "" : (raw.targetUid || fallbackUser?.uid || ""),
-        percent: Number(raw.percent ?? 0),
-        amount: Number(raw.amount ?? 0)
-      };
-      const pctEl = document.getElementById("discPct");
-      const amtEl = document.getElementById("discAmt");
-      if (pctEl && document.activeElement !== pctEl) pctEl.value = currentDiscount.percent;
-      if (amtEl && document.activeElement !== amtEl) amtEl.value = currentDiscount.amount;
+      const pEl = document.getElementById("discPct");
+      const aEl = document.getElementById("discAmt");
+      const mEl = document.getElementById("discManualUidInp");
+      if (pEl && document.activeElement !== pEl) pEl.value = currentDiscount.percent;
+      if (aEl && document.activeElement !== aEl) aEl.value = currentDiscount.amount;
+      if (mEl && document.activeElement !== mEl && currentDiscount.targetUid) mEl.value = currentDiscount.targetUid;
       renderDiscountStatus();
       renderOrdersView();
     }, () => {});
 
-    window.saveDiscount = async function() {
-      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const percent = Math.max(0, Math.min(100, Number(document.getElementById("discPct").value || 0)));
-      const amount = Math.max(0, Number(document.getElementById("discAmt").value || 0));
-      const targetUid = discountMode === "all" ? "" : getEffectiveTargetUid();
-
-      if (discountMode === "single" && !targetUid) {
-        return showToast(lang === "my" ? "Discount ပေးချင်သော Customer ကို ရွေးပါ သို့မဟုတ် UID ရိုက်ထည့်ပါ။" : "Select a customer or enter a target UID.");
-      }
-
-      const payload = {
-        mode: discountMode,
-        active: percent > 0 || amount > 0,
-        exclusiveSingleUser: discountMode === "single",
-        targetUid,
-        percent,
-        amount,
-        updatedAt: Date.now()
-      };
-
-      await set(ref(db, "discount"), payload);
-      pushNotification(t("discountSaved"));
-    };
-
-    window.clearDiscount = async function() {
-      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const targetUid = discountMode === "all" ? "" : getEffectiveTargetUid();
-      const payload = {
-        mode: discountMode,
-        active: false,
-        exclusiveSingleUser: discountMode === "single",
-        targetUid,
-        percent: 0,
-        amount: 0,
-        updatedAt: Date.now()
-      };
-      await set(ref(db, "discount"), payload);
-      pushNotification(t("discountReset"));
-    };
-
     window.addGiveaway = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      const title = document.getElementById("gaTitle").value.trim();
-      const detail = document.getElementById("gaDetail").value.trim();
-      const imageUrl = document.getElementById("gaImg").value.trim();
-      const startStr = document.getElementById("gaStartAt")?.value || "";
-      const endStr = document.getElementById("gaEndAt")?.value || "";
-      const startAt = startStr ? new Date(startStr).getTime() : 0;
-      const endAt = endStr ? new Date(endStr).getTime() : 0;
-      if (!title && !detail) return showToast(t("emptyInputErr"));
-      await push(ref(db, "giveaways"), { title, detail, imageUrl, startAt, endAt, createdAt: Date.now() });
-      document.getElementById("gaTitle").value = "";
-      document.getElementById("gaDetail").value = "";
-      document.getElementById("gaImg").value = "";
-      document.getElementById("gaStartAt").value = "";
-      document.getElementById("gaEndAt").value = "";
-      pushNotification(t("giveawayPublished"));
+      const title = document.getElementById("gaTitle")?.value.trim() || "";
+      const detail = document.getElementById("gaDetail")?.value.trim() || "";
+      const imageUrl = document.getElementById("gaImg")?.value.trim() || "";
+      const startVal = document.getElementById("gaStartAt")?.value || "";
+      const endVal = document.getElementById("gaEndAt")?.value || "";
+      if (!title) return showToast(t("emptyInputErr"));
+      const startAt = startVal ? new Date(startVal).getTime() : Date.now();
+      const endAt = endVal ? new Date(endVal).getTime() : 0;
+      if (endAt > 0 && endAt <= startAt) return showToast("End time must be after start time.");
+      try {
+        await push(ref(db, "giveaways"), { title, detail, imageUrl, startAt, endAt, createdAt: Date.now() });
+        document.getElementById("gaTitle").value = "";
+        document.getElementById("gaDetail").value = "";
+        document.getElementById("gaImg").value = "";
+        document.getElementById("gaStartAt").value = "";
+        document.getElementById("gaEndAt").value = "";
+        pushNotification(t("giveawayPublished"));
+      } catch (e) { showToast(e.message); }
     };
 
     window.delGiveaway = async function(id) {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
-      await remove(ref(db, `giveaways/${id}`));
-      pushNotification(t("giveawayDeleted"));
+      try {
+        await remove(ref(db, `giveaways/${id}`));
+        pushNotification(t("giveawayDeleted"));
+      } catch (e) { showToast(e.message); }
     };
 
     onValue(ref(db, "giveaways"), snap => {
       const v = snap.val() || {};
-      giveawaysList = Object.entries(v).map(([id, x]) => ({ id, ...x })).reverse();
+      giveawaysList = Object.entries(v).map(([id, g]) => ({ id, ...g })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderGiveawayList();
     }, () => {});
 
-    setInterval(() => { if (giveawaysList.length) renderGiveawayList(); }, 30000);
-
-    function resolveThreadCustomerName(threadKey, threadObj) {
-      if (usersMap[threadKey]?.displayName && usersMap[threadKey].displayName.trim()) {
-        return usersMap[threadKey].displayName.trim();
-      }
-      const msgs = Object.values(threadObj || {});
-      for (let i = msgs.length - 1; i >= 0; i--) {
-        const m = msgs[i];
-        if (m && m.sender !== "admin") {
-          if (m.senderName && m.senderName.trim()) return m.senderName.trim();
-          if (m.userEmail) return m.userEmail.split("@")[0];
-        }
-      }
-      const linkedOrder = allOrders.find(o => o.userUid === threadKey);
-      if (linkedOrder) return getCustomerName(linkedOrder);
-      return threadKey === "guest_thread" ? "Guest Customer" : threadKey;
-    }
-
-    function getThreadUnreadCount(threadKey) {
-      const custCount = Object.values(chatsObj[threadKey] || {}).filter(m => m && m.sender !== "admin").length;
-      const seen = seenThreadMsgCounts[threadKey] ?? custCount;
-      return Math.max(0, custCount - seen);
+    function resolveThreadCustomerName(tid, th) {
+      const msgs = Object.values(th || {});
+      const lastCustMsg = [...msgs].reverse().find(m => m && m.sender !== "admin");
+      if (lastCustMsg?.senderName && String(lastCustMsg.senderName).trim()) return String(lastCustMsg.senderName).trim();
+      if (usersMap[tid]?.displayName && String(usersMap[tid].displayName).trim()) return String(usersMap[tid].displayName).trim();
+      if (usersMap[tid]?.email) return usersMap[tid].email.split("@")[0];
+      const matchedOrder = allOrders.find(o => o.userUid === tid);
+      if (matchedOrder) return getCustomerName(matchedOrder);
+      return tid === "guest_thread" ? "Guest User" : tid;
     }
 
     function rebuildChatThreadDropdown() {
@@ -4932,91 +4955,81 @@
       if (!sel) return;
       const keys = Object.keys(chatsObj);
       if (!keys.length) {
-        sel.innerHTML = `<option value="guest_thread">Guest Customer</option>`;
+        activeThread = "guest_thread";
+        sel.innerHTML = `<option value="guest_thread">Guest User</option>`;
         return;
       }
-      const ordered = keys.includes(activeThread) ? [activeThread, ...keys.filter(k => k !== activeThread)] : keys;
-      sel.innerHTML = ordered.map(k => {
-        const label = resolveThreadCustomerName(k, chatsObj[k]);
-        const unread = getThreadUnreadCount(k);
-        const banTag = usersMap[k]?.banned ? " [BANNED]" : "";
-        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(label)}${banTag}${unread > 0 ? ` (${unread} new)` : ""}</option>`;
+      if (!keys.includes(activeThread)) activeThread = keys[0];
+      sel.innerHTML = keys.map(k => {
+        const th = chatsObj[k] || {};
+        const name = resolveThreadCustomerName(k, th);
+        const custCnt = Object.values(th).filter(m => m && m.sender !== "admin").length;
+        const unread = Math.max(0, custCnt - (seenThreadMsgCounts[k] ?? custCnt));
+        const tag = unread > 0 ? ` (${unread} new)` : "";
+        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(name + tag)}</option>`;
       }).join("");
     }
 
     onValue(ref(db, "chats"), snap => {
       chatsObj = snap.val() || {};
-      const keys = Object.keys(chatsObj);
-      if (!keys.includes(activeThread)) {
-        activeThread = keys[0] || "guest_thread";
-      }
-      if (document.getElementById("panel-inbox")?.classList.contains("active")) {
-        markThreadAsRead(activeThread);
-      }
       rebuildChatThreadDropdown();
       recalculateChatUnreadTotals(true);
-      listenThread(activeThread);
+      if (document.getElementById("panel-inbox")?.classList.contains("active")) markThreadAsRead(activeThread);
+      selectThread(activeThread);
     }, () => {});
 
     window.selectThread = function(tid) {
       activeThread = tid || "guest_thread";
+      if (threadUnsub) threadUnsub();
       markThreadAsRead(activeThread);
-      rebuildChatThreadDropdown();
       recalculateChatUnreadTotals(false);
-      listenThread(activeThread);
-    };
-
-    function listenThread(tid) {
-      if (threadUnsub) { threadUnsub(); threadUnsub = null; }
-      const box = document.getElementById("chatBox");
-      if (!box) return;
-      const tRef = ref(db, `chats/${tid}`);
-      threadUnsub = onValue(tRef, snap => {
-        const msgs = Object.values(snap.val() || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
-        box.innerHTML = msgs.map(m => {
-          const isAdm = m.sender === "admin";
-          const senderTag = isAdm ? (m.senderName || "Admin") : (m.senderName || resolveThreadCustomerName(tid, chatsObj[tid]));
-          const timeLbl = parseOrderTimestamp(m) ? ` • ${fmtDateTime(parseOrderTimestamp(m))}` : "";
-          return `<div class="msg ${isAdm ? "admin" : "customer"}"><div>${esc(m.text || "")}</div><div class="msg-meta">${esc(senderTag + timeLbl)}</div></div>`;
+      threadUnsub = onValue(ref(db, `chats/${activeThread}`), snap => {
+        const box = document.getElementById("chatBox");
+        if (!box) return;
+        const v = snap.val() || {};
+        const arr = Object.values(v).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        box.innerHTML = arr.map(m => {
+          const who = m.sender === "admin" ? (m.senderName || "Admin") : (m.senderName || resolveThreadCustomerName(activeThread, v));
+          return `<div class="msg ${m.sender === "admin" ? "admin" : "customer"}">${esc(m.text || "")}<div class="msg-meta">${esc(who)}</div></div>`;
         }).join("");
         box.scrollTop = box.scrollHeight;
-      }, () => {});
-    }
+      });
+    };
 
     window.sendAdminMsg = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text || !activeThread) return;
-      await push(ref(db, `chats/${activeThread}`), {
-        sender: "admin",
-        senderName: getCurrentAdminLabel(),
-        text,
-        createdAt: Date.now()
-      });
-      inp.value = "";
+      const txt = inp?.value.trim() || "";
+      if (!txt) return;
+      try {
+        await push(ref(db, `chats/${activeThread}`), {
+          sender: "admin",
+          senderName: getCurrentAdminLabel(),
+          text: txt,
+          createdAt: Date.now()
+        });
+        inp.value = "";
+      } catch (e) { showToast(e.message); }
     };
 
-    onAuthStateChanged(auth, async user => {
-      if (user && !isAllowedAdmin(user)) {
-        await signOut(auth);
-        document.getElementById("loginCard").style.display = "block";
-        document.getElementById("adminContent").style.display = "none";
+    onAuthStateChanged(auth, async u => {
+      const ok = Boolean(u) && isAllowedAdmin(u);
+      if (u && !ok) {
         showToast(t("notAdminToast"));
+        await signOut(auth);
         return;
       }
-      document.getElementById("loginCard").style.display = user ? "none" : "block";
-      document.getElementById("adminContent").style.display = user ? "block" : "none";
-      const info = document.getElementById("admSessionInfo");
-      if (info) info.textContent = user ? `${getAdminShortLabel(user.email)} (${user.email})` : "";
-      if (user) {
+      document.getElementById("loginCard").style.display = ok ? "none" : "block";
+      document.getElementById("adminContent").style.display = ok ? "block" : "none";
+      const sInfo = document.getElementById("admSessionInfo");
+      if (sInfo) sInfo.textContent = ok ? `${getCurrentAdminLabel()} • ${u.email}` : "";
+      if (ok) {
         await updateMyPresence(true);
         loadSheetCosts(false);
-        renderAdminDutyBar();
       } else {
         setOrderViewingActivity("");
-        updateMyPresence(false);
       }
+      renderAdminDutyBar();
     });
 
     document.documentElement.setAttribute("data-theme", theme);
