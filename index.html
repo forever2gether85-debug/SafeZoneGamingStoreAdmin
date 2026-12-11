@@ -72,8 +72,8 @@
       margin: 0;
       font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 42%),
-        radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.06), transparent 40%),
+        radial-gradient(circle at top right, rgba(99, 102, 241, 0.09), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.07), transparent 40%),
         var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
@@ -82,7 +82,7 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .wrap { max-width: 520px; margin: 0 auto; padding: 11px 13px; }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 11px 13px; }
 
     .topbar {
       position: sticky;
@@ -321,45 +321,54 @@
     }
     .alert-banner.show { display: flex; }
 
+    /* Stylish 5-Column Tab Bar */
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 5px;
       margin-bottom: 11px;
-      background: var(--bg-card);
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--bg-card), var(--bg-surface));
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
     }
 
     .tab {
       position: relative;
-      padding: 7px 4px;
-      border-radius: 10px;
+      padding: 8px 4px;
+      border-radius: 11px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
       font-size: 10px;
-      line-height: 1.3;
-      font-weight: 700;
+      line-height: 1.25;
+      font-weight: 800;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
     }
     .tab:hover { color: var(--text-main); background: var(--bg-card-2); }
     .tab.active {
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060b16;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 5px 16px rgba(34, 211, 238, 0.25);
+      transform: translateY(-1px);
     }
 
     .dot-badge {
       position: absolute;
-      top: -3px;
-      right: 1px;
+      top: 1px;
+      right: 2px;
       min-width: 15px;
       height: 15px;
       padding: 0 3px;
@@ -707,6 +716,14 @@
       font-size: 10.5px;
     }
 
+    .cust-profile-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+
     .badge { padding: 2.5px 7px; border-radius: 999px; font-size: 9.5px; line-height: 1.25; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
     .b-pending { background: var(--warn-soft); color: var(--warn); }
     .b-done { background: var(--ok-soft); color: var(--ok); }
@@ -751,8 +768,9 @@
       flex-shrink: 0;
       transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn:active { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; }
     .btn-ok { background: var(--ok); color: #fff; }
     .btn-warn { background: var(--warn); color: #090d16; }
@@ -919,6 +937,17 @@
     </div>
   </div>
 
+  <!-- 5. Customer Profile & Wallet Detail Modal -->
+  <div id="customerProfileModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-head-flex" style="margin-bottom:8px;">
+        <div class="card-title" id="custProfileModalTitle">Customer Profile &amp; Wallet</div>
+        <button type="button" class="btn btn-sec btn-xs" onclick="closeModal('customerProfileModal')">✕</button>
+      </div>
+      <div id="custProfileModalBody"></div>
+    </div>
+  </div>
+
   <!-- Ban User Modal -->
   <div id="banModal" class="modal-backdrop">
     <div class="modal-card">
@@ -1011,24 +1040,36 @@
           <div class="kpi-lbl" data-t="costLbl">Total Cost</div>
           <div id="kpiCost" class="kpi-val" style="color:var(--warn);">0 MMK</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('wallet')">
           <div class="kpi-lbl" data-t="totalUsersLbl">Active Users</div>
           <div id="kpiUsers" class="kpi-val" style="color:var(--accent-2);">0</div>
         </div>
       </div>
 
-      <!-- Tabs -->
+      <!-- Stylish 5-Column Tabs -->
       <div class="tabs">
         <button type="button" class="tab active" data-tab="orders" onclick="switchTab('orders')">
+          <span>📦</span>
           <span data-t="tabOrders">Orders</span>
           <span id="ordAlertBadge" class="dot-badge">0</span>
         </button>
-        <button type="button" class="tab" data-tab="promo" onclick="switchTab('promo')" data-t="tabPromo">Store &amp; Promo</button>
-        <button type="button" class="tab" data-tab="inbox" onclick="switchTab('inbox')" data-t="tabInbox">Inbox &amp; Banner</button>
-        <button type="button" class="tab" data-tab="giveaway" onclick="switchTab('giveaway')" data-t="tabGiveaway">Giveaway</button>
-        <button type="button" class="tab" data-tab="chat" onclick="switchTab('chat')">
-          <span data-t="tabChat">Support</span>
+        <button type="button" class="tab" data-tab="wallet" onclick="switchTab('wallet')">
+          <span>💳</span>
+          <span data-t="tabWallet">Wallet &amp; Users</span>
+          <span id="walletAlertBadge" class="dot-badge">0</span>
+        </button>
+        <button type="button" class="tab" data-tab="promo" onclick="switchTab('promo')">
+          <span>🏷️</span>
+          <span data-t="tabPromo">Promo</span>
+        </button>
+        <button type="button" class="tab" data-tab="inbox" onclick="switchTab('inbox')">
+          <span>💬</span>
+          <span data-t="tabInbox">Inbox &amp; Chat</span>
           <span id="chatAlertBadge" class="dot-badge">0</span>
+        </button>
+        <button type="button" class="tab" data-tab="giveaway" onclick="switchTab('giveaway')">
+          <span>🎁</span>
+          <span data-t="tabGiveaway">Giveaway</span>
         </button>
       </div>
 
@@ -1101,7 +1142,37 @@
         </div>
       </section>
 
-      <!-- 2. STORE & PROMO TAB -->
+      <!-- 2. WALLET TOP-UPS & CUSTOMER PROFILES TAB -->
+      <section id="panel-wallet" class="panel">
+        <div class="card">
+          <div class="card-head-flex">
+            <div class="card-title" data-t="walletTopupTitle">Wallet Top-Up Requests</div>
+            <span id="topupPendingBadge" class="badge b-pending">0 Pending</span>
+          </div>
+          <div id="walletTopupsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-flex">
+            <div class="card-title" data-t="custProfilesTitle">Customer Profiles &amp; Wallet Balances</div>
+            <span id="custCountBadge" class="badge b-done">0</span>
+          </div>
+          <div class="search-box-wrap">
+            <input
+              id="custSearchInp"
+              type="search"
+              class="ctrl"
+              style="flex:1;"
+              placeholder="Search customer name, email, or UID..."
+              oninput="onCustomerSearchInput(this.value)"
+            />
+            <button type="button" class="btn btn-sec btn-sm" onclick="clearCustomerSearch()">✕</button>
+          </div>
+          <div id="customerProfilesList"></div>
+        </div>
+      </section>
+
+      <!-- 3. STORE & PROMO TAB -->
       <section id="panel-promo" class="panel">
         <div class="card">
           <div class="card-head-flex">
@@ -1215,8 +1286,24 @@
         </div>
       </section>
 
-      <!-- 3. INBOX & BANNER TAB -->
+      <!-- 4. INBOX, BANNER & SUPPORT CHAT TAB -->
       <section id="panel-inbox" class="panel">
+        <div class="card">
+          <div class="card-head-flex">
+            <div class="card-title" data-t="tabChat">Customer Support</div>
+            <button type="button" class="btn btn-bad btn-xs" onclick="openBanFromActiveThread()" data-t="banThreadUserBtn">Ban Thread User</button>
+          </div>
+          <div class="field">
+            <label class="label" data-t="custLbl">Customer Thread</label>
+            <select id="chatThreadSelect" class="ctrl" onchange="selectThread(this.value)"></select>
+          </div>
+          <div id="chatBox" class="chat-box"></div>
+          <div class="chat-send-row">
+            <input id="chatInput" type="text" class="ctrl" style="flex:1;" placeholder="Write a reply..." />
+            <button type="button" class="btn btn-primary chat-send-btn" onclick="sendAdminMsg()" data-t="sendBtn">Send</button>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-head-flex">
             <div class="card-title" data-t="tickerSectionTitle">Top Header Ticker</div>
@@ -1272,6 +1359,14 @@
 
         <div class="card">
           <div class="card-head-flex">
+            <div class="card-title" style="color:var(--bad);" data-t="bannedListTitle">Banned Users</div>
+            <span id="bannedCountBadge" class="badge b-reject">0</span>
+          </div>
+          <div id="bannedUsersList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-flex">
             <div class="card-title" data-t="imgGuideTitle">Image Hosting Guide</div>
           </div>
           <ul class="guide-list">
@@ -1282,7 +1377,7 @@
         </div>
       </section>
 
-      <!-- 4. GIVEAWAY TAB -->
+      <!-- 5. GIVEAWAY TAB -->
       <section id="panel-giveaway" class="panel">
         <div class="card">
           <div class="card-head-flex">
@@ -1320,40 +1415,13 @@
           <div id="gaList"></div>
         </div>
       </section>
-
-      <!-- 5. CHAT & BANNED USERS TAB -->
-      <section id="panel-chat" class="panel">
-        <div class="card">
-          <div class="card-head-flex">
-            <div class="card-title" data-t="tabChat">Customer Support</div>
-            <button type="button" class="btn btn-bad btn-xs" onclick="openBanFromActiveThread()" data-t="banThreadUserBtn">Ban Thread User</button>
-          </div>
-          <div class="field">
-            <label class="label" data-t="custLbl">Customer Thread</label>
-            <select id="chatThreadSelect" class="ctrl" onchange="selectThread(this.value)"></select>
-          </div>
-          <div id="chatBox" class="chat-box"></div>
-          <div class="chat-send-row">
-            <input id="chatInput" type="text" class="ctrl" style="flex:1;" placeholder="Write a reply..." />
-            <button type="button" class="btn btn-primary chat-send-btn" onclick="sendAdminMsg()" data-t="sendBtn">Send</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head-flex">
-            <div class="card-title" style="color:var(--bad);" data-t="bannedListTitle">Banned Users</div>
-            <span id="bannedCountBadge" class="badge b-reject">0</span>
-          </div>
-          <div id="bannedUsersList"></div>
-        </div>
-      </section>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getDatabase, ref, onValue, update, push, set, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, onValue, update, push, set, remove, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const ALLOWED_ADMIN_EMAILS = [
       "thettunzawthargyi@gmail.com",
@@ -1406,14 +1474,16 @@
         password: "စကားဝှက်",
         loginBtn: "ဝင်ရောက်မည်",
         logoutBtn: "ထွက်မည်",
-        totalUsersLbl: "အသုံးပြုသူများ",
+        totalUsersLbl: "Customer Active",
         profitLbl: "အသားတင် အမြတ်",
         costLbl: "စုစုပေါင်း အရင်း",
         tabOrders: "Orders",
-        tabPromo: "Store & Promo",
-        tabInbox: "Inbox & Banner",
+        tabWallet: "Wallet & Users",
+        tabPromo: "Promo",
+        tabInbox: "Inbox & Chat",
         tabGiveaway: "Giveaway",
-        tabChat: "Support",
+        walletTopupTitle: "Wallet ငွေဖြည့် Request များ",
+        custProfilesTitle: "Customer Profile & Wallet စာရင်း",
         ordersHeading: "မှာယူမှု စီမံခန့်ခွဲမှု",
         summaryBtn: "📊 Summary",
         pkgSummaryTitle: "Package အလိုက် ရောင်းအား အစီရင်ခံစာ",
@@ -1559,14 +1629,16 @@
         password: "Password",
         loginBtn: "Sign In",
         logoutBtn: "Sign Out",
-        totalUsersLbl: "Active Users",
+        totalUsersLbl: "Customer Active",
         profitLbl: "Net Profit",
         costLbl: "Total Cost",
         tabOrders: "Orders",
-        tabPromo: "Store & Promo",
-        tabInbox: "Inbox & Banner",
+        tabWallet: "Wallet & Users",
+        tabPromo: "Promo",
+        tabInbox: "Inbox & Chat",
         tabGiveaway: "Giveaway",
-        tabChat: "Support",
+        walletTopupTitle: "Wallet Top-Up Requests",
+        custProfilesTitle: "Customer Profiles & Wallet Balances",
         ordersHeading: "Order Management",
         summaryBtn: "📊 Summary",
         pkgSummaryTitle: "Package Sales Breakdown",
@@ -1727,14 +1799,19 @@
     let pendingBanTarget = null;
     let editingOrderId = null;
     let searchQuery = "";
+    let customerSearchQuery = "";
     let accountingStartAt = Number(localStorage.getItem("sz_acct_start_at") || "0");
     let allOrders = [];
     let usersMap = {};
-    let registeredUsersCount = 0;
+    let allWalletTopups = [];
+    let busyTopupKeys = new Set();
+    let busyWalletAdjustUid = "";
     let sheetCostMap = new Map();
     let sheetEntries = [];
     let knownOrderIds = new Set();
+    let knownTopupKeys = new Set();
     let firstOrderLoad = true;
+    let firstTopupLoad = true;
     let activeThread = "guest_thread";
     let threadUnsub = null;
     let chatsObj = {};
@@ -1793,15 +1870,17 @@
       const admKey = getAdminKeyFromEmail(u.email);
       if (!orderId) {
         if (lastPublishedViewKey) {
-          try { await remove(ref(db, `orderViewing/${lastPublishedViewKey}/${admKey}`)); } catch (_) {}
+          const prevOid = lastPublishedViewKey.split("|")[0];
+          if (prevOid) {
+            try { await remove(ref(db, `orderViewing/${prevOid}/${admKey}`)); } catch (_) {}
+          }
           lastPublishedViewKey = "";
         }
         return;
       }
-      const key = `${orderId}|${activity}`;
-      if (lastPublishedViewKey && lastPublishedViewKey !== orderId) {
+      if (lastPublishedViewKey && !lastPublishedViewKey.startsWith(orderId + "|")) {
         const prevOid = lastPublishedViewKey.split("|")[0];
-        if (prevOid && prevOid !== orderId) {
+        if (prevOid) {
           try { await remove(ref(db, `orderViewing/${prevOid}/${admKey}`)); } catch (_) {}
         }
       }
@@ -1814,7 +1893,6 @@
           updatedAt: Date.now()
         });
       } catch (_) {}
-      void key;
     }
 
     window.notifyOrderTyping = function(orderId, kind = "note") {
@@ -1847,7 +1925,7 @@
       return `<span class="viewing-pill">👀 ${esc(v.label || "Co-Admin")} ${esc(actTxt)}</span>`;
     }
 
-    /* Function #5: Admin Workload Counter (Today Done & Claimed per Admin) */
+    /* Admin Workload Counter */
     function getAdminWorkloadStats() {
       const stats = {};
       ALLOWED_ADMIN_EMAILS.forEach(em => {
@@ -1977,7 +2055,7 @@
       }
     });
 
-    /* Function #1: Bulk / Batch Action */
+    /* Bulk / Batch Action */
     window.toggleBulkMode = function() {
       bulkMode = !bulkMode;
       if (!bulkMode) selectedOrderIds.clear();
@@ -2020,8 +2098,7 @@
       let doneCount = 0;
       for (const oid of ids) {
         const o = allOrders.find(x => x.orderId === oid);
-        if (!o) continue;
-        if (isOrderLockedByCoAdmin(o)) continue;
+        if (!o || isOrderLockedByCoAdmin(o)) continue;
         const amt = getOrderFinalAmount(o);
         const cst = estimateOrderCost(o);
         if (amt > 0 && cst <= 0) {
@@ -2195,10 +2272,9 @@
       showToast(`Filtered: ${q}`);
     };
 
-    /* Function #3: Order Auto-Jump to Customer Chat */
     window.openOrderCustomerChat = function(uid) {
       const tid = String(uid || "").trim() || "guest_thread";
-      switchTab("chat");
+      switchTab("inbox");
       selectThread(tid);
       setTimeout(() => document.getElementById("chatInput")?.focus(), 80);
     };
@@ -2467,6 +2543,19 @@
       }
     }
 
+    function syncWalletAlertBadge() {
+      const wBadge = document.getElementById("walletAlertBadge");
+      const pendCnt = allWalletTopups.filter(x => String(x.status || "pending").toLowerCase() === "pending").length;
+      if (!wBadge) return;
+      if (pendCnt > 0) {
+        wBadge.textContent = String(pendCnt);
+        wBadge.classList.add("show");
+      } else {
+        wBadge.textContent = "0";
+        wBadge.classList.remove("show");
+      }
+    }
+
     window.closeModal = function(id) { document.getElementById(id)?.classList.remove("show"); };
     window.dismissNotiBanner = function() { closeModal("notiBanner"); };
     window.useTickerPreset = function(txt) {
@@ -2638,6 +2727,19 @@
       if (meta) {
         const amt = o ? getOrderFinalAmount(o).toLocaleString() + " MMK" : "";
         meta.textContent = `#${o?.orderId || ""} • ${o?.paymentMethod || "Slip"} • ${amt}${o?.slipRef ? ` • Ref: ${o.slipRef}` : ""}`;
+      }
+      document.getElementById("slipModal")?.classList.add("show");
+    };
+
+    window.openTopupSlipPreview = function(uid, reqId) {
+      const item = allWalletTopups.find(x => x.uid === uid && x.reqId === reqId);
+      if (!item || !item.slipUrl) return showToast(lang === "my" ? "Slip ပုံ မပါရှိပါ။" : "No slip image.");
+      const img = document.getElementById("slipPreviewImg");
+      const meta = document.getElementById("slipMetaInfo");
+      if (img) img.src = item.slipUrl;
+      if (meta) {
+        const amt = Math.max(0, parseMoneyNum(item.amount));
+        meta.textContent = `Wallet Top-Up • ${amt.toLocaleString()} MMK • ${item.method || "Slip"}${item.refNote ? ` • Ref: ${item.refNote}` : ""}`;
       }
       document.getElementById("slipModal")?.classList.add("show");
     };
@@ -2859,7 +2961,6 @@
       }).join("");
     }
 
-    /* Function #2: Instant Quick Copy */
     window.copyVal = function(val) {
       if (!val || val === "-") return;
       navigator.clipboard?.writeText(String(val))
@@ -3006,10 +3107,19 @@
         if (!map.has(cleanUid)) {
           const uObj = usersMap[cleanUid] || {};
           const nm = (uObj.displayName || uObj.name || fallbackName || (uObj.email || fallbackEmail || "").split("@")[0] || cleanUid).trim();
+          const wBal = Math.max(0, parseMoneyNum(uObj.walletBalance));
+          const lastAct = Math.max(
+            parseMoneyNum(uObj.lastActiveAt || uObj.updatedAt || uObj.createdAt || 0),
+            0
+          );
           map.set(cleanUid, {
             uid: cleanUid,
             name: nm || cleanUid,
             email: uObj.email || fallbackEmail || "",
+            walletBalance: wBal,
+            banned: Boolean(uObj.banned),
+            banReason: String(uObj.banReason || ""),
+            lastActiveAt: lastAct,
             doneCount: 0,
             rejectCount: 0,
             totalOrders: 0,
@@ -3026,7 +3136,11 @@
       Object.entries(chatsObj || {}).forEach(([tid, th]) => {
         const msgs = Object.values(th || {});
         const custMsg = msgs.find(m => m && m.sender !== "admin");
-        ensureEntry(tid, custMsg?.senderName || "", custMsg?.userEmail || "");
+        const entry = ensureEntry(tid, custMsg?.senderName || "", custMsg?.userEmail || "");
+        if (entry) {
+          const maxChatMs = msgs.reduce((mx, m) => Math.max(mx, parseOrderTimestamp(m)), 0);
+          if (maxChatMs > entry.lastActiveAt) entry.lastActiveAt = maxChatMs;
+        }
       });
 
       allOrders.forEach(o => {
@@ -3034,6 +3148,8 @@
         const entry = ensureEntry(o.userUid, getCustomerName(o), o.userEmail || "");
         if (!entry) return;
         entry.totalOrders += 1;
+        const oMs = parseOrderTimestamp(o);
+        if (oMs > entry.lastActiveAt) entry.lastActiveAt = oMs;
         if (isDoneOrder(o.status)) {
           entry.doneCount += 1;
           entry.totalSpent += getOrderFinalAmount(o);
@@ -3045,7 +3161,7 @@
       return Array.from(map.values()).sort((a, b) => {
         if (b.doneCount !== a.doneCount) return b.doneCount - a.doneCount;
         if (b.totalSpent !== a.totalSpent) return b.totalSpent - a.totalSpent;
-        if (b.totalOrders !== a.totalOrders) return b.totalOrders - a.totalOrders;
+        if (b.lastActiveAt !== a.lastActiveAt) return b.lastActiveAt - a.lastActiveAt;
         return a.name.localeCompare(b.name);
       });
     }
@@ -3055,6 +3171,357 @@
       computeAllCustomersList().forEach(c => stats.set(c.uid, c));
       return stats;
     }
+
+    /* Accurate Customer Active Count */
+    function computeActiveCustomersCount(customersList) {
+      const nowMs = Date.now();
+      const activeWindowMs = 30 * 24 * 60 * 60 * 1000; // 30 days active window
+      const activeUsers = customersList.filter(c => {
+        if (c.banned) return false;
+        if (c.totalOrders > 0 || c.walletBalance > 0) return true;
+        if (c.lastActiveAt > 0 && (nowMs - c.lastActiveAt) <= activeWindowMs) return true;
+        return Boolean(usersMap[c.uid]);
+      });
+      return activeUsers.length;
+    }
+
+    window.onCustomerSearchInput = function(val) {
+      customerSearchQuery = String(val || "").trim().toLowerCase();
+      renderCustomerProfilesList();
+    };
+
+    window.clearCustomerSearch = function() {
+      const inp = document.getElementById("custSearchInp");
+      if (inp) inp.value = "";
+      customerSearchQuery = "";
+      renderCustomerProfilesList();
+    };
+
+    function renderCustomerProfilesList() {
+      const listEl = document.getElementById("customerProfilesList");
+      const badge = document.getElementById("custCountBadge");
+      const allCust = computeAllCustomersList();
+      const filtered = customerSearchQuery
+        ? allCust.filter(c =>
+            [c.name, c.email, c.uid].some(v => String(v || "").toLowerCase().includes(customerSearchQuery))
+          )
+        : allCust;
+
+      if (badge) badge.textContent = String(filtered.length);
+      if (!listEl) return;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="muted">${lang === "my" ? "Customer Profile မတွေ့ရှိပါ။" : "No customer profiles found."}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.slice(0, 40).map(c => {
+        const lastSeenTxt = c.lastActiveAt ? formatOrderDateTime(c.lastActiveAt) : "-";
+        return `
+          <div class="cust-profile-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="min-width:0;">
+                <div class="synced-title">
+                  ${esc(c.name)}
+                  ${c.banned ? ` <span class="badge b-reject">BANNED</span>` : ` <span class="badge b-done">ACTIVE</span>`}
+                </div>
+                <div class="synced-sub">${esc(c.email || c.uid)}</div>
+                <div class="synced-sub">
+                  💳 Wallet: <strong style="color:var(--accent-2);">${c.walletBalance.toLocaleString()} MMK</strong> •
+                  📦 Orders: <strong>${c.doneCount}D</strong> / ${c.totalOrders} •
+                  💰 Spent: <strong>${c.totalSpent.toLocaleString()} MMK</strong>
+                </div>
+                <div class="synced-sub">🕒 ${esc(lastSeenTxt)}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
+                <button type="button" class="btn btn-primary btn-xs" onclick="openCustomerProfileModal('${escAttr(c.uid)}')">${lang === "my" ? "Profile / Wallet" : "Profile"}</button>
+                <button type="button" class="btn btn-sec btn-xs" onclick="openOrderCustomerChat('${escAttr(c.uid)}')">💬 Chat</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openCustomerProfileModal = function(uid) {
+      const c = computeAllCustomersList().find(x => x.uid === uid);
+      if (!c) return;
+      const titleEl = document.getElementById("custProfileModalTitle");
+      const bodyEl = document.getElementById("custProfileModalBody");
+      if (titleEl) titleEl.textContent = `👤 ${c.name}`;
+      if (!bodyEl) return;
+
+      const userOrders = allOrders.filter(o => o.userUid === c.uid).slice(0, 6);
+      bodyEl.innerHTML = `
+        <div class="synced-item" style="margin-bottom:9px;">
+          <div class="synced-sub"><strong>UID:</strong> ${esc(c.uid)} <button type="button" class="btn btn-sec btn-xs" onclick="copyVal('${escAttr(c.uid)}')">Copy</button></div>
+          <div class="synced-sub"><strong>Email:</strong> ${esc(c.email || "-")}</div>
+          <div class="synced-sub"><strong>Status:</strong> ${c.banned ? `<span style="color:var(--bad); font-weight:800;">BANNED (${esc(c.banReason || "")})</span>` : `<span style="color:var(--ok); font-weight:800;">ACTIVE</span>`}</div>
+          <div class="synced-sub" style="margin-top:4px; font-size:11.5px; color:var(--accent-2); font-weight:800;">
+            💳 Current Wallet Balance: ${c.walletBalance.toLocaleString()} MMK
+          </div>
+          <div class="synced-sub">Completed Orders: <strong>${c.doneCount}</strong> • Total Spent: <strong>${c.totalSpent.toLocaleString()} MMK</strong></div>
+        </div>
+
+        <div class="field">
+          <label class="label">${lang === "my" ? "Wallet ငွေပေါင်းထည့်ရန် / ချိန်ညှိရန် (MMK)" : "Adjust / Credit Wallet Balance (MMK)"}</label>
+          <input id="adjWalletAmtInp" type="number" class="ctrl" placeholder="e.g. 5000" min="1" />
+        </div>
+        <div class="field">
+          <label class="label">${lang === "my" ? "မှတ်ချက် (Note)" : "Transaction Note"}</label>
+          <input id="adjWalletNoteInp" type="text" class="ctrl" placeholder="${lang === "my" ? "Manual Top-Up / Bonus..." : "Manual credit / adjustment"}" />
+        </div>
+        <div class="row-2" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-ok btn-sm" onclick="adjustCustomerWallet('${escAttr(c.uid)}', 'credit')">+ Add Money</button>
+          <button type="button" class="btn btn-warn btn-sm" onclick="adjustCustomerWallet('${escAttr(c.uid)}', 'deduct')">- Deduct Money</button>
+        </div>
+
+        <div class="card-title" style="font-size:11px; margin-bottom:5px;">${lang === "my" ? "မကြာသေးမီ Order များ" : "Recent Orders"}</div>
+        ${userOrders.length ? userOrders.map(o => `
+          <div class="synced-item">
+            <div class="synced-title">#${esc(o.orderId)} • ${esc(o.packageName || "")}</div>
+            <div class="synced-sub">${getOrderFinalAmount(o).toLocaleString()} MMK • ${esc(o.status || "Pending")} • ${esc(formatOrderDateTime(parseOrderTimestamp(o)))}</div>
+          </div>
+        `).join("") : `<div class="muted">${lang === "my" ? "Order မှတ်တမ်း မရှိသေးပါ။" : "No orders yet."}</div>`}
+      `;
+      document.getElementById("customerProfileModal")?.classList.add("show");
+    };
+
+    window.adjustCustomerWallet = async function(uid, mode = "credit") {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      if (!uid || busyWalletAdjustUid === uid) return;
+      const amt = Math.max(0, parseMoneyNum(document.getElementById("adjWalletAmtInp")?.value || 0));
+      if (amt <= 0) return showToast(t("emptyInputErr"));
+      const noteInp = document.getElementById("adjWalletNoteInp")?.value.trim() || "";
+
+      busyWalletAdjustUid = uid;
+      try {
+        const balSnap = await get(ref(db, `users/${uid}/walletBalance`));
+        const curBal = Math.max(0, parseMoneyNum(balSnap.val()));
+        if (mode === "deduct" && curBal < amt) {
+          return showToast(lang === "my" ? "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ။" : "Insufficient wallet balance.");
+        }
+        const nextBal = mode === "deduct" ? (curBal - amt) : (curBal + amt);
+        const actor = getCurrentAdminLabel();
+        const now = Date.now();
+
+        await update(ref(db, `users/${uid}`), {
+          walletBalance: nextBal,
+          walletUpdatedAt: now
+        });
+
+        await push(ref(db, `walletTransactions/${uid}`), {
+          type: mode === "deduct" ? "admin_deduct" : "admin_credit",
+          amount: amt,
+          sign: mode === "deduct" ? "-" : "+",
+          balanceAfter: nextBal,
+          note: noteInp || (mode === "deduct" ? "Admin Wallet Deduct" : "Admin Wallet Credit"),
+          createdBy: actor,
+          createdAt: now
+        });
+
+        showToast(lang === "my"
+          ? `Wallet လက်ကျန်ငွေ အပ်ဒိတ်ဖြစ်ပါပြီ: ${nextBal.toLocaleString()} MMK`
+          : `Wallet updated: ${nextBal.toLocaleString()} MMK`
+        );
+        openCustomerProfileModal(uid);
+      } catch (e) {
+        showToast("Wallet error: " + e.message);
+      } finally {
+        busyWalletAdjustUid = "";
+      }
+    };
+
+    /* Wallet Top-Up Requests Renderer & Approve/Reject */
+    function renderWalletTopupsList() {
+      syncWalletAlertBadge();
+      const badge = document.getElementById("topupPendingBadge");
+      const pendCnt = allWalletTopups.filter(x => String(x.status || "pending").toLowerCase() === "pending").length;
+      if (badge) badge.textContent = `${pendCnt} Pending`;
+
+      const box = document.getElementById("walletTopupsList");
+      if (!box) return;
+
+      if (!allWalletTopups.length) {
+        box.innerHTML = `<div class="muted">${lang === "my" ? "Wallet ငွေဖြည့် Request မရှိသေးပါ။" : "No wallet top-up requests yet."}</div>`;
+        return;
+      }
+
+      box.innerHTML = allWalletTopups.map(item => {
+        const st = String(item.status || "pending").toLowerCase();
+        const isPend = st === "pending";
+        const badgeCls = st === "approved" ? "b-done" : (st === "rejected" ? "b-reject" : "b-pending");
+        const amt = Math.max(0, parseMoneyNum(item.amount));
+        const userObj = usersMap[item.uid] || {};
+        const userName = userObj.displayName || userObj.name || item.userName || userObj.email || item.uid;
+        const curBal = Math.max(0, parseMoneyNum(userObj.walletBalance));
+        const busyKey = `${item.uid}__${item.reqId}`;
+        const isBusy = busyTopupKeys.has(busyKey);
+
+        return `
+          <div class="order-card">
+            <div class="order-head">
+              <div>
+                <strong>💳 ${amt.toLocaleString()} MMK</strong>
+                <button type="button" class="cust-link-btn" style="margin-left:4px;" onclick="openCustomerProfileModal('${escAttr(item.uid)}')">${esc(userName)}</button>
+              </div>
+              <span class="badge ${badgeCls}">${esc(st.toUpperCase())}</span>
+            </div>
+
+            <div class="order-meta-bar">
+              <span>🕒 ${esc(formatOrderDateTime(parseOrderTimestamp(item)))}</span>
+              <span>${esc(item.method || "Wallet Top-Up")}${item.refNote ? ` • Ref: <strong>${esc(item.refNote)}</strong>` : ""}</span>
+            </div>
+
+            <div class="detail-box">
+              <div class="detail-row">
+                <span><strong>${lang === "my" ? "လက်ရှိ Wallet" : "Current Wallet"}:</strong> <span style="color:var(--accent-2); font-weight:800;">${curBal.toLocaleString()} MMK</span></span>
+                ${item.slipUrl ? `<button type="button" class="btn btn-sec btn-xs" onclick="openTopupSlipPreview('${escAttr(item.uid)}', '${escAttr(item.reqId)}')">${esc(t("viewSlipBtn"))} ✓</button>` : ""}
+              </div>
+              ${item.slipUrl ? `<img class="synced-thumb" src="${escAttr(item.slipUrl)}" alt="Top-Up Slip" onclick="openTopupSlipPreview('${escAttr(item.uid)}', '${escAttr(item.reqId)}')" />` : ""}
+              ${isPend ? `
+                <div class="row-2" style="margin-top:8px;">
+                  <button type="button" class="btn btn-ok btn-sm" ${isBusy ? "disabled" : ""} onclick="approveWalletTopup('${escAttr(item.uid)}', '${escAttr(item.reqId)}')">
+                    ${isBusy ? "..." : (lang === "my" ? "✅ Approve & ထည့်မည်" : "✅ Approve")}
+                  </button>
+                  <button type="button" class="btn btn-bad btn-sm" ${isBusy ? "disabled" : ""} onclick="rejectWalletTopup('${escAttr(item.uid)}', '${escAttr(item.reqId)}')">
+                    ${lang === "my" ? "✕ Reject" : "✕ Reject"}
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.approveWalletTopup = async function(uid, reqId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const cleanUid = String(uid || "").trim();
+      const cleanReqId = String(reqId || "").trim();
+      if (!cleanUid || !cleanReqId) return;
+
+      const busyKey = `${cleanUid}__${cleanReqId}`;
+      if (busyTopupKeys.has(busyKey)) return;
+
+      const target = allWalletTopups.find(x => x.uid === cleanUid && x.reqId === cleanReqId);
+      if (!target) return showToast("Top-up request not found.");
+      if (String(target.status || "").toLowerCase() !== "pending") {
+        return showToast(lang === "my" ? "ဤ Request ကို ဆောင်ရွက်ပြီးသား ဖြစ်ပါသည်။" : "This request is already processed.");
+      }
+
+      const addAmt = Math.max(0, parseMoneyNum(target.amount));
+      if (addAmt <= 0) return showToast("Invalid top-up amount.");
+
+      busyTopupKeys.add(busyKey);
+      renderWalletTopupsList();
+
+      try {
+        const balSnap = await get(ref(db, `users/${cleanUid}/walletBalance`));
+        const curBal = Math.max(0, parseMoneyNum(balSnap.val()));
+        const nextBal = curBal + addAmt;
+        const actor = getCurrentAdminLabel();
+        const now = Date.now();
+
+        await update(ref(db, `users/${cleanUid}`), {
+          walletBalance: nextBal,
+          walletUpdatedAt: now
+        });
+
+        await update(ref(db, `walletTopups/${cleanUid}/${cleanReqId}`), {
+          status: "approved",
+          approvedBy: actor,
+          approvedAt: now,
+          creditedAmount: addAmt,
+          balanceAfter: nextBal
+        });
+
+        await push(ref(db, `walletTransactions/${cleanUid}`), {
+          type: "topup",
+          amount: addAmt,
+          sign: "+",
+          balanceAfter: nextBal,
+          note: `Wallet Top-Up Approved (${target.method || "Slip"}${target.refNote ? " • " + target.refNote : ""})`,
+          refId: cleanReqId,
+          createdBy: actor,
+          createdAt: now
+        });
+
+        showToast(lang === "my"
+          ? `Wallet ထဲ ${addAmt.toLocaleString()} MMK ထည့်ပေးပြီးပါပြီ (လက်ကျန်: ${nextBal.toLocaleString()} MMK)။`
+          : `Added ${addAmt.toLocaleString()} MMK (New Balance: ${nextBal.toLocaleString()} MMK).`
+        );
+      } catch (e) {
+        showToast("Approve error: " + e.message);
+      } finally {
+        busyTopupKeys.delete(busyKey);
+        renderWalletTopupsList();
+      }
+    };
+
+    window.rejectWalletTopup = async function(uid, reqId) {
+      if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
+      const cleanUid = String(uid || "").trim();
+      const cleanReqId = String(reqId || "").trim();
+      if (!cleanUid || !cleanReqId) return;
+
+      const busyKey = `${cleanUid}__${cleanReqId}`;
+      if (busyTopupKeys.has(busyKey)) return;
+
+      const target = allWalletTopups.find(x => x.uid === cleanUid && x.reqId === cleanReqId);
+      if (!target || String(target.status || "").toLowerCase() !== "pending") return;
+
+      const reason = prompt(
+        lang === "my" ? "Reject လုပ်ရသည့် အကြောင်းပြချက် ရေးပါ (ချန်ထားနိုင်သည်):" : "Reason for rejecting top-up (optional):",
+        lang === "my" ? "ငွေလွှဲ Slip / Reference မကိုက်ညီပါ" : "Payment slip or reference could not be verified"
+      );
+      if (reason === null) return;
+
+      busyTopupKeys.add(busyKey);
+      renderWalletTopupsList();
+
+      try {
+        await update(ref(db, `walletTopups/${cleanUid}/${cleanReqId}`), {
+          status: "rejected",
+          rejectReason: String(reason || "").trim(),
+          rejectedBy: getCurrentAdminLabel(),
+          rejectedAt: Date.now()
+        });
+        showToast(lang === "my" ? "Top-up Request ကို Reject လုပ်ပြီးပါပြီ။" : "Top-up request rejected.");
+      } catch (e) {
+        showToast("Reject error: " + e.message);
+      } finally {
+        busyTopupKeys.delete(busyKey);
+        renderWalletTopupsList();
+      }
+    };
+
+    onValue(ref(db, "walletTopups"), snap => {
+      const root = snap.val() || {};
+      const flat = [];
+      let newTopupCnt = 0;
+      Object.entries(root).forEach(([uid, reqMap]) => {
+        if (!reqMap || typeof reqMap !== "object") return;
+        Object.entries(reqMap).forEach(([reqId, item]) => {
+          const rec = { uid, reqId, ...(item || {}) };
+          flat.push(rec);
+          const k = `${uid}__${reqId}`;
+          if (!knownTopupKeys.has(k)) {
+            if (!firstTopupLoad && String(rec.status || "pending").toLowerCase() === "pending") {
+              newTopupCnt += 1;
+            }
+            knownTopupKeys.add(k);
+          }
+        });
+      });
+      firstTopupLoad = false;
+      if (newTopupCnt > 0) {
+        playAlertBeep();
+        pushNotification(lang === "my" ? `Wallet Top-Up Request အသစ် (${newTopupCnt}) ခု ရောက်ရှိလာပါသည်။` : `New Wallet Top-Up request (+${newTopupCnt}).`);
+      }
+      allWalletTopups = flat.sort((a, b) => parseOrderTimestamp(b) - parseOrderTimestamp(a));
+      renderWalletTopupsList();
+    }, () => {});
 
     function getEffectiveTargetUid() {
       const manualInp = document.getElementById("discManualUidInp");
@@ -3102,7 +3569,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div>
                 <div style="font-weight:800; color:var(--ok);">👤 ${lang === "my" ? "အဝယ်အများဆုံး / ထိပ်ဆုံး" : "Top User"}: ${esc(topBuyer.name)}</div>
-                <div class="muted">${lang === "my" ? "ပြီးစီးပြီး Order" : "Completed"}: <strong>${topBuyer.doneCount}</strong> • ${lang === "my" ? "စုစုပေါင်း" : "Total"}: <strong>${topBuyer.totalSpent.toLocaleString()} MMK</strong></div>
+                <div class="muted">${lang === "my" ? "ပြီးစီးပြီး Order" : "Completed"}: <strong>${topBuyer.doneCount}</strong> • ${lang === "my" ? "စုစုပေါင်း" : "Total"}: <strong>${topBuyer.totalSpent.toLocaleString()} MMK</strong> • Wallet: <strong>${topBuyer.walletBalance.toLocaleString()} MMK</strong></div>
               </div>
               <span class="badge b-done">SINGLE</span>
             </div>
@@ -3122,7 +3589,7 @@
       sel.innerHTML = allCust.map((r, idx) => {
         const tag = idx === 0 && r.doneCount > 0 ? " [Top]" : "";
         const selectedAttr = r.uid === desiredUid ? "selected" : "";
-        return `<option value="${escAttr(r.uid)}" ${selectedAttr}>${esc(r.name + tag)} (${r.doneCount} ord • ${r.totalSpent.toLocaleString()} MMK)</option>`;
+        return `<option value="${escAttr(r.uid)}" ${selectedAttr}>${esc(r.name + tag)} (${r.doneCount} ord • ${r.walletBalance.toLocaleString()} W)</option>`;
       }).join("");
 
       if (manualInp && document.activeElement !== manualInp && currentDiscount?.targetUid && !manualInp.value) {
@@ -3219,6 +3686,8 @@
       renderAdminStickyNotes();
       renderSearchQuickMatches();
       renderOrdersView();
+      renderWalletTopupsList();
+      renderCustomerProfilesList();
       recomputeProfitAndUsers();
       renderMaintenanceStatus();
       renderTickerList();
@@ -3278,7 +3747,7 @@
 
     function recalculateChatUnreadTotals(notifyNew = false) {
       let newAlertCount = 0, unreadSum = 0, latestSender = "";
-      const chatPanelActive = document.getElementById("panel-chat")?.classList.contains("active");
+      const chatPanelActive = document.getElementById("panel-inbox")?.classList.contains("active");
 
       Object.entries(chatsObj).forEach(([tid, th]) => {
         const msgsArr = Object.values(th || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
@@ -3319,11 +3788,15 @@
         const badge = document.getElementById("ordAlertBadge");
         if (badge) { badge.textContent = "0"; badge.classList.remove("show"); }
       }
+      if (name === "wallet") {
+        renderWalletTopupsList();
+        renderCustomerProfilesList();
+      }
       if (name === "promo") {
         renderDiscountStatus();
         renderMaintenanceStatus();
       }
-      if (name === "chat") {
+      if (name === "inbox") {
         markThreadAsRead(activeThread);
         recalculateChatUnreadTotals(false);
         rebuildChatThreadDropdown();
@@ -3570,7 +4043,6 @@
       return lookupCostForName(order.packageName || "", order.game || "", order.server || order.serverId || "") * qty;
     }
 
-    /* Function #4: Auto-Warn on Missing Cost / Low Margin */
     function passesCostMarginGuard(o) {
       if (!o) return true;
       const finalAmt = getOrderFinalAmount(o);
@@ -3638,14 +4110,10 @@
     }
 
     function recomputeProfitAndUsers() {
-      const uidSet = new Set(Object.keys(usersMap));
-      allOrders.forEach(o => {
-        if (o.userUid) uidSet.add(o.userUid);
-        else if (o.userEmail) uidSet.add(o.userEmail);
-      });
-      const totalUsers = Math.max(registeredUsersCount, uidSet.size);
+      const allCust = computeAllCustomersList();
+      const activeCustCnt = computeActiveCustomersCount(allCust);
       const elUsers = document.getElementById("kpiUsers");
-      if (elUsers) elUsers.textContent = String(totalUsers);
+      if (elUsers) elUsers.textContent = String(activeCustCnt);
 
       const confirmedOrders = getConfirmedAccountingOrders();
       let doneSales = 0, doneCost = 0;
@@ -3681,6 +4149,7 @@
 
       updateToolbarCounters();
       renderAdminDutyBar();
+      renderCustomerProfilesList();
     }
 
     window.resetAccountingToZero = function() {
@@ -3829,7 +4298,7 @@
         const isDupPid = Boolean(pidKey && (pidCounts.get(pidKey) || 0) > 1);
 
         const cStat = o.userUid ? custStatsMap.get(o.userUid) : null;
-        const histText = cStat ? ` (${cStat.doneCount}D/${cStat.rejectCount}R)` : "";
+        const histText = cStat ? ` (${cStat.doneCount}D/${cStat.rejectCount}R • W:${cStat.walletBalance.toLocaleString()})` : "";
 
         const quickButtonsHtml = presets.map(rText =>
           `<button type="button" class="btn btn-sec btn-xs" onclick="pickQuickRejectReason('${escAttr(o.orderId)}', '${escAttr(rText)}')">${esc(rText)}</button>`
@@ -3873,7 +4342,7 @@
 
             <div class="order-user-line">
               <div>
-                <button type="button" class="cust-link-btn" onclick="event.stopPropagation(); filterByCustomerQuery('${escAttr(custName)}')">${esc(custName)}</button>
+                <button type="button" class="cust-link-btn" onclick="event.stopPropagation(); ${o.userUid ? `openCustomerProfileModal('${escAttr(o.userUid)}')` : `filterByCustomerQuery('${escAttr(custName)}')`}">${esc(custName)}</button>
                 <span>${esc(histText)}</span>
                 ${isTargetedUser ? ` <span class="badge b-done">PROMO</span>` : ""}
                 ${isBanned ? ` <span class="badge b-reject">BANNED</span>` : ""}
@@ -4143,10 +4612,11 @@
     onValue(ref(db, "users"), snap => {
       const v = snap.val() || {};
       usersMap = v;
-      registeredUsersCount = Object.keys(v).length;
       recomputeProfitAndUsers();
       renderSearchQuickMatches();
       renderOrdersView();
+      renderWalletTopupsList();
+      renderCustomerProfilesList();
       renderBannedUsersList();
       renderDiscountStatus();
       rebuildChatThreadDropdown();
@@ -4461,96 +4931,97 @@
       const sel = document.getElementById("chatThreadSelect");
       if (!sel) return;
       const keys = Object.keys(chatsObj);
-      if (!keys.includes("guest_thread")) keys.unshift("guest_thread");
-      sel.innerHTML = keys.map(k => {
-        const labelName = resolveThreadCustomerName(k, chatsObj[k]);
+      if (!keys.length) {
+        sel.innerHTML = `<option value="guest_thread">Guest Customer</option>`;
+        return;
+      }
+      const ordered = keys.includes(activeThread) ? [activeThread, ...keys.filter(k => k !== activeThread)] : keys;
+      sel.innerHTML = ordered.map(k => {
+        const label = resolveThreadCustomerName(k, chatsObj[k]);
         const unread = getThreadUnreadCount(k);
-        const unreadTag = unread > 0 ? ` (${unread})` : "";
-        const bannedTag = usersMap[k]?.banned ? " [BANNED]" : "";
-        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(labelName + unreadTag + bannedTag)}</option>`;
+        const banTag = usersMap[k]?.banned ? " [BANNED]" : "";
+        return `<option value="${escAttr(k)}" ${k === activeThread ? "selected" : ""}>${esc(label)}${banTag}${unread > 0 ? ` (${unread} new)` : ""}</option>`;
       }).join("");
     }
 
-    function renderChatThread(threadData) {
-      const box = document.getElementById("chatBox");
-      if (!box) return;
-      const msgs = Object.values(threadData || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
-      box.innerHTML = msgs.map(m => {
-        const isAdm = m.sender === "admin";
-        const senderLbl = isAdm ? (m.senderName || "Admin") : (m.senderName || m.userEmail || resolveThreadCustomerName(activeThread, threadData));
-        const ts = parseOrderTimestamp(m);
-        const tm = ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-        return `
-          <div class="msg ${isAdm ? "admin" : "customer"}">
-            <div>${esc(m.text || "")}</div>
-            <div class="msg-meta">${esc(senderLbl)} ${tm ? "• " + tm : ""}</div>
-          </div>
-        `;
-      }).join("");
-      box.scrollTop = box.scrollHeight;
-    }
+    onValue(ref(db, "chats"), snap => {
+      chatsObj = snap.val() || {};
+      const keys = Object.keys(chatsObj);
+      if (!keys.includes(activeThread)) {
+        activeThread = keys[0] || "guest_thread";
+      }
+      if (document.getElementById("panel-inbox")?.classList.contains("active")) {
+        markThreadAsRead(activeThread);
+      }
+      rebuildChatThreadDropdown();
+      recalculateChatUnreadTotals(true);
+      listenThread(activeThread);
+    }, () => {});
 
     window.selectThread = function(tid) {
       activeThread = tid || "guest_thread";
       markThreadAsRead(activeThread);
-      recalculateChatUnreadTotals(false);
       rebuildChatThreadDropdown();
-
-      if (typeof threadUnsub === "function") threadUnsub();
-      threadUnsub = onValue(ref(db, `chats/${activeThread}`), snap => {
-        const data = snap.val() || {};
-        if (document.getElementById("panel-chat")?.classList.contains("active")) {
-          markThreadAsRead(activeThread);
-          recalculateChatUnreadTotals(false);
-        }
-        renderChatThread(data);
-      });
+      recalculateChatUnreadTotals(false);
+      listenThread(activeThread);
     };
+
+    function listenThread(tid) {
+      if (threadUnsub) { threadUnsub(); threadUnsub = null; }
+      const box = document.getElementById("chatBox");
+      if (!box) return;
+      const tRef = ref(db, `chats/${tid}`);
+      threadUnsub = onValue(tRef, snap => {
+        const msgs = Object.values(snap.val() || {}).sort((a, b) => parseOrderTimestamp(a) - parseOrderTimestamp(b));
+        box.innerHTML = msgs.map(m => {
+          const isAdm = m.sender === "admin";
+          const senderTag = isAdm ? (m.senderName || "Admin") : (m.senderName || resolveThreadCustomerName(tid, chatsObj[tid]));
+          const timeLbl = parseOrderTimestamp(m) ? ` • ${fmtDateTime(parseOrderTimestamp(m))}` : "";
+          return `<div class="msg ${isAdm ? "admin" : "customer"}"><div>${esc(m.text || "")}</div><div class="msg-meta">${esc(senderTag + timeLbl)}</div></div>`;
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      }, () => {});
+    }
 
     window.sendAdminMsg = async function() {
       if (!isAllowedAdmin(auth.currentUser)) return showToast(t("notAdminToast"));
       const inp = document.getElementById("chatInput");
-      const text = inp?.value.trim() || "";
-      if (!text) return;
+      const text = inp.value.trim();
+      if (!text || !activeThread) return;
+      await push(ref(db, `chats/${activeThread}`), {
+        sender: "admin",
+        senderName: getCurrentAdminLabel(),
+        text,
+        createdAt: Date.now()
+      });
       inp.value = "";
-      await push(ref(db, `chats/${activeThread}`), { sender: "admin", senderName: getCurrentAdminLabel(), text, createdAt: Date.now() });
-      markThreadAsRead(activeThread);
-      recalculateChatUnreadTotals(false);
     };
 
-    onValue(ref(db, "chats"), snap => {
-      chatsObj = snap.val() || {};
-      recalculateChatUnreadTotals(true);
-      rebuildChatThreadDropdown();
-      renderDiscountStatus();
-      renderChatThread(chatsObj[activeThread] || {});
-    }, () => {});
-
-    onAuthStateChanged(auth, async u => {
-      if (u && !isAllowedAdmin(u)) {
+    onAuthStateChanged(auth, async user => {
+      if (user && !isAllowedAdmin(user)) {
         await signOut(auth);
-        showToast(t("notAdminToast"));
         document.getElementById("loginCard").style.display = "block";
         document.getElementById("adminContent").style.display = "none";
+        showToast(t("notAdminToast"));
         return;
       }
-
-      const authed = Boolean(u) && isAllowedAdmin(u);
-      document.getElementById("loginCard").style.display = authed ? "none" : "block";
-      document.getElementById("adminContent").style.display = authed ? "block" : "none";
+      document.getElementById("loginCard").style.display = user ? "none" : "block";
+      document.getElementById("adminContent").style.display = user ? "block" : "none";
       const info = document.getElementById("admSessionInfo");
-      if (info) info.textContent = authed ? `${getAdminShortLabel(u.email)}` : "";
-      if (authed) {
-        updateMyPresence(true);
-        loadSheetCosts();
-        selectThread(activeThread);
+      if (info) info.textContent = user ? `${getAdminShortLabel(user.email)} (${user.email})` : "";
+      if (user) {
+        await updateMyPresence(true);
+        loadSheetCosts(false);
+        renderAdminDutyBar();
+      } else {
+        setOrderViewingActivity("");
+        updateMyPresence(false);
       }
-      renderAdminDutyBar();
     });
 
     document.documentElement.setAttribute("data-theme", theme);
     applyAdminLang();
-    loadSheetCosts();
+    loadSheetCosts(false);
   </script>
 </body>
 </html>
