@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeZone Admin Studio</title>
+  <title>SafeZone Admin Studio — Full</title>
   <style>
     :root {
       --bg: #070b14;
@@ -22,7 +22,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -30,7 +30,7 @@
 
     .hidden { display: none !important; }
 
-    /* Auth */
+    /* Login Screen */
     .auth-wrap {
       min-height: 100vh;
       display: grid;
@@ -39,7 +39,7 @@
     }
     .auth-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -47,7 +47,7 @@
       display: grid;
       gap: 12px;
     }
-    .auth-card h1 { font-size: 20px; }
+    .auth-card h1 { font-size: 21px; }
     .auth-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
     /* Shell */
@@ -113,7 +113,7 @@
     .stat-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
     .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Nav Tabs */
+    /* Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -135,7 +135,7 @@
       color: #fff;
     }
 
-    /* Two-Pane Workspace */
+    /* Clean Two-Pane Workspace */
     .workspace {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -183,7 +183,7 @@
       border: 1px solid var(--line);
       color: var(--text);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-size: 13px;
       outline: none;
       width: 100%;
@@ -249,8 +249,13 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .btn:hover { border-color: rgba(255, 255, 255, 0.25); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border: none;
@@ -272,6 +277,15 @@
     .kv strong { font-size: 13px; word-break: break-word; }
 
     .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .receipt-preview {
+      max-height: 220px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #070b14;
+    }
 
     /* Modal */
     .modal-bg {
@@ -315,6 +329,7 @@
       font-size: 12px;
       max-width: 85%;
       line-height: 1.45;
+      word-break: break-word;
     }
     .msg-user { background: rgba(148, 163, 184, 0.16); justify-self: start; }
     .msg-admin { background: rgba(56, 189, 248, 0.22); justify-self: end; }
@@ -340,10 +355,11 @@
     <form id="loginForm" class="auth-card">
       <h1 data-i18n="loginTitle">SafeZone Admin</h1>
       <p data-i18n="loginSub">Admin account ဖြင့် ဝင်ရောက်ပြီး Order များ၊ Wallet Top-up များနှင့် Customer Chat များကို စီမံပါ။</p>
-      <input id="loginEmail" type="email" placeholder="Admin Email" required />
-      <input id="loginPassword" type="password" placeholder="Password" required />
+      <input id="loginEmail" type="email" placeholder="Admin Email" autocomplete="email" required />
+      <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required />
       <button type="submit" class="btn btn-primary" data-i18n="loginBtn">ဝင်ရောက်မည်</button>
-      <div id="authError" style="color:#fca5a5;font-size:12px;"></div>
+      <button id="googleLoginBtn" type="button" class="btn" data-i18n="googleBtn">Google ဖြင့် ဝင်မည်</button>
+      <div id="authError" style="color:#fca5a5;font-size:12px;line-height:1.45;"></div>
     </form>
   </div>
 
@@ -364,15 +380,15 @@
           <option value="yesterday">Yesterday</option>
           <option value="all">All</option>
         </select>
-        <button id="syncCostBtn" class="btn" data-i18n="syncCost">Cost Sync</button>
-        <button id="exportSlipBtn" class="btn btn-ok" data-i18n="exportSlip">Export Slip</button>
-        <button id="settingsBtn" class="btn" data-i18n="settings">Store Settings</button>
-        <button id="langBtn" class="btn">EN / မြန်မာ</button>
-        <button id="logoutBtn" class="btn btn-bad" data-i18n="logout">Logout</button>
+        <button id="syncCostBtn" type="button" class="btn" data-i18n="syncCost">Cost Sync</button>
+        <button id="exportSlipBtn" type="button" class="btn btn-ok" data-i18n="exportSlip">Export Slip</button>
+        <button id="settingsBtn" type="button" class="btn" data-i18n="settings">Store Settings</button>
+        <button id="langBtn" type="button" class="btn">EN / မြန်မာ</button>
+        <button id="logoutBtn" type="button" class="btn btn-bad" data-i18n="logout">Logout</button>
       </div>
     </header>
 
-    <!-- Core Metrics -->
+    <!-- Core Summary -->
     <section class="summary-strip">
       <div class="stat-card">
         <div class="stat-label" data-i18n="revLabel">ရောင်းရငွေ (Revenue)</div>
@@ -391,11 +407,11 @@
       </div>
     </section>
 
-    <!-- Aligned with Customer Storefront Flows -->
+    <!-- Customer-Aligned Core Sections Only -->
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="orders" data-i18n="tabOrders">Orders</button>
-      <button class="tab-btn" data-tab="topups" data-i18n="tabTopups">Wallet Top-ups</button>
-      <button class="tab-btn" data-tab="chats" data-i18n="tabChats">Support Chats</button>
+      <button class="tab-btn active" type="button" data-tab="orders" data-i18n="tabOrders">Orders</button>
+      <button class="tab-btn" type="button" data-tab="topups" data-i18n="tabTopups">Wallet Top-ups</button>
+      <button class="tab-btn" type="button" data-tab="chats" data-i18n="tabChats">Support Chats</button>
     </nav>
 
     <main class="workspace">
@@ -421,7 +437,7 @@
     <div class="modal-card">
       <div class="modal-top">
         <h3 style="font-size:16px;">Store Settings</h3>
-        <button id="closeSettingsBtn" class="btn">✕</button>
+        <button id="closeSettingsBtn" type="button" class="btn">✕</button>
       </div>
       <label style="font-size:12px;color:var(--muted);">Announcement</label>
       <input id="setAnnouncement" type="text" placeholder="Customer ဘက်မှာ ပြမယ့် ကြေညာချက်..." />
@@ -429,8 +445,8 @@
         <input id="setMaintenance" type="checkbox" style="width:auto;" /> Maintenance Mode
       </label>
       <div class="btn-group">
-        <button id="saveSettingsBtn" class="btn btn-primary">Save</button>
-        <button id="resetCycleBtn" class="btn btn-bad">Reset Accounting Start</button>
+        <button id="saveSettingsBtn" type="button" class="btn btn-primary">Save</button>
+        <button id="resetCycleBtn" type="button" class="btn btn-bad">Reset Accounting Start</button>
       </div>
     </div>
   </div>
@@ -440,12 +456,29 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getDatabase, ref, onValue, onDisconnect, set, update, push, get, runTransaction
+      getDatabase,
+      ref,
+      onValue,
+      onDisconnect,
+      set,
+      update,
+      push,
+      get,
+      runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+    // =========================================================================
+    // CONFIG: Customer Storefront နဲ့ ချိတ်ထားတဲ့ Firebase / Sheet / Webhook
+    // လိုအပ်ရင် window.SAFEZONE_* မှတစ်ဆင့် override လုပ်နိုင်ပါတယ်
+    // =========================================================================
     const firebaseConfig = window.SAFEZONE_FIREBASE_CONFIG || {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -456,12 +489,18 @@
       appId: "1:000000000000:web:000000000000"
     };
 
+    // Optional: ကန့်သတ်ထားချင်ရင် array ထဲမှာ email များ ထည့်ပါ (empty [] ဆိုရင် Auth ဝင်ရောက်နိုင်သူ အားလုံး ခွင့်ပြု)
+    const ALLOWED_ADMIN_EMAILS = Array.isArray(window.SAFEZONE_ADMIN_EMAILS)
+      ? window.SAFEZONE_ADMIN_EMAILS.map((e) => String(e).toLowerCase().trim())
+      : [];
+
     const SHEET_CSV_URL = window.SAFEZONE_SHEET_CSV_URL || "";
     const SLIP_WEBHOOK_URL = window.SAFEZONE_SLIP_WEBHOOK_URL || "";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
+    const googleProvider = new GoogleAuthProvider();
 
     const state = {
       lang: localStorage.getItem("sz_admin_lang") || "my",
@@ -483,12 +522,15 @@
     };
 
     let threadUnsub = null;
+    let dbUnsubscribers = [];
+    let isSubscribed = false;
 
     const I18N = {
       my: {
         loginTitle: "SafeZone Admin",
         loginSub: "Admin account ဖြင့် ဝင်ရောက်ပြီး Order များ၊ Wallet Top-up များနှင့် Customer Chat များကို စီမံပါ။",
         loginBtn: "ဝင်ရောက်မည်",
+        googleBtn: "Google ဖြင့် ဝင်မည်",
         syncCost: "Cost Sync",
         exportSlip: "Export Slip",
         settings: "Store Settings",
@@ -504,6 +546,7 @@
         loginTitle: "SafeZone Admin",
         loginSub: "Sign in with your admin account to manage orders, wallet top-ups, and support chats.",
         loginBtn: "Sign In",
+        googleBtn: "Continue with Google",
         syncCost: "Cost Sync",
         exportSlip: "Export Slip",
         settings: "Store Settings",
@@ -530,7 +573,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add("hidden"), 2500);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
     function fmtMMK(n) {
@@ -565,7 +608,13 @@
       }[ch]));
     }
 
-    // Single Cost Lookup & Sync Helper
+    function isAuthorizedAdmin(user) {
+      if (!user || !user.email) return false;
+      if (!ALLOWED_ADMIN_EMAILS.length) return true;
+      return ALLOWED_ADMIN_EMAILS.includes(user.email.toLowerCase().trim());
+    }
+
+    // Single Cost Sync & Lookup Helper
     async function loadSheetCosts() {
       if (!SHEET_CSV_URL) {
         showToast("Sheet CSV URL မထည့်ရသေးပါ");
@@ -603,8 +652,11 @@
     }
 
     function orderEconomics(order) {
-      const price = Number(order.price || order.amount || 0);
-      const unitCost = Number(order.cost ?? lookupCostForName(order.packageName || order.item || ""));
+      const price = Number(order.price ?? order.amount ?? order.total ?? 0);
+      const unitCost = Number(
+        order.cost ??
+        lookupCostForName(order.packageName || order.item || order.productName || "")
+      );
       return { price, unitCost, profit: price - unitCost };
     }
 
@@ -620,91 +672,140 @@
       return false;
     }
 
-    // Auth
+    // Auth Handlers
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      document.getElementById("authError").textContent = "";
+      const email = document.getElementById("loginEmail").value.trim();
+      const pw = document.getElementById("loginPassword").value;
       try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("loginEmail").value.trim(),
-          document.getElementById("loginPassword").value
-        );
+        await signInWithEmailAndPassword(auth, email, pw);
       } catch (err) {
-        document.getElementById("authError").textContent = err.message;
+        document.getElementById("authError").textContent = err.message || "Login မအောင်မြင်ပါ";
+      }
+    });
+
+    document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+      document.getElementById("authError").textContent = "";
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        document.getElementById("authError").textContent = err.message || "Google Login မအောင်မြင်ပါ";
       }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       detachThreadListener();
-      if (state.user) {
-        await set(ref(db, `adminPresence/${encodeKey(state.user.email)}`), null);
+      unsubscribeAllData();
+      if (state.user?.email) {
+        try {
+          await set(ref(db, `adminPresence/${encodeKey(state.user.email)}`), null);
+        } catch {}
       }
       await signOut(auth);
     });
 
-    onAuthStateChanged(auth, (user) => {
-      state.user = user || null;
-      document.getElementById("authView").classList.toggle("hidden", !!user);
-      document.getElementById("appView").classList.toggle("hidden", !user);
+    onAuthStateChanged(auth, async (user) => {
       if (!user) {
+        state.user = null;
+        isSubscribed = false;
         detachThreadListener();
+        unsubscribeAllData();
+        document.getElementById("authView").classList.remove("hidden");
+        document.getElementById("appView").classList.add("hidden");
         return;
       }
+
+      if (!isAuthorizedAdmin(user)) {
+        document.getElementById("authError").textContent = `${user.email} သည် Admin စာရင်းထဲ မပါဝင်ပါ။`;
+        await signOut(auth);
+        return;
+      }
+
+      state.user = user;
+      document.getElementById("authError").textContent = "";
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
       document.getElementById("adminEmailLabel").textContent = user.email;
+
       const pRef = ref(db, `adminPresence/${encodeKey(user.email)}`);
-      set(pRef, { email: user.email, online: true, lastSeen: Date.now() });
-      onDisconnect(pRef).remove();
+      set(pRef, { email: user.email, online: true, lastSeen: Date.now() }).catch(() => {});
+      onDisconnect(pRef).remove().catch(() => {});
 
       subscribeData();
       if (SHEET_CSV_URL) loadSheetCosts();
     });
 
-    function subscribeData() {
-      onValue(ref(db, "orders"), (snap) => {
-        const v = snap.val() || {};
-        state.orders = Object.entries(v)
-          .map(([id, item]) => ({ id, ...item }))
-          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderAll();
+    function unsubscribeAllData() {
+      dbUnsubscribers.forEach((fn) => {
+        if (typeof fn === "function") fn();
       });
-
-      onValue(ref(db, "walletTopups"), (snap) => {
-        const v = snap.val() || {};
-        state.topups = Object.entries(v)
-          .map(([id, item]) => ({ id, ...item }))
-          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderAll();
-      });
-
-      onValue(ref(db, "storeSettings"), (snap) => {
-        state.settings = snap.val() || {};
-        fillSettingsModal();
-        renderAll();
-      });
-
-      onValue(ref(db, "adminPresence"), (snap) => {
-        state.presence = snap.val() || {};
-        renderOnlineAdmins();
-      });
-
-      onValue(ref(db, "orderViewing"), (snap) => {
-        state.viewing = snap.val() || {};
-        renderAll();
-      });
-
-      onValue(ref(db, "chats"), (snap) => {
-        state.chats = snap.val() || {};
-        if (state.activeThread && !state.chats[state.activeThread]) {
-          detachThreadListener();
-          state.activeThread = null;
-          state.threadMessages = [];
-        }
-        renderQueue();
-        renderSummary();
-        if (state.tab === "chats") renderDetail();
-      });
+      dbUnsubscribers = [];
+      isSubscribed = false;
     }
 
+    function subscribeData() {
+      if (isSubscribed) return;
+      isSubscribed = true;
+
+      dbUnsubscribers.push(
+        onValue(ref(db, "orders"), (snap) => {
+          const v = snap.val() || {};
+          state.orders = Object.entries(v)
+            .map(([id, item]) => ({ id, ...item }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAll();
+        })
+      );
+
+      dbUnsubscribers.push(
+        onValue(ref(db, "walletTopups"), (snap) => {
+          const v = snap.val() || {};
+          state.topups = Object.entries(v)
+            .map(([id, item]) => ({ id, ...item }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAll();
+        })
+      );
+
+      dbUnsubscribers.push(
+        onValue(ref(db, "storeSettings"), (snap) => {
+          state.settings = snap.val() || {};
+          fillSettingsModal();
+          renderAll();
+        })
+      );
+
+      dbUnsubscribers.push(
+        onValue(ref(db, "adminPresence"), (snap) => {
+          state.presence = snap.val() || {};
+          renderOnlineAdmins();
+        })
+      );
+
+      dbUnsubscribers.push(
+        onValue(ref(db, "orderViewing"), (snap) => {
+          state.viewing = snap.val() || {};
+          renderAll();
+        })
+      );
+
+      dbUnsubscribers.push(
+        onValue(ref(db, "chats"), (snap) => {
+          state.chats = snap.val() || {};
+          if (state.activeThread && !state.chats[state.activeThread]) {
+            detachThreadListener();
+            state.activeThread = null;
+            state.threadMessages = [];
+          }
+          renderQueue();
+          renderSummary();
+          if (state.tab === "chats") renderDetail();
+        })
+      );
+    }
+
+    // 2. Chat Listener tied strictly to activeThread changes
     function detachThreadListener() {
       if (typeof threadUnsub === "function") {
         threadUnsub();
@@ -734,7 +835,7 @@
 
     function renderOnlineAdmins() {
       const box = document.getElementById("onlineAdmins");
-      const active = Object.values(state.presence || {}).filter((p) => p && p.online);
+      const active = Object.values(state.presence || {}).filter((p) => p && p.online && p.email);
       box.innerHTML = active
         .map((p) => `<span class="online-pill">● ${escapeHtml(p.email.split("@")[0])}</span>`)
         .join("");
@@ -772,7 +873,7 @@
       };
       const list = map[state.tab] || ["all"];
       wrap.innerHTML = list
-        .map((s) => `<button class="chip ${state.statusFilter === s ? "active" : ""}" data-s="${s}">${s}</button>`)
+        .map((s) => `<button class="chip ${state.statusFilter === s ? "active" : ""}" type="button" data-s="${s}">${s}</button>`)
         .join("");
 
       wrap.querySelectorAll(".chip").forEach((b) => {
@@ -793,20 +894,24 @@
           if (!inDateScope(o.createdAt || 0)) return false;
           if (state.statusFilter !== "all" && o.status !== state.statusFilter) return false;
           if (!q) return true;
-          return `${o.id} ${o.email || ""} ${o.packageName || ""} ${o.ign || ""} ${o.gameId || ""}`.toLowerCase().includes(q);
+          return `${o.id} ${o.email || ""} ${o.packageName || ""} ${o.item || ""} ${o.ign || ""} ${o.gameId || ""}`
+            .toLowerCase()
+            .includes(q);
         });
 
         listEl.innerHTML = rows.length
           ? rows.map((o) => {
               const eco = orderEconomics(o);
+              const pkg = o.packageName || o.item || o.productName || "Order";
+              const player = o.gameId || o.playerId || o.uid || "-";
               return `
-                <div class="row-card ${state.selectedId === o.id ? "selected" : ""}" data-id="${o.id}">
+                <div class="row-card ${state.selectedId === o.id ? "selected" : ""}" data-id="${escapeHtml(o.id)}">
                   <div class="row-head">
-                    <span>${escapeHtml(o.packageName || o.item || "Order")} · ${fmtMMK(eco.price)}</span>
-                    <span class="badge b-${o.status || "pending"}">${o.status || "pending"}</span>
+                    <span>${escapeHtml(pkg)} · ${fmtMMK(eco.price)}</span>
+                    <span class="badge b-${escapeHtml(o.status || "pending")}">${escapeHtml(o.status || "pending")}</span>
                   </div>
                   <div class="row-meta">
-                    <span>${escapeHtml(o.email || "Customer")} · ID: ${escapeHtml(o.gameId || "-")}</span>
+                    <span>${escapeHtml(o.email || "Customer")} · ID: ${escapeHtml(player)}</span>
                     <span>${o.claimedByEmail ? "Claimed: " + escapeHtml(o.claimedByEmail.split("@")[0]) : ""}</span>
                   </div>
                 </div>`;
@@ -817,7 +922,7 @@
           el.addEventListener("click", () => {
             state.selectedId = el.dataset.id;
             if (state.user) {
-              set(ref(db, `orderViewing/${state.selectedId}`), { email: state.user.email, ts: Date.now() });
+              set(ref(db, `orderViewing/${state.selectedId}`), { email: state.user.email, ts: Date.now() }).catch(() => {});
             }
             renderQueue();
             renderDetail();
@@ -829,15 +934,15 @@
         const rows = state.topups.filter((t) => {
           if (state.statusFilter !== "all" && t.status !== state.statusFilter) return false;
           if (!q) return true;
-          return `${t.id} ${t.email || ""} ${t.method || ""}`.toLowerCase().includes(q);
+          return `${t.id} ${t.email || ""} ${t.uid || ""} ${t.method || ""}`.toLowerCase().includes(q);
         });
 
         listEl.innerHTML = rows.length
           ? rows.map((t) => `
-              <div class="row-card ${state.selectedId === t.id ? "selected" : ""}" data-id="${t.id}">
+              <div class="row-card ${state.selectedId === t.id ? "selected" : ""}" data-id="${escapeHtml(t.id)}">
                 <div class="row-head">
                   <span>Top-up · ${fmtMMK(t.amount)}</span>
-                  <span class="badge b-${t.status || "pending"}">${t.status || "pending"}</span>
+                  <span class="badge b-${escapeHtml(t.status || "pending")}">${escapeHtml(t.status || "pending")}</span>
                 </div>
                 <div class="row-meta">
                   <span>${escapeHtml(t.email || t.uid || "-")}</span>
@@ -864,13 +969,13 @@
 
         listEl.innerHTML = entries.length
           ? entries.map(([tid, c]) => `
-              <div class="row-card ${state.activeThread === tid ? "selected" : ""}" data-tid="${tid}">
+              <div class="row-card ${state.activeThread === tid ? "selected" : ""}" data-tid="${escapeHtml(tid)}">
                 <div class="row-head">
-                  <span>${escapeHtml(c.email || tid)}</span>
-                  ${c.unreadByAdmin ? `<span class="badge b-pending">New</span>` : ""}
+                  <span>${escapeHtml(c?.email || tid)}</span>
+                  ${c?.unreadByAdmin ? `<span class="badge b-pending">New</span>` : ""}
                 </div>
                 <div class="row-meta">
-                  <span>${escapeHtml(c.lastMessage || "")}</span>
+                  <span>${escapeHtml(c?.lastMessage || "")}</span>
                 </div>
               </div>`).join("")
           : `<p style="color:var(--muted);font-size:13px;">Chat မရှိပါ။</p>`;
@@ -895,24 +1000,25 @@
         const eco = orderEconomics(o);
         const locked = isOrderLockedByCoAdmin(o);
         const lowMargin = eco.unitCost > 0 && eco.price < eco.unitCost;
+        const receipt = o.receiptUrl || o.slipUrl || "";
 
         heading.textContent = `Order #${o.id.slice(-6)}`;
         body.innerHTML = `
           ${locked ? `<div class="badge b-pending">အခြား Admin ကိုင်ထားပါသည်</div>` : ""}
           ${lowMargin ? `<div class="badge b-rejected">⚠ Cost ထက် ဈေးနည်းနေသည်</div>` : ""}
           <div class="kv-box">
-            <div class="kv"><span>Package</span><strong>${escapeHtml(o.packageName || o.item || "-")}</strong></div>
+            <div class="kv"><span>Package</span><strong>${escapeHtml(o.packageName || o.item || o.productName || "-")}</strong></div>
             <div class="kv"><span>Status</span><strong>${escapeHtml(o.status || "pending")}</strong></div>
-            <div class="kv"><span>Player ID / Server</span><strong>${escapeHtml(o.gameId || "-")} (${escapeHtml(o.serverId || "-")})</strong></div>
-            <div class="kv"><span>IGN</span><strong>${escapeHtml(o.ign || "-")}</strong></div>
+            <div class="kv"><span>Player ID / Server</span><strong>${escapeHtml(o.gameId || o.playerId || "-")} (${escapeHtml(o.serverId || o.zoneId || "-")})</strong></div>
+            <div class="kv"><span>IGN</span><strong>${escapeHtml(o.ign || o.nickname || "-")}</strong></div>
             <div class="kv"><span>Price</span><strong>${fmtMMK(eco.price)}</strong></div>
             <div class="kv"><span>Cost / Profit</span><strong>${fmtMMK(eco.unitCost)} / ${fmtMMK(eco.profit)}</strong></div>
           </div>
-          ${o.receiptUrl ? `<a href="${escapeHtml(o.receiptUrl)}" target="_blank" class="btn" style="text-align:center;">Receipt ကြည့်ရန်</a>` : ""}
+          ${receipt ? `<img src="${escapeHtml(receipt)}" alt="Receipt" class="receipt-preview" />` : ""}
           <div class="btn-group">
-            <button id="btnClaim" class="btn" ${locked ? "disabled" : ""}>Claim</button>
-            <button id="btnDone" class="btn btn-ok" ${locked ? "disabled" : ""}>Complete</button>
-            <button id="btnCancel" class="btn btn-bad" ${locked ? "disabled" : ""}>Cancel</button>
+            <button id="btnClaim" type="button" class="btn" ${locked ? "disabled" : ""}>Claim</button>
+            <button id="btnDone" type="button" class="btn btn-ok" ${locked ? "disabled" : ""}>Complete</button>
+            <button id="btnCancel" type="button" class="btn btn-bad" ${locked ? "disabled" : ""}>Cancel</button>
           </div>
         `;
 
@@ -931,7 +1037,8 @@
         document.getElementById("btnCancel")?.addEventListener("click", () => {
           update(ref(db, `orders/${o.id}`), {
             status: "cancelled",
-            cancelledBy: state.user.email
+            cancelledBy: state.user.email,
+            cancelledAt: Date.now()
           });
           showToast("Order Cancel လုပ်ပြီးပါပြီ");
         });
@@ -944,6 +1051,7 @@
           body.innerHTML = `<p style="color:var(--muted);">Top-up တစ်ခုကို ရွေးချယ်ပါ။</p>`;
           return;
         }
+        const receipt = t.receiptUrl || t.slipUrl || "";
         heading.textContent = `Top-up · ${fmtMMK(t.amount)}`;
         body.innerHTML = `
           <div class="kv-box">
@@ -952,10 +1060,10 @@
             <div class="kv"><span>Method</span><strong>${escapeHtml(t.method || "-")}</strong></div>
             <div class="kv"><span>Status</span><strong>${escapeHtml(t.status || "pending")}</strong></div>
           </div>
-          ${t.receiptUrl ? `<a href="${escapeHtml(t.receiptUrl)}" target="_blank" class="btn" style="text-align:center;">Receipt ကြည့်ရန်</a>` : ""}
+          ${receipt ? `<img src="${escapeHtml(receipt)}" alt="Receipt" class="receipt-preview" />` : ""}
           <div class="btn-group">
-            <button id="btnApproveTop" class="btn btn-ok" ${t.status !== "pending" ? "disabled" : ""}>Approve & Credit</button>
-            <button id="btnRejectTop" class="btn btn-bad" ${t.status !== "pending" ? "disabled" : ""}>Reject</button>
+            <button id="btnApproveTop" type="button" class="btn btn-ok" ${t.status !== "pending" ? "disabled" : ""}>Approve & Credit</button>
+            <button id="btnRejectTop" type="button" class="btn btn-bad" ${t.status !== "pending" ? "disabled" : ""}>Reject</button>
           </div>
         `;
 
@@ -990,7 +1098,9 @@
           </form>
         `;
 
-        update(ref(db, `chats/${state.activeThread}`), { unreadByAdmin: false });
+        if (c.unreadByAdmin) {
+          update(ref(db, `chats/${state.activeThread}`), { unreadByAdmin: false }).catch(() => {});
+        }
         document.getElementById("chatSendForm")?.addEventListener("submit", async (e) => {
           e.preventDefault();
           const inp = document.getElementById("chatReplyInput");
@@ -1117,7 +1227,7 @@
       showToast("Accounting Reset ပြီးပါပြီ");
     });
 
-    // Events
+    // Global Controls
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
