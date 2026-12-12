@@ -231,6 +231,24 @@
     .item-meta { font-size: 11.5px; margin-top: 5px; line-height: 1.45; }
     .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
+    .fold-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      cursor: pointer; user-select: none;
+    }
+    .fold-title-wrap {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
+    }
+    .fold-body {
+      display: none; margin-top: 8px; padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+    .item-card.expanded .fold-body {
+      display: block;
+    }
+    .fold-caret {
+      font-size: 10px; color: var(--text-muted); font-weight: 800;
+    }
+
     .pill {
       padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; display: inline-block; white-space: nowrap; flex-shrink: 0;
     }
@@ -449,7 +467,7 @@
         <div class="card">
           <div class="sec-title">
             <span>Wallet Top-Up Requests</span>
-            <button id="toggleTopupHistoryBtn" type="button" class="btn btn-secondary btn-sm" onclick="toggleTopupHistory()">Show All History</button>
+            <button id="toggleTopupExpandBtn" type="button" class="btn btn-secondary btn-sm" onclick="toggleExpandAllTopups()">Expand All</button>
           </div>
           <div class="filter-row" style="grid-template-columns: repeat(4, 1fr);">
             <button id="fWltAll" type="button" class="chip-btn active" onclick="setTopupFilter('all')">All</button>
@@ -642,7 +660,8 @@
       orderFilter: "all",
       topups: [],
       topupFilter: "all",
-      showAllTopupHistory: false,
+      expandedTopupIds: new Set(),
+      expandAllTopups: false,
       users: [],
       usersByUid: {},
       banners: [],
@@ -977,10 +996,24 @@
       renderTopups();
     };
 
-    window.toggleTopupHistory = function() {
-      adminState.showAllTopupHistory = !adminState.showAllTopupHistory;
-      const btn = document.getElementById("toggleTopupHistoryBtn");
-      if (btn) btn.textContent = adminState.showAllTopupHistory ? "Compact View" : "Show All History";
+    window.toggleTopupCard = function(key) {
+      const k = String(key || "");
+      if (!k) return;
+      if (adminState.expandedTopupIds.has(k)) {
+        adminState.expandedTopupIds.delete(k);
+      } else {
+        adminState.expandedTopupIds.add(k);
+      }
+      renderTopups();
+    };
+
+    window.toggleExpandAllTopups = function() {
+      adminState.expandAllTopups = !adminState.expandAllTopups;
+      if (!adminState.expandAllTopups) {
+        adminState.expandedTopupIds.clear();
+      }
+      const btn = document.getElementById("toggleTopupExpandBtn");
+      if (btn) btn.textContent = adminState.expandAllTopups ? "Collapse All" : "Expand All";
       renderTopups();
     };
 
@@ -1323,24 +1356,20 @@
         return true;
       });
 
-      let visibleList = filtered;
-      if (adminState.topupFilter === "all" && !adminState.showAllTopupHistory) {
-        const pendList = filtered.filter(tx => getTopupBucket(tx.status) === "pending");
-        const doneList = filtered.filter(tx => getTopupBucket(tx.status) !== "pending").slice(0, 5);
-        visibleList = [...pendList, ...doneList];
-      }
-
-      if (!visibleList.length) {
+      if (!filtered.length) {
         box.innerHTML = `<div class="muted">No matching wallet top-up requests.</div>`;
         return;
       }
 
-      box.innerHTML = visibleList.map(tx => {
+      box.innerHTML = filtered.map(tx => {
         const b = getTopupBucket(tx.status);
         const isPend = b === "pending";
+        const cardKey = `${tx.userUid}__${tx.txId}`;
+        const isExpanded = isPend || adminState.expandAllTopups || adminState.expandedTopupIds.has(cardKey);
+
         const pillCls = b === "approved" ? "p-done" : b === "rejected" ? "p-reject" : "p-pending";
         const stBorderCls = b === "approved" ? "st-done" : b === "rejected" ? "st-reject" : "st-pending";
-        const slipHtml = (isPend && isSafeMediaUrl(tx.slipUrl)) ? `<img class="slip-thumb" src="${escAttr(tx.slipUrl)}" alt="Topup Slip" />` : "";
+        const slipHtml = (isSafeMediaUrl(tx.slipUrl)) ? `<img class="slip-thumb" src="${escAttr(tx.slipUrl)}" alt="Topup Slip" />` : "";
         const dups = isPend ? getDuplicateTopupMatches(tx) : [];
         const dupHtml = dups.length
           ? `<div class="dup-alert">⚠ DUPLICATE SLIP: Matches ${dups.map(id => `#${esc(id)}`).join(", ")}</div>`
@@ -1359,27 +1388,32 @@
              </div>`
           : "";
 
-        const cardExtraCls = [stBorderCls, dups.length ? "dup-warn" : ""].filter(Boolean).join(" ");
+        const cardExtraCls = [stBorderCls, dups.length ? "dup-warn" : "", isExpanded ? "expanded" : ""].filter(Boolean).join(" ");
 
         return `
           <div class="item-card ${cardExtraCls}">
-            <div class="item-top">
-              <div style="min-width:0;">
-                <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                  <strong>#${esc(tx.txId)}</strong> • <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">+${esc(fmtMmk(tx.amount))}</span>
-                </div>
-                <div class="muted">${esc(tx.customerName || "")} (${esc(tx.userEmail || tx.userUid)})</div>
+            <div class="fold-head" onclick="toggleTopupCard('${escAttr(cardKey)}')">
+              <div class="fold-title-wrap">
+                <strong>#${esc(tx.txId)}</strong>
+                <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">+${esc(fmtMmk(tx.amount))}</span>
+                ${!isPend && procBy ? `<span class="muted" style="font-size:10.5px;">• ${esc(procBy)}</span>` : ""}
               </div>
-              <span class="pill ${pillCls}">${esc(tx.status || "Pending")}</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                <span class="pill ${pillCls}">${esc(tx.status || "Pending")}</span>
+                ${!isPend ? `<span class="fold-caret">${isExpanded ? "▲" : "▼"}</span>` : ""}
+              </div>
             </div>
-            ${dupHtml}
-            <div class="item-meta">
-              <div><strong>Method:</strong> ${esc(tx.paymentMethod || "Wallet")}</div>
-              <div><strong>UID:</strong> ${esc(tx.userUid)}</div>
+            <div class="fold-body">
+              <div class="muted">${esc(tx.customerName || "")} (${esc(tx.userEmail || tx.userUid)})</div>
+              ${dupHtml}
+              <div class="item-meta">
+                <div><strong>Method:</strong> ${esc(tx.paymentMethod || "Wallet")}</div>
+                <div><strong>UID:</strong> ${esc(tx.userUid)}</div>
+              </div>
+              ${slipHtml}
+              ${actionHtml}
+              ${procHtml}
             </div>
-            ${slipHtml}
-            ${actionHtml}
-            ${procHtml}
           </div>
         `;
       }).join("");
