@@ -185,25 +185,16 @@
       background: var(--bg-card-2); border: 1px solid var(--border-subtle);
       border-radius: 12px; padding: 10px; margin-bottom: 9px;
     }
-    .item-card.st-done {
-      border-left: 4px solid var(--accent-secondary);
-    }
-    .item-card.st-pending {
-      border-left: 4px solid var(--accent-warm);
-    }
-    .item-card.st-reject {
-      border-left: 4px solid var(--accent-danger);
-    }
+    .item-card.st-done { border-left: 4px solid var(--accent-secondary); }
+    .item-card.st-pending { border-left: 4px solid var(--accent-warm); }
+    .item-card.st-reject { border-left: 4px solid var(--accent-danger); }
     .item-card.dup-warn {
       border-color: rgba(244, 63, 94, 0.75);
       box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
     }
-    .item-card.claimed-mine {
-      border-color: rgba(56, 189, 248, 0.65);
-    }
-    .item-card.claimed-other {
-      border-color: rgba(245, 158, 11, 0.65);
-    }
+    .item-card.claimed-mine { border-color: rgba(56, 189, 248, 0.65); }
+    .item-card.claimed-other { border-color: rgba(245, 158, 11, 0.65); }
+
     .dup-alert {
       margin-top: 6px; padding: 6px 8px; border-radius: 8px;
       background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45);
@@ -218,40 +209,25 @@
       margin-top: 6px; padding: 5px 8px; border-radius: 8px;
       font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
-    .claim-mine {
-      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc;
-    }
-    .claim-other {
-      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d;
-    }
-    .audit-line {
-      margin-top: 6px; font-size: 10.5px; color: var(--text-muted);
-    }
+    .claim-mine { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+    .claim-other { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .audit-line { margin-top: 6px; font-size: 10.5px; color: var(--text-muted); }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .item-meta { font-size: 11.5px; margin-top: 5px; line-height: 1.45; }
     .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-
-    .user-name-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    }
+    .user-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
     .fold-head {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       cursor: pointer; user-select: none;
     }
-    .fold-title-wrap {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
-    }
+    .fold-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
     .fold-body {
       display: none; margin-top: 8px; padding-top: 8px;
       border-top: 1px dashed var(--border-subtle);
     }
-    .item-card.expanded .fold-body {
-      display: block;
-    }
-    .fold-caret {
-      font-size: 10px; color: var(--text-muted); font-weight: 800;
-    }
+    .item-card.expanded .fold-body { display: block; }
+    .fold-caret { font-size: 10px; color: var(--text-muted); font-weight: 800; }
 
     .pill {
       padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; display: inline-block; white-space: nowrap; flex-shrink: 0;
@@ -292,9 +268,7 @@
       background: var(--bg-card); border: 1px solid var(--border-accent);
       border-radius: 16px; padding: 14px; box-shadow: var(--shadow-card);
     }
-    .modal-hist-list {
-      max-height: 320px; overflow-y: auto; margin-top: 10px;
-    }
+    .modal-hist-list { max-height: 320px; overflow-y: auto; margin-top: 10px; }
 
     .toast {
       position: fixed; top: 56px; left: 50%; transform: translateX(-50%);
@@ -675,6 +649,7 @@
       expandAllTopups: false,
       users: [],
       usersByUid: {},
+      customerIdsByUid: {},
       walletTxByUid: {},
       banners: [],
       inboxNotices: [],
@@ -868,12 +843,14 @@
 
     function getDuplicateTopupMatches(tx) {
       const urlKey = String(tx.slipUrl || "").trim();
-      if (!urlKey) return [];
+      const refKey = String(tx.slipRef || "").trim().toLowerCase();
+      if (!urlKey && !refKey) return [];
       const matches = [];
       adminState.topups.forEach(other => {
         if (String(other.txId) === String(tx.txId) && String(other.userUid) === String(tx.userUid)) return;
         const otherUrl = String(other.slipUrl || "").trim();
-        if (otherUrl && otherUrl === urlKey) {
+        const otherRef = String(other.slipRef || "").trim().toLowerCase();
+        if ((urlKey && otherUrl && otherUrl === urlKey) || (refKey && otherRef && otherRef === refKey)) {
           matches.push(other.txId);
         }
       });
@@ -1568,6 +1545,24 @@
       });
     };
 
+    function rebuildMergedUsers() {
+      const merged = {};
+      Object.entries(adminState.customerIdsByUid || {}).forEach(([uid, val]) => {
+        if (val && typeof val === "object") {
+          merged[uid] = { ...val, uid };
+        }
+      });
+      Object.entries(adminState.usersByUid || {}).forEach(([uid, val]) => {
+        if (val && typeof val === "object") {
+          merged[uid] = { ...(merged[uid] || {}), ...val, uid };
+        }
+      });
+      adminState.users = Object.values(merged)
+        .sort((a, b) => (b.lastSeenAt || b.createdAt || 0) - (a.lastSeenAt || a.createdAt || 0));
+      renderUsers();
+      renderChatThreads();
+    }
+
     function renderUsers() {
       const box = document.getElementById("usersContainer");
       if (!box) return;
@@ -1719,7 +1714,7 @@
     };
 
     function formatThreadLabel(tid) {
-      const u = adminState.usersByUid[tid];
+      const u = adminState.usersByUid[tid] || adminState.customerIdsByUid[tid];
       if (u) {
         const label = u.displayName || u.email || tid;
         return u.displayName && u.email ? `${u.displayName} (${u.email})` : `${label} [${tid.slice(0, 6)}]`;
@@ -1818,14 +1813,13 @@
       });
 
       onValue(ref(db, "users"), snap => {
-        const v = snap.val() || {};
-        adminState.usersByUid = v;
-        adminState.users = Object.entries(v)
-          .map(([uid, val]) => (val && typeof val === "object" ? { uid, ...val } : null))
-          .filter(Boolean)
-          .sort((a, b) => (b.lastSeenAt || b.createdAt || 0) - (a.lastSeenAt || a.createdAt || 0));
-        renderUsers();
-        renderChatThreads();
+        adminState.usersByUid = snap.val() || {};
+        rebuildMergedUsers();
+      });
+
+      onValue(ref(db, "customerIds"), snap => {
+        adminState.customerIdsByUid = snap.val() || {};
+        rebuildMergedUsers();
       });
 
       onValue(ref(db, "homeBanners"), snap => {
