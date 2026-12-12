@@ -361,6 +361,7 @@
         </button>
         <button id="tabChat" type="button" class="tab-btn" onclick="switchTab('chat')">
           Chat
+          <span id="badgeChat" class="tab-badge">0</span>
         </button>
       </div>
 
@@ -649,6 +650,7 @@
 
     const adminState = {
       user: null,
+      activeTab: "orders",
       orders: [],
       filteredOrders: [],
       orderFilter: "all",
@@ -1016,11 +1018,16 @@
     };
 
     window.switchTab = function(tab) {
+      adminState.activeTab = tab;
       ["orders", "wallet", "customers", "promo", "chat"].forEach(t => {
         document.getElementById("panel-" + t)?.classList.toggle("active", t === tab);
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById("tab" + cap)?.classList.toggle("active", t === tab);
       });
+      if (tab === "chat") {
+        markThreadSeen(adminState.selectedThread);
+        updateChatUnreadBadge();
+      }
     };
 
     window.loginAdmin = async function(ev) {
@@ -1185,16 +1192,17 @@
         }
 
         const paidViaWallet = isWalletOrder(orderObj);
-        const refundAmt = Math.max(0, Number(orderObj.finalPrice ?? orderObj.price ?? 0));
+        const orderAmt = Math.max(0, Number(orderObj.finalPrice ?? orderObj.price ?? 0));
+        const refundAmt = Math.max(0, Number(orderObj.walletRefundedAmount ?? orderAmt));
 
-        if (newStatus === "Rejected" && paidViaWallet && refundAmt > 0 && orderObj.userUid && !orderObj.walletRefunded) {
+        if (newStatus === "Rejected" && paidViaWallet && orderAmt > 0 && orderObj.userUid && !orderObj.walletRefunded) {
           const balSnap = await get(ref(db, `users/${orderObj.userUid}/walletBalance`));
           const curBal = Math.max(0, Number(balSnap.val() || 0));
-          await update(ref(db, `users/${orderObj.userUid}`), { walletBalance: curBal + refundAmt });
+          await update(ref(db, `users/${orderObj.userUid}`), { walletBalance: curBal + orderAmt });
           await set(ref(db, `walletTransactions/${orderObj.userUid}/REFUND-${orderId}`), {
             txId: "REFUND-" + orderId,
             type: "REFUND",
-            amount: refundAmt,
+            amount: orderAmt,
             orderId,
             status: "Approved",
             paymentMethod: "Wallet Refund",
@@ -1203,7 +1211,33 @@
             createdAt: Date.now()
           });
           patch.walletRefunded = true;
-          showToast(`${orderId} Rejected + Refunded ${fmtMmk(refundAmt)} (${myName}) ✓`);
+          patch.walletRefundedAmount = orderAmt;
+          showToast(`${orderId} Rejected + Refunded ${fmtMmk(orderAmt)} (${myName}) ✓`);
+        } else if (newStatus === "Done" && orderObj.userUid && orderObj.walletRefunded) {
+          const deductTarget = refundAmt > 0 ? refundAmt : orderAmt;
+          if (deductTarget > 0) {
+            const balSnap = await get(ref(db, `users/${orderObj.userUid}/walletBalance`));
+            const curBal = Math.max(0, Number(balSnap.val() || 0));
+            const actualDeduct = Math.min(curBal, deductTarget);
+            const nextBal = Math.max(0, curBal - actualDeduct);
+            await update(ref(db, `users/${orderObj.userUid}`), { walletBalance: nextBal });
+            await set(ref(db, `walletTransactions/${orderObj.userUid}/RECHARGE-${orderId}-${Date.now().toString().slice(-4)}`), {
+              txId: "RECHARGE-" + orderId,
+              type: "SPEND",
+              amount: actualDeduct,
+              orderId,
+              status: "Done",
+              paymentMethod: "SafeZone Wallet",
+              note: reason || `Order #${orderId} confirmed by ${myName} after refund`,
+              userUid: orderObj.userUid,
+              createdAt: Date.now()
+            });
+            patch.walletRefunded = false;
+            patch.walletRefundedAmount = 0;
+            showToast(`${orderId} Done + Deducted ${fmtMmk(actualDeduct)} (${myName}) ✓`);
+          } else {
+            showToast(`${orderId} -> ${newStatus} (${myName})`);
+          }
         } else {
           showToast(`${orderId} -> ${newStatus} (${myName})`);
         }
@@ -1687,7 +1721,9 @@
       if (!title && !description) return showToast("Enter notice title or detail");
 
       await runActionGuard("add_notice", ev?.currentTarget, async () => {
-        await push(ref(db, "inboxNotices"), { title: title || "Notice", description, createdAt: Date.now() });
+        const noticePayload = { title: title || "Notice", description, active: true, createdAt: Date.now() };
+        await push(ref(db, "inboxNotices"), noticePayload);
+        await set(ref(db, "announcements/latest"), noticePayload);
         document.getElementById("inTitle").value = "";
         document.getElementById("inDesc").value = "";
         showToast("Inbox notice sent ✓");
@@ -1732,6 +1768,33 @@
       });
     };
 
+    function markThreadSeen(tid) {
+      if (!tid) return;
+      const threadObj = adminState.allChats[tid] || {};
+      const msgs = Object.values(threadObj).filter(x => x && typeof x === "object");
+      const maxTs = msgs.reduce((m, x) => Math.max(m, Number(x.createdAt || 0)), 0);
+      localStorage.setItem(getAdminStorageKey(`chat_seen_${tid}`), String(Math.max(Date.now(), maxTs)));
+    }
+
+    function updateChatUnreadBadge() {
+      const el = document.getElementById("badgeChat");
+      if (!el) return;
+      let unread = 0;
+      Object.entries(adminState.allChats || {}).forEach(([tid, threadObj]) => {
+        if (!threadObj || typeof threadObj !== "object") return;
+        const msgs = Object.values(threadObj).filter(x => x && typeof x === "object");
+        if (!msgs.length) return;
+        const lastSeen = Number(localStorage.getItem(getAdminStorageKey(`chat_seen_${tid}`)) || 0);
+        msgs.forEach(m => {
+          const isAdmin = String(m.sender || "").toLowerCase() === "admin";
+          const ts = Number(m.createdAt || 0);
+          if (!isAdmin && ts > lastSeen) unread++;
+        });
+      });
+      el.textContent = String(unread);
+      el.classList.toggle("show", unread > 0);
+    }
+
     function formatThreadLabel(tid) {
       const u = adminState.usersByUid[tid] || adminState.customerIdsByUid[tid];
       if (u) {
@@ -1759,7 +1822,11 @@
     window.selectChatThread = function(tid) {
       adminState.selectedThread = tid;
       localStorage.setItem(getAdminStorageKey("chat_thread"), tid);
+      if (adminState.activeTab === "chat") {
+        markThreadSeen(tid);
+      }
       renderChatLog();
+      updateChatUnreadBadge();
     };
 
     function renderChatLog() {
@@ -1773,6 +1840,10 @@
         return `<div class="bubble ${isAdmin ? "admin" : "customer"}">${senderBadge}${esc(m.text || m.message || "")}</div>`;
       }).join("");
       log.scrollTop = log.scrollHeight;
+      if (adminState.activeTab === "chat") {
+        markThreadSeen(adminState.selectedThread);
+        updateChatUnreadBadge();
+      }
     }
 
     window.sendAdminReply = async function(ev) {
@@ -1790,6 +1861,8 @@
           text,
           createdAt: Date.now()
         });
+        markThreadSeen(adminState.selectedThread);
+        updateChatUnreadBadge();
       });
     };
 
@@ -1864,6 +1937,7 @@
       onValue(ref(db, "chats"), snap => {
         adminState.allChats = snap.val() || {};
         renderChatThreads();
+        updateChatUnreadBadge();
       });
     }
 
