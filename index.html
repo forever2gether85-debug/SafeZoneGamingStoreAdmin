@@ -506,6 +506,15 @@
       <!-- 4. PROMO & MAINTENANCE TAB -->
       <section id="panel-promo" class="panel">
         <div class="card">
+          <div class="sec-title">ပြေးစာတန်း / Ticker (`ticker`)</div>
+          <div class="field">
+            <label class="label">ပြေးစာတန်း စာသား</label>
+            <input id="tickerText" type="text" class="ctrl" placeholder="SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ SafeZone Card 1% / 2%..." />
+          </div>
+          <button type="button" class="btn btn-primary btn-block" onclick="saveTicker(event)">Save Ticker</button>
+        </div>
+
+        <div class="card">
           <div class="sec-title">Store Maintenance (`maintenance`)</div>
           <div class="field">
             <label class="label">Pause Message</label>
@@ -1609,6 +1618,16 @@
       }).join("");
     }
 
+    window.saveTicker = async function(ev) {
+      if (!isAllowedAdmin(adminState.user)) return;
+      const text = document.getElementById("tickerText")?.value.trim() || "";
+      await runActionGuard("save_ticker", ev?.currentTarget, async () => {
+        const myName = getAdminName(adminState.user);
+        await set(ref(db, "ticker"), { text, updatedByName: myName, updatedAt: Date.now() });
+        showToast(`Ticker saved (${myName}) ✓`);
+      });
+    };
+
     window.setMaintenance = async function(active, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
       await runActionGuard("maint", ev?.currentTarget, async () => {
@@ -1832,6 +1851,14 @@
         const v = snap.val() || {};
         adminState.inboxNotices = Object.entries(v).map(([id, item]) => (item ? { id, ...item } : null)).filter(Boolean);
         renderInboxNotices();
+      });
+
+      onValue(ref(db, "ticker"), snap => {
+        const v = snap.val();
+        const inp = document.getElementById("tickerText");
+        if (inp && document.activeElement !== inp) {
+          inp.value = typeof v === "string" ? v : (v?.text || "");
+        }
       });
 
       onValue(ref(db, "chats"), snap => {
