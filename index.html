@@ -323,8 +323,12 @@
         </div>
 
         <div class="card">
+          <div class="sec-title">
+            <span>Orders List</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportOrdersCsv()">Export CSV</button>
+          </div>
           <div class="field">
-            <input id="orderSearch" type="search" class="ctrl" placeholder="Search Order ID, Player ID, IGN, Slip Ref, Email..." oninput="renderOrders()" />
+            <input id="orderSearch" type="search" class="ctrl" placeholder="Search Order ID, Player ID, Server ID, IGN, Slip Ref..." oninput="renderOrders()" />
           </div>
           <div class="row-2" style="margin-bottom:8px;">
             <div>
@@ -539,9 +543,11 @@
     const adminState = {
       user: null,
       orders: [],
+      filteredOrders: [],
       orderFilter: "all",
       topups: [],
       users: [],
+      usersByUid: {},
       banners: [],
       inboxNotices: [],
       allChats: {},
@@ -639,6 +645,33 @@
       ];
       if (reasonLine) lines.push(`Note: ${reasonLine}`);
       window.copyVal(lines.join("\n"));
+    };
+
+    window.exportOrdersCsv = function() {
+      const rows = adminState.filteredOrders.length ? adminState.filteredOrders : adminState.orders;
+      if (!rows.length) return showToast("No orders to export");
+      const escCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const header = ["OrderID", "Game", "Server", "Package", "PlayerID", "ServerID", "IGN", "Price", "Cost", "Profit", "Payment", "Status", "Note"].map(escCsv).join(",");
+      const body = rows.map(o => {
+        const price = Number(o.finalPrice ?? o.price ?? 0);
+        const cost = Number(o.cost || 0);
+        const profit = price - cost;
+        const note = o.reason || o.rejectReason || o.doneReason || "";
+        return [
+          o.orderId, o.game || "", o.server || "", o.packageName || "",
+          o.playerId || "", o.serverId || "", o.ign || "",
+          price, cost, profit, o.paymentMethod || "", o.status || "Pending", note
+        ].map(escCsv).join(",");
+      });
+      const csv = [header, ...body].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `safezone-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${rows.length} orders ✓`);
     };
 
     window.toggleTheme = function() {
@@ -843,6 +876,8 @@
         return hay.includes(q);
       });
 
+      adminState.filteredOrders = list;
+
       if (!list.length) {
         box.innerHTML = `<div class="muted">No orders found.</div>`;
         return;
@@ -906,6 +941,7 @@
             <div class="item-actions">
               <button type="button" class="btn btn-success btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Done')">Done</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Rejected')">Reject</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Pending')">Pending</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyOrderSummary('${escAttr(o.orderId)}')">Copy Summary</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyVal('${escAttr(`${o.playerId || ""} ${o.serverId && o.serverId !== "-" ? o.serverId : ""}`.trim())}')">Copy ID</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="deleteOrderItem('${escAttr(o.orderId)}')">Delete</button>
@@ -1137,13 +1173,22 @@
       showToast(active ? "Popup shown" : "Popup hidden");
     };
 
+    function formatThreadLabel(tid) {
+      const u = adminState.usersByUid[tid];
+      if (u) {
+        const label = u.displayName || u.email || tid;
+        return u.displayName && u.email ? `${u.displayName} (${u.email})` : `${label} [${tid.slice(0, 6)}]`;
+      }
+      return tid;
+    }
+
     function renderChatThreads() {
       const sel = document.getElementById("chatThreadSelect");
       if (!sel) return;
       const keys = Object.keys(adminState.allChats || {});
       if (!keys.length) keys.push("guest_thread");
       if (!keys.includes(adminState.selectedThread)) adminState.selectedThread = keys[0];
-      sel.innerHTML = keys.map(k => `<option value="${escAttr(k)}" ${k === adminState.selectedThread ? "selected" : ""}>${esc(k)}</option>`).join("");
+      sel.innerHTML = keys.map(k => `<option value="${escAttr(k)}" ${k === adminState.selectedThread ? "selected" : ""}>${esc(formatThreadLabel(k))}</option>`).join("");
       renderChatLog();
     }
 
@@ -1212,11 +1257,13 @@
 
       onValue(ref(db, "users"), snap => {
         const v = snap.val() || {};
+        adminState.usersByUid = v;
         adminState.users = Object.entries(v)
           .map(([uid, val]) => (val && typeof val === "object" ? { uid, ...val } : null))
           .filter(Boolean)
           .sort((a, b) => (b.lastSeenAt || b.createdAt || 0) - (a.lastSeenAt || a.createdAt || 0));
         renderUsers();
+        renderChatThreads();
       });
 
       onValue(ref(db, "homeBanners"), snap => {
