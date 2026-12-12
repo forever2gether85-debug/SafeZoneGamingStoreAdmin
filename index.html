@@ -134,12 +134,14 @@
     }
     .muted { color: var(--text-muted); font-size: 11.5px; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 11px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 9px; }
+    .today-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 11px; }
     .stat-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px; }
+    .today-box { background: var(--bg-card-2); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 11px; padding: 7px 8px; }
     .stat-lbl { font-size: 9.5px; color: var(--text-muted); font-weight: 700; }
-    .stat-val { font-size: 12.5px; font-weight: 800; margin-top: 2px; color: var(--accent-sky); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-val { font-size: 12px; font-weight: 800; margin-top: 2px; color: var(--accent-sky); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
     .chip-btn {
       padding: 6px 4px; border-radius: 999px; border: 1px solid var(--border-subtle);
       background: var(--bg-card-2); color: var(--text-muted); font-size: 11px; font-weight: 700;
@@ -180,6 +182,15 @@
     .item-card {
       background: var(--bg-card-2); border: 1px solid var(--border-subtle);
       border-radius: 12px; padding: 10px; margin-bottom: 9px;
+    }
+    .item-card.dup-warn {
+      border-color: rgba(244, 63, 94, 0.65);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
+    }
+    .dup-alert {
+      margin-top: 6px; padding: 6px 8px; border-radius: 8px;
+      background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af; font-size: 11px; font-weight: 700;
     }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .item-meta { font-size: 11.5px; margin-top: 5px; line-height: 1.45; }
@@ -287,18 +298,51 @@
             <div id="statDoneCount" class="stat-val" style="color:#4ade80;">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-lbl">Done Sales</div>
+            <div class="stat-lbl">All Sales</div>
             <div id="statDoneSales" class="stat-val" style="color:#38bdf8;">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-lbl">Net Profit</div>
+            <div class="stat-lbl">All Profit</div>
             <div id="statNetProfit" class="stat-val" style="color:#fbbf24;">0</div>
+          </div>
+        </div>
+
+        <div class="today-grid">
+          <div class="today-box">
+            <div class="stat-lbl">Today Done</div>
+            <div id="todayDoneCount" class="stat-val" style="color:#4ade80;">0</div>
+          </div>
+          <div class="today-box">
+            <div class="stat-lbl">Today Sales</div>
+            <div id="todaySales" class="stat-val" style="color:#38bdf8;">0 ကျပ်</div>
+          </div>
+          <div class="today-box">
+            <div class="stat-lbl">Today Profit</div>
+            <div id="todayProfit" class="stat-val" style="color:#fbbf24;">0 ကျပ်</div>
           </div>
         </div>
 
         <div class="card">
           <div class="field">
-            <input id="orderSearch" type="search" class="ctrl" placeholder="Search Order ID, Player ID, IGN, Email..." oninput="renderOrders()" />
+            <input id="orderSearch" type="search" class="ctrl" placeholder="Search Order ID, Player ID, IGN, Slip Ref, Email..." oninput="renderOrders()" />
+          </div>
+          <div class="row-2" style="margin-bottom:8px;">
+            <div>
+              <label class="label">Game Filter</label>
+              <select id="gameFilter" class="ctrl" onchange="renderOrders()">
+                <option value="all">All Games</option>
+                <option value="mlbb">MLBB</option>
+                <option value="pubg">PUBG</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Payment Filter</label>
+              <select id="payFilter" class="ctrl" onchange="renderOrders()">
+                <option value="all">All Payments</option>
+                <option value="wallet">Wallet</option>
+                <option value="slip">Slip / Bank / Pay</option>
+              </select>
+            </div>
           </div>
           <div class="filter-row">
             <button id="fOrdAll" type="button" class="chip-btn active" onclick="setOrderFilter('all')">All</button>
@@ -516,6 +560,34 @@
       return /^https?:\/\//i.test(s) || s.startsWith("./") || s.startsWith("/") || s.startsWith("data:image/");
     }
 
+    function isSameLocalDay(ts) {
+      const t = Number(ts || 0);
+      if (!t) return false;
+      const d = new Date(t);
+      const now = new Date();
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    }
+
+    function isWalletOrder(o) {
+      return Boolean(o?.paidViaWallet) || String(o?.paymentMethod || "").toLowerCase().includes("wallet");
+    }
+
+    function getDuplicateMatches(order) {
+      const refKey = String(order.slipRef || "").trim().toLowerCase();
+      const urlKey = String(order.slipUrl || "").trim();
+      const matches = [];
+
+      adminState.orders.forEach(other => {
+        if (String(other.orderId) === String(order.orderId)) return;
+        const otherRef = String(other.slipRef || "").trim().toLowerCase();
+        const otherUrl = String(other.slipUrl || "").trim();
+        if ((refKey && otherRef && refKey === otherRef) || (urlKey && otherUrl && urlKey === otherUrl)) {
+          matches.push(other.orderId);
+        }
+      });
+      return matches;
+    }
+
     window.showToast = function(msg) {
       const el = document.getElementById("toast");
       if (!el) return;
@@ -617,8 +689,7 @@
         if (newStatus === "Done") patch.doneReason = reason;
       }
 
-      // Auto-refund to customer wallet if paid via wallet & rejected
-      const paidViaWallet = Boolean(orderObj.paidViaWallet) || String(orderObj.paymentMethod || "").toLowerCase().includes("wallet");
+      const paidViaWallet = isWalletOrder(orderObj);
       const refundAmt = Math.max(0, Number(orderObj.finalPrice ?? orderObj.price ?? 0));
 
       if (newStatus === "Rejected" && paidViaWallet && refundAmt > 0 && orderObj.userUid && !orderObj.walletRefunded) {
@@ -653,21 +724,36 @@
 
     function renderStats() {
       let pendingCnt = 0, doneCnt = 0, doneSales = 0, doneCost = 0;
+      let todayDoneCnt = 0, todaySales = 0, todayCost = 0;
+
       adminState.orders.forEach(o => {
         const b = getOrderBucket(o.status);
+        const sales = Number(o.finalPrice ?? o.price ?? 0);
+        const cost = Number(o.cost || 0);
+        const ts = Number(o.updatedAt || o.createdAt || 0);
+
         if (b === "pending") pendingCnt++;
         if (b === "done") {
           doneCnt++;
-          doneSales += Number(o.finalPrice ?? o.price ?? 0);
-          doneCost += Number(o.cost || 0);
+          doneSales += sales;
+          doneCost += cost;
+
+          if (isSameLocalDay(ts)) {
+            todayDoneCnt++;
+            todaySales += sales;
+            todayCost += cost;
+          }
         }
       });
-      const netProfit = doneSales - doneCost;
 
       document.getElementById("statPendingCount").textContent = String(pendingCnt);
       document.getElementById("statDoneCount").textContent = String(doneCnt);
       document.getElementById("statDoneSales").textContent = fmtMmk(doneSales);
-      document.getElementById("statNetProfit").textContent = fmtMmk(netProfit);
+      document.getElementById("statNetProfit").textContent = fmtMmk(doneSales - doneCost);
+
+      document.getElementById("todayDoneCount").textContent = String(todayDoneCnt);
+      document.getElementById("todaySales").textContent = fmtMmk(todaySales);
+      document.getElementById("todayProfit").textContent = fmtMmk(todaySales - todayCost);
 
       const bOrd = document.getElementById("badgeOrders");
       if (bOrd) { bOrd.textContent = String(pendingCnt); bOrd.classList.toggle("show", pendingCnt > 0); }
@@ -681,12 +767,23 @@
       const box = document.getElementById("ordersContainer");
       if (!box) return;
       const q = String(document.getElementById("orderSearch")?.value || "").trim().toLowerCase();
+      const gameF = String(document.getElementById("gameFilter")?.value || "all").toLowerCase();
+      const payF = String(document.getElementById("payFilter")?.value || "all").toLowerCase();
 
       const list = adminState.orders.filter(o => {
         const b = getOrderBucket(o.status);
         if (adminState.orderFilter !== "all" && b !== adminState.orderFilter) return false;
+
+        const gTxt = String(o.game || "").toLowerCase();
+        if (gameF === "mlbb" && !gTxt.includes("mlbb") && !gTxt.includes("mobile legends")) return false;
+        if (gameF === "pubg" && !gTxt.includes("pubg")) return false;
+
+        const wOrder = isWalletOrder(o);
+        if (payF === "wallet" && !wOrder) return false;
+        if (payF === "slip" && wOrder) return false;
+
         if (!q) return true;
-        const hay = [o.orderId, o.playerId, o.serverId, o.ign, o.packageName, o.userEmail, o.customerName].join(" ").toLowerCase();
+        const hay = [o.orderId, o.playerId, o.serverId, o.ign, o.packageName, o.userEmail, o.customerName, o.slipRef, o.paymentMethod].join(" ").toLowerCase();
         return hay.includes(q);
       });
 
@@ -706,9 +803,13 @@
         const costVal = Number(o.cost || 0);
         const reasonVal = o.reason || o.rejectReason || o.doneReason || "";
         const slipHtml = isSafeMediaUrl(o.slipUrl) ? `<img class="slip-thumb" src="${escAttr(o.slipUrl)}" alt="Slip" />` : "";
+        const dups = getDuplicateMatches(o);
+        const dupHtml = dups.length
+          ? `<div class="dup-alert">⚠ DUPLICATE SLIP: Matches ${dups.map(id => `#${esc(id)}`).join(", ")}</div>`
+          : "";
 
         return `
-          <div class="item-card">
+          <div class="item-card ${dups.length ? "dup-warn" : ""}">
             <div class="item-top">
               <div>
                 <strong>#${esc(o.orderId)}</strong> • <span class="muted">${esc(o.game || "")} ${o.server ? `(${esc(o.server)})` : ""}</span>
@@ -716,6 +817,7 @@
               </div>
               <span class="pill ${pillCls}">${esc(o.status || "Pending")}</span>
             </div>
+            ${dupHtml}
             <div class="item-meta">
               <div><strong>Package:</strong> ${esc(o.packageName || "-")}</div>
               <div>
