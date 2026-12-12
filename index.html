@@ -185,8 +185,17 @@
       background: var(--bg-card-2); border: 1px solid var(--border-subtle);
       border-radius: 12px; padding: 10px; margin-bottom: 9px;
     }
+    .item-card.st-done {
+      border-left: 4px solid var(--accent-secondary);
+    }
+    .item-card.st-pending {
+      border-left: 4px solid var(--accent-warm);
+    }
+    .item-card.st-reject {
+      border-left: 4px solid var(--accent-danger);
+    }
     .item-card.dup-warn {
-      border-color: rgba(244, 63, 94, 0.65);
+      border-color: rgba(244, 63, 94, 0.75);
       box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
     }
     .item-card.claimed-mine {
@@ -223,12 +232,14 @@
     .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
     .pill {
-      padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; display: inline-block;
+      padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; display: inline-block; white-space: nowrap; flex-shrink: 0;
     }
-    .p-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-    .p-done { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-    .p-reject { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
-    .p-ban { background: rgba(244, 63, 94, 0.25); color: #fb7185; }
+    .p-pending { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .p-done { background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .p-reject { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .p-ban { background: rgba(244, 63, 94, 0.25); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.5); }
+
+    .amt-nowrap { white-space: nowrap; }
 
     .slip-thumb {
       width: 100%; max-height: 220px; object-fit: contain; border-radius: 10px;
@@ -358,7 +369,7 @@
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-lbl">Pending</div>
-            <div id="statPendingCount" class="stat-val">0</div>
+            <div id="statPendingCount" class="stat-val" style="color:#fbbf24;">0</div>
           </div>
           <div class="stat-box">
             <div class="stat-lbl">Done</div>
@@ -436,7 +447,16 @@
       <!-- 2. WALLET & ADJUST TAB -->
       <section id="panel-wallet" class="panel">
         <div class="card">
-          <div class="sec-title">Wallet Top-Up Requests</div>
+          <div class="sec-title">
+            <span>Wallet Top-Up Requests</span>
+            <button id="toggleTopupHistoryBtn" type="button" class="btn btn-secondary btn-sm" onclick="toggleTopupHistory()">Show All History</button>
+          </div>
+          <div class="filter-row" style="grid-template-columns: repeat(4, 1fr);">
+            <button id="fWltAll" type="button" class="chip-btn active" onclick="setTopupFilter('all')">All</button>
+            <button id="fWltPending" type="button" class="chip-btn" onclick="setTopupFilter('pending')">Pending</button>
+            <button id="fWltApproved" type="button" class="chip-btn" onclick="setTopupFilter('approved')">Approved</button>
+            <button id="fWltRejected" type="button" class="chip-btn" onclick="setTopupFilter('rejected')">Rejected</button>
+          </div>
           <div id="topupsContainer"></div>
         </div>
 
@@ -621,6 +641,8 @@
       filteredOrders: [],
       orderFilter: "all",
       topups: [],
+      topupFilter: "all",
+      showAllTopupHistory: false,
       users: [],
       usersByUid: {},
       banners: [],
@@ -710,6 +732,13 @@
       return "pending";
     }
 
+    function getTopupBucket(statusRaw) {
+      const low = String(statusRaw || "Pending").trim().toLowerCase();
+      if (low.includes("approv") || low.includes("done")) return "approved";
+      if (low.includes("reject")) return "rejected";
+      return "pending";
+    }
+
     function getDuplicateOrderMatches(order) {
       const refKey = String(order.slipRef || "").trim().toLowerCase();
       const urlKey = String(order.slipUrl || "").trim();
@@ -786,7 +815,7 @@
         <div class="muted">${esc(email)}</div>
         ${targetUid ? `<div class="muted" style="font-size:10.5px;">UID: ${esc(targetUid)}</div>` : ""}
         ${targetPid ? `<div class="muted" style="font-size:10.5px;">Player ID: ${esc(playerId)}</div>` : ""}
-        ${targetUid ? `<div style="margin-top:4px;font-size:11.5px;"><strong>Wallet:</strong> <span style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span></div>` : ""}
+        ${targetUid ? `<div style="margin-top:4px;font-size:11.5px;"><strong>Wallet:</strong> <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span></div>` : ""}
       `;
 
       let doneCount = 0;
@@ -810,10 +839,11 @@
         listEl.innerHTML = matches.map(o => {
           const b = getOrderBucket(o.status);
           const pillCls = b === "done" ? "p-done" : b === "reject" ? "p-reject" : "p-pending";
+          const stBorderCls = b === "done" ? "st-done" : b === "reject" ? "st-reject" : "st-pending";
           const amt = Number(o.finalPrice ?? o.price ?? 0);
           const byWho = o.updatedByName || (o.updatedBy ? getAdminName(o.updatedBy) : "");
           return `
-            <div class="item-card">
+            <div class="item-card ${stBorderCls}">
               <div class="item-top">
                 <div>
                   <strong>#${esc(o.orderId)}</strong> • <span class="muted">${esc(o.game || "")}</span>
@@ -822,7 +852,7 @@
                 <span class="pill ${pillCls}">${esc(o.status || "Pending")}</span>
               </div>
               <div class="item-meta">
-                <strong>Price:</strong> <span style="color:#4ade80;font-weight:800;">${esc(fmtMmk(amt))}</span>
+                <strong>Price:</strong> <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">${esc(fmtMmk(amt))}</span>
                 • <strong>ID:</strong> ${esc(o.playerId || "-")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}
                 ${byWho ? `<div class="audit-line">By <strong>${esc(byWho)}</strong></div>` : ""}
               </div>
@@ -936,6 +966,22 @@
         document.getElementById("fOrd" + cap)?.classList.toggle("active", k === f);
       });
       renderOrders();
+    };
+
+    window.setTopupFilter = function(f) {
+      adminState.topupFilter = f;
+      ["all", "pending", "approved", "rejected"].forEach(k => {
+        const cap = k.charAt(0).toUpperCase() + k.slice(1);
+        document.getElementById("fWlt" + cap)?.classList.toggle("active", k === f);
+      });
+      renderTopups();
+    };
+
+    window.toggleTopupHistory = function() {
+      adminState.showAllTopupHistory = !adminState.showAllTopupHistory;
+      const btn = document.getElementById("toggleTopupHistoryBtn");
+      if (btn) btn.textContent = adminState.showAllTopupHistory ? "Compact View" : "Show All History";
+      renderTopups();
     };
 
     window.toggleClaimOrder = async function(orderId, ev) {
@@ -1111,7 +1157,7 @@
       const bOrd = document.getElementById("badgeOrders");
       if (bOrd) { bOrd.textContent = String(pendingCnt); bOrd.classList.toggle("show", pendingCnt > 0); }
 
-      const pendTopups = adminState.topups.filter(t => String(t.status || "Pending").toLowerCase() === "pending").length;
+      const pendTopups = adminState.topups.filter(t => getTopupBucket(t.status) === "pending").length;
       const bWlt = document.getElementById("badgeWallet");
       if (bWlt) { bWlt.textContent = String(pendTopups); bWlt.classList.toggle("show", pendTopups > 0); }
     }
@@ -1167,6 +1213,7 @@
       box.innerHTML = list.map(o => {
         const b = getOrderBucket(o.status);
         const pillCls = b === "done" ? "p-done" : b === "reject" ? "p-reject" : "p-pending";
+        const stBorderCls = b === "done" ? "st-done" : b === "reject" ? "st-reject" : "st-pending";
         const amt = Number(o.finalPrice ?? o.price ?? 0);
         const costVal = Number(o.cost || 0);
         const reasonVal = o.reason || o.rejectReason || o.doneReason || o.note || "";
@@ -1197,7 +1244,7 @@
           ? `<div class="audit-line">Last updated by <strong>${esc(lastAdmin)}</strong> ${o.updatedAt ? `at ${esc(fmtShortTime(o.updatedAt))}` : ""}</div>`
           : "";
 
-        const cardExtraCls = dups.length ? "dup-warn" : isMine ? "claimed-mine" : isOther ? "claimed-other" : "";
+        const cardExtraCls = [stBorderCls, dups.length ? "dup-warn" : isMine ? "claimed-mine" : isOther ? "claimed-other" : ""].filter(Boolean).join(" ");
 
         return `
           <div class="item-card ${cardExtraCls}">
@@ -1214,8 +1261,8 @@
             <div class="item-meta">
               <div><strong>Package:</strong> ${esc(o.packageName || "-")}</div>
               <div>
-                <strong>Price:</strong> <span style="color:#4ade80;font-weight:800;">${esc(fmtMmk(amt))}</span>
-                • <strong>Cost:</strong> <span style="color:#fbbf24;font-weight:800;">${esc(fmtMmk(costVal))}</span>
+                <strong>Price:</strong> <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">${esc(fmtMmk(amt))}</span>
+                • <strong>Cost:</strong> <span class="amt-nowrap" style="color:#fbbf24;font-weight:800;">${esc(fmtMmk(costVal))}</span>
                 (${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}${o.walletRefunded ? " • Refunded ✓" : ""})
               </div>
               <div>
@@ -1263,10 +1310,36 @@
         return;
       }
 
-      box.innerHTML = adminState.topups.slice(0, 25).map(tx => {
-        const stLow = String(tx.status || "Pending").toLowerCase();
-        const isPend = stLow === "pending";
-        const pillCls = stLow.includes("approv") || stLow.includes("done") ? "p-done" : stLow.includes("reject") ? "p-reject" : "p-pending";
+      const sorted = [...adminState.topups].sort((a, b) => {
+        const aPend = getTopupBucket(a.status) === "pending" ? 0 : 1;
+        const bPend = getTopupBucket(b.status) === "pending" ? 0 : 1;
+        if (aPend !== bPend) return aPend - bPend;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      const filtered = sorted.filter(tx => {
+        const b = getTopupBucket(tx.status);
+        if (adminState.topupFilter !== "all" && b !== adminState.topupFilter) return false;
+        return true;
+      });
+
+      let visibleList = filtered;
+      if (adminState.topupFilter === "all" && !adminState.showAllTopupHistory) {
+        const pendList = filtered.filter(tx => getTopupBucket(tx.status) === "pending");
+        const doneList = filtered.filter(tx => getTopupBucket(tx.status) !== "pending").slice(0, 5);
+        visibleList = [...pendList, ...doneList];
+      }
+
+      if (!visibleList.length) {
+        box.innerHTML = `<div class="muted">No matching wallet top-up requests.</div>`;
+        return;
+      }
+
+      box.innerHTML = visibleList.map(tx => {
+        const b = getTopupBucket(tx.status);
+        const isPend = b === "pending";
+        const pillCls = b === "approved" ? "p-done" : b === "rejected" ? "p-reject" : "p-pending";
+        const stBorderCls = b === "approved" ? "st-done" : b === "rejected" ? "st-reject" : "st-pending";
         const slipHtml = (isPend && isSafeMediaUrl(tx.slipUrl)) ? `<img class="slip-thumb" src="${escAttr(tx.slipUrl)}" alt="Topup Slip" />` : "";
         const dups = isPend ? getDuplicateTopupMatches(tx) : [];
         const dupHtml = dups.length
@@ -1286,11 +1359,15 @@
              </div>`
           : "";
 
+        const cardExtraCls = [stBorderCls, dups.length ? "dup-warn" : ""].filter(Boolean).join(" ");
+
         return `
-          <div class="item-card ${dups.length ? "dup-warn" : ""}">
+          <div class="item-card ${cardExtraCls}">
             <div class="item-top">
-              <div>
-                <strong>#${esc(tx.txId)}</strong> • <span style="color:#4ade80;font-weight:800;">+${esc(fmtMmk(tx.amount))}</span>
+              <div style="min-width:0;">
+                <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  <strong>#${esc(tx.txId)}</strong> • <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">+${esc(fmtMmk(tx.amount))}</span>
+                </div>
                 <div class="muted">${esc(tx.customerName || "")} (${esc(tx.userEmail || tx.userUid)})</div>
               </div>
               <span class="pill ${pillCls}">${esc(tx.status || "Pending")}</span>
@@ -1404,7 +1481,7 @@
               <span class="pill ${u.banned ? "p-ban" : "p-done"}">${u.banned ? "BANNED" : "ACTIVE"}</span>
             </div>
             <div class="item-meta">
-              <strong>Wallet:</strong> <span style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span>
+              <strong>Wallet:</strong> <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span>
             </div>
             <div class="item-actions">
               <button type="button" class="btn btn-primary btn-sm" onclick="openCustomerHistory('${escAttr(u.uid)}', '')">History</button>
