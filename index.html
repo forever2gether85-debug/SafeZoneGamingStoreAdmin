@@ -82,8 +82,8 @@
     }
     .brand-title { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
     .brand-sub {
-      font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 5px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px;
+      font-size: 10.5px; color: var(--text-muted); display: flex; align-items: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;
     }
 
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-warm); display: inline-block; }
@@ -141,11 +141,11 @@
     .stat-lbl { font-size: 9.5px; color: var(--text-muted); font-weight: 700; }
     .stat-val { font-size: 12px; font-weight: 800; margin-top: 2px; color: var(--accent-sky); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .filter-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
     .chip-btn {
-      padding: 6px 4px; border-radius: 999px; border: 1px solid var(--border-subtle);
-      background: var(--bg-card-2); color: var(--text-muted); font-size: 11px; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      padding: 6px 3px; border-radius: 999px; border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2); color: var(--text-muted); font-size: 10.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
     }
     .chip-btn.active { background: var(--accent-primary); color: #fff; border-color: transparent; }
 
@@ -175,6 +175,7 @@
     .btn-primary { background: linear-gradient(135deg, var(--accent-primary-2), var(--accent-primary)); color: #fff; }
     .btn-success { background: linear-gradient(135deg, #15803d, var(--accent-secondary)); color: #fff; }
     .btn-danger { background: linear-gradient(135deg, #be123c, var(--accent-danger)); color: #fff; }
+    .btn-warn { background: linear-gradient(135deg, #b45309, var(--accent-warm)); color: #fff; }
     .btn-secondary { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border-subtle); }
     .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
     .btn-block { width: 100%; }
@@ -187,10 +188,29 @@
       border-color: rgba(244, 63, 94, 0.65);
       box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
     }
+    .item-card.claimed-mine {
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+    .item-card.claimed-other {
+      border-color: rgba(245, 158, 11, 0.65);
+    }
     .dup-alert {
       margin-top: 6px; padding: 6px 8px; border-radius: 8px;
       background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45);
       color: #fda4af; font-size: 11px; font-weight: 700;
+    }
+    .claim-banner {
+      margin-top: 6px; padding: 5px 8px; border-radius: 8px;
+      font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .claim-mine {
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc;
+    }
+    .claim-other {
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d;
+    }
+    .audit-line {
+      margin-top: 6px; font-size: 10.5px; color: var(--text-muted);
     }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .item-meta { font-size: 11.5px; margin-top: 5px; line-height: 1.45; }
@@ -217,6 +237,7 @@
     .bubble { max-width: 82%; padding: 8px 10px; border-radius: 11px; font-size: 12px; word-break: break-word; }
     .bubble.customer { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-subtle); }
     .bubble.admin { align-self: flex-end; background: var(--accent-primary); color: #fff; }
+    .bubble-meta { font-size: 9.5px; opacity: 0.8; margin-bottom: 2px; font-weight: 700; }
 
     .toast {
       position: fixed; top: 56px; left: 50%; transform: translateX(-50%);
@@ -351,6 +372,7 @@
           <div class="filter-row">
             <button id="fOrdAll" type="button" class="chip-btn active" onclick="setOrderFilter('all')">All</button>
             <button id="fOrdPending" type="button" class="chip-btn" onclick="setOrderFilter('pending')">Pending</button>
+            <button id="fOrdMine" type="button" class="chip-btn" onclick="setOrderFilter('mine')">My Claimed</button>
             <button id="fOrdDone" type="button" class="chip-btn" onclick="setOrderFilter('done')">Done</button>
             <button id="fOrdReject" type="button" class="chip-btn" onclick="setOrderFilter('reject')">Reject</button>
           </div>
@@ -508,10 +530,10 @@
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, onValue, set, update, remove, push, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const ALLOWED_ADMIN_EMAILS = [
-      "thettunzawthargyi@gmail.com",
-      "forever2gether85@gmail.com"
-    ];
+    const ADMIN_PROFILES = {
+      "thettunzawthargyi@gmail.com": "KO KO",
+      "forever2gether85@gmail.com": "MAY"
+    };
 
     const QUICK_REJECT_REASONS = [
       "ID / Server ID မှားယွင်းနေပါသည်",
@@ -554,9 +576,24 @@
       selectedThread: "guest_thread"
     };
 
+    function getAdminName(emailOrUser) {
+      const em = String(typeof emailOrUser === "string" ? emailOrUser : emailOrUser?.email || "").trim().toLowerCase();
+      return ADMIN_PROFILES[em] || em || "ADMIN";
+    }
+
     function isAllowedAdmin(u) {
       const em = String(u?.email || "").trim().toLowerCase();
-      return Boolean(u && em && ALLOWED_ADMIN_EMAILS.includes(em));
+      return Boolean(u && em && Object.prototype.hasOwnProperty.call(ADMIN_PROFILES, em));
+    }
+
+    function getAdminStorageKey(suffix) {
+      const em = String(adminState.user?.email || "guest").trim().toLowerCase();
+      return `sz_admin_${em}_${suffix}`;
+    }
+
+    function applySavedThemeForCurrentAdmin() {
+      const saved = localStorage.getItem(getAdminStorageKey("theme")) || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
     }
 
     function esc(s) {
@@ -567,6 +604,12 @@
     }
     function fmtMmk(n) {
       return `${Number(n || 0).toLocaleString()} ကျပ်`;
+    }
+    function fmtShortTime(ts) {
+      const n = Number(ts || 0);
+      if (!n) return "";
+      const d = new Date(n);
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
     function isSafeMediaUrl(url) {
       const s = String(url || "").trim();
@@ -651,16 +694,17 @@
       const rows = adminState.filteredOrders.length ? adminState.filteredOrders : adminState.orders;
       if (!rows.length) return showToast("No orders to export");
       const escCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const header = ["OrderID", "Game", "Server", "Package", "PlayerID", "ServerID", "IGN", "Price", "Cost", "Profit", "Payment", "Status", "Note"].map(escCsv).join(",");
+      const header = ["OrderID", "Game", "Server", "Package", "PlayerID", "ServerID", "IGN", "Price", "Cost", "Profit", "Payment", "Status", "HandledBy", "Note"].map(escCsv).join(",");
       const body = rows.map(o => {
         const price = Number(o.finalPrice ?? o.price ?? 0);
         const cost = Number(o.cost || 0);
         const profit = price - cost;
         const note = o.reason || o.rejectReason || o.doneReason || "";
+        const byWho = o.updatedByName || getAdminName(o.updatedBy || "");
         return [
           o.orderId, o.game || "", o.server || "", o.packageName || "",
           o.playerId || "", o.serverId || "", o.ign || "",
-          price, cost, profit, o.paymentMethod || "", o.status || "Pending", note
+          price, cost, profit, o.paymentMethod || "", o.status || "Pending", byWho, note
         ].map(escCsv).join(",");
       });
       const csv = [header, ...body].join("\n");
@@ -678,9 +722,8 @@
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("sz_admin_theme", next);
+      localStorage.setItem(getAdminStorageKey("theme"), next);
     };
-    document.documentElement.setAttribute("data-theme", localStorage.getItem("sz_admin_theme") || "dark");
 
     window.switchTab = function(tab) {
       ["orders", "wallet", "customers", "promo", "chat"].forEach(t => {
@@ -718,11 +761,36 @@
 
     window.setOrderFilter = function(f) {
       adminState.orderFilter = f;
-      ["all", "pending", "done", "reject"].forEach(k => {
+      ["all", "pending", "mine", "done", "reject"].forEach(k => {
         const cap = k.charAt(0).toUpperCase() + k.slice(1);
         document.getElementById("fOrd" + cap)?.classList.toggle("active", k === f);
       });
       renderOrders();
+    };
+
+    window.toggleClaimOrder = async function(orderId) {
+      if (!isAllowedAdmin(adminState.user)) return;
+      const o = adminState.orders.find(x => String(x.orderId) === String(orderId));
+      if (!o) return;
+      const myEmail = String(adminState.user.email || "").trim().toLowerCase();
+      const myName = getAdminName(myEmail);
+      const curClaimEmail = String(o.claimedByEmail || "").trim().toLowerCase();
+
+      if (curClaimEmail && curClaimEmail === myEmail) {
+        await update(ref(db, `orders/${orderId}`), {
+          claimedByEmail: "",
+          claimedByName: "",
+          claimedAt: 0
+        });
+        showToast(`Unclaimed #${orderId}`);
+      } else {
+        await update(ref(db, `orders/${orderId}`), {
+          claimedByEmail: myEmail,
+          claimedByName: myName,
+          claimedAt: Date.now()
+        });
+        showToast(`Claimed #${orderId} (${myName}) ✓`);
+      }
     };
 
     window.fillRejectReason = function(orderId, reasonText) {
@@ -752,8 +820,14 @@
     window.saveOrderCost = async function(orderId) {
       if (!isAllowedAdmin(adminState.user)) return;
       const costVal = Math.max(0, Math.round(Number(document.getElementById("cost_" + orderId)?.value || 0)));
-      await update(ref(db, `orders/${orderId}`), { cost: costVal, updatedAt: Date.now() });
-      showToast(`Cost saved: ${fmtMmk(costVal)}`);
+      const myName = getAdminName(adminState.user);
+      await update(ref(db, `orders/${orderId}`), {
+        cost: costVal,
+        updatedAt: Date.now(),
+        updatedBy: adminState.user.email,
+        updatedByName: myName
+      });
+      showToast(`Cost saved by ${myName}: ${fmtMmk(costVal)}`);
     };
 
     window.updateOrderStatus = async function(orderId, newStatus) {
@@ -761,6 +835,7 @@
       const orderObj = adminState.orders.find(x => String(x.orderId) === String(orderId));
       if (!orderObj) return;
 
+      const myName = getAdminName(adminState.user);
       const noteEl = document.getElementById("note_" + orderId);
       const costEl = document.getElementById("cost_" + orderId);
       const reason = String(noteEl?.value || "").trim();
@@ -770,8 +845,14 @@
         status: newStatus,
         cost: costNum,
         updatedAt: Date.now(),
-        updatedBy: adminState.user.email
+        updatedBy: adminState.user.email,
+        updatedByName: myName
       };
+      if (newStatus === "Done" || newStatus === "Rejected") {
+        patch.claimedByEmail = "";
+        patch.claimedByName = "";
+        patch.claimedAt = 0;
+      }
       if (reason) {
         patch.reason = reason;
         if (newStatus === "Rejected") patch.rejectReason = reason;
@@ -792,14 +873,14 @@
           orderId,
           status: "Approved",
           paymentMethod: "Wallet Refund",
-          note: reason || "Order rejected - refunded to wallet",
+          note: reason || `Order rejected by ${myName} - refunded to wallet`,
           userUid: orderObj.userUid,
           createdAt: Date.now()
         });
         patch.walletRefunded = true;
-        showToast(`${orderId} Rejected + Refunded ${fmtMmk(refundAmt)} ✓`);
+        showToast(`${orderId} Rejected + Refunded ${fmtMmk(refundAmt)} (${myName}) ✓`);
       } else {
-        showToast(`${orderId} -> ${newStatus}`);
+        showToast(`${orderId} -> ${newStatus} (${myName})`);
       }
 
       await update(ref(db, `orders/${orderId}`), patch);
@@ -858,10 +939,17 @@
       const q = String(document.getElementById("orderSearch")?.value || "").trim().toLowerCase();
       const gameF = String(document.getElementById("gameFilter")?.value || "all").toLowerCase();
       const payF = String(document.getElementById("payFilter")?.value || "all").toLowerCase();
+      const myEmail = String(adminState.user?.email || "").trim().toLowerCase();
 
       const list = adminState.orders.filter(o => {
         const b = getOrderBucket(o.status);
-        if (adminState.orderFilter !== "all" && b !== adminState.orderFilter) return false;
+        const claimedEm = String(o.claimedByEmail || "").trim().toLowerCase();
+
+        if (adminState.orderFilter === "mine") {
+          if (!claimedEm || claimedEm !== myEmail) return false;
+        } else if (adminState.orderFilter !== "all" && b !== adminState.orderFilter) {
+          return false;
+        }
 
         const gTxt = String(o.game || "").toLowerCase();
         if (gameF === "mlbb" && !gTxt.includes("mlbb") && !gTxt.includes("mobile legends")) return false;
@@ -899,8 +987,26 @@
           ? `<div class="dup-alert">⚠ DUPLICATE SLIP: Matches ${dups.map(id => `#${esc(id)}`).join(", ")}</div>`
           : "";
 
+        const claimedEm = String(o.claimedByEmail || "").trim().toLowerCase();
+        const claimedName = o.claimedByName || (claimedEm ? getAdminName(claimedEm) : "");
+        const isMine = Boolean(claimedEm && claimedEm === myEmail);
+        const isOther = Boolean(claimedEm && claimedEm !== myEmail);
+        const claimBannerHtml = claimedName
+          ? `<div class="claim-banner ${isMine ? "claim-mine" : "claim-other"}">
+               <span>${isMine ? `● Claimed by ${esc(claimedName)} (You)` : `⚠ Processing by ${esc(claimedName)}`}</span>
+               <span>${esc(fmtShortTime(o.claimedAt))}</span>
+             </div>`
+          : "";
+
+        const lastAdmin = o.updatedByName || (o.updatedBy ? getAdminName(o.updatedBy) : "");
+        const auditHtml = lastAdmin
+          ? `<div class="audit-line">Last updated by <strong>${esc(lastAdmin)}</strong> ${o.updatedAt ? `at ${esc(fmtShortTime(o.updatedAt))}` : ""}</div>`
+          : "";
+
+        const cardExtraCls = dups.length ? "dup-warn" : isMine ? "claimed-mine" : isOther ? "claimed-other" : "";
+
         return `
-          <div class="item-card ${dups.length ? "dup-warn" : ""}">
+          <div class="item-card ${cardExtraCls}">
             <div class="item-top">
               <div>
                 <strong>#${esc(o.orderId)}</strong> • <span class="muted">${esc(o.game || "")} ${o.server ? `(${esc(o.server)})` : ""}</span>
@@ -908,6 +1014,7 @@
               </div>
               <span class="pill ${pillCls}">${esc(o.status || "Pending")}</span>
             </div>
+            ${claimBannerHtml}
             ${dupHtml}
             <div class="item-meta">
               <div><strong>Package:</strong> ${esc(o.packageName || "-")}</div>
@@ -939,6 +1046,7 @@
             </div>
             <div class="quick-reason-row">${reasonChipsHtml(o.orderId)}</div>
             <div class="item-actions">
+              <button type="button" class="btn ${isMine ? "btn-warn" : "btn-primary"} btn-sm" onclick="toggleClaimOrder('${escAttr(o.orderId)}')">${isMine ? "Unclaim" : "Claim"}</button>
               <button type="button" class="btn btn-success btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Done')">Done</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Rejected')">Reject</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Pending')">Pending</button>
@@ -946,6 +1054,7 @@
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyVal('${escAttr(`${o.playerId || ""} ${o.serverId && o.serverId !== "-" ? o.serverId : ""}`.trim())}')">Copy ID</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="deleteOrderItem('${escAttr(o.orderId)}')">Delete</button>
             </div>
+            ${auditHtml}
           </div>
         `;
       }).join("");
@@ -995,6 +1104,7 @@
     window.decideTopup = async function(uid, txId, amount, approved) {
       if (!isAllowedAdmin(adminState.user) || !uid || !txId) return;
       const nextStatus = approved ? "Approved" : "Rejected";
+      const myName = getAdminName(adminState.user);
       const now = Date.now();
 
       if (approved && amount > 0) {
@@ -1003,9 +1113,15 @@
         await update(ref(db, `users/${uid}`), { walletBalance: curBal + Number(amount) });
       }
 
-      await update(ref(db, `walletTopups/${uid}/${txId}`), { status: nextStatus, processedAt: now, processedBy: adminState.user.email }).catch(() => {});
-      await update(ref(db, `walletTransactions/${uid}/${txId}`), { status: nextStatus, processedAt: now, processedBy: adminState.user.email }).catch(() => {});
-      showToast(`Top-up ${nextStatus}`);
+      const patch = {
+        status: nextStatus,
+        processedAt: now,
+        processedBy: adminState.user.email,
+        processedByName: myName
+      };
+      await update(ref(db, `walletTopups/${uid}/${txId}`), patch).catch(() => {});
+      await update(ref(db, `walletTransactions/${uid}/${txId}`), patch).catch(() => {});
+      showToast(`Top-up ${nextStatus} (${myName})`);
     };
 
     window.applyManualWallet = async function() {
@@ -1013,7 +1129,8 @@
       const uid = document.getElementById("manualUid")?.value.trim() || "";
       const amt = Math.round(Number(document.getElementById("manualAmt")?.value || 0));
       const mode = document.getElementById("manualMode")?.value || "add";
-      const note = document.getElementById("manualNote")?.value.trim() || "Admin wallet update";
+      const myName = getAdminName(adminState.user);
+      const note = document.getElementById("manualNote")?.value.trim() || `Wallet update by ${myName}`;
       if (!uid || isNaN(amt)) return showToast("Enter UID & valid amount");
 
       const snap = await get(ref(db, `users/${uid}/walletBalance`));
@@ -1030,20 +1147,21 @@
         type: mode === "sub" ? "SPEND" : "TOPUP",
         amount: Math.abs(nextBal - cur) || amt,
         status: "Approved",
-        paymentMethod: "Admin Adjust",
+        paymentMethod: `Admin (${myName})`,
         note,
         userUid: uid,
         createdAt: Date.now()
       });
-      showToast(`Balance -> ${fmtMmk(nextBal)}`);
+      showToast(`Balance -> ${fmtMmk(nextBal)} (${myName})`);
     };
 
     window.toggleBanUser = async function(banned) {
       if (!isAllowedAdmin(adminState.user)) return;
       const uid = document.getElementById("manualUid")?.value.trim() || "";
       if (!uid) return showToast("Enter Customer UID");
-      await update(ref(db, `users/${uid}`), { banned: Boolean(banned) });
-      showToast(banned ? "User Banned" : "User Unbanned");
+      const myName = getAdminName(adminState.user);
+      await update(ref(db, `users/${uid}`), { banned: Boolean(banned), updatedByName: myName });
+      showToast(banned ? `User Banned (${myName})` : `User Unbanned (${myName})`);
     };
 
     function renderUsers() {
@@ -1087,8 +1205,9 @@
     window.setMaintenance = async function(active) {
       if (!isAllowedAdmin(adminState.user)) return;
       const msg = document.getElementById("maintMsg")?.value.trim() || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။";
-      await set(ref(db, "maintenance"), { active: Boolean(active), message: msg, updatedAt: Date.now() });
-      showToast(active ? "Maintenance ON" : "Maintenance OFF");
+      const myName = getAdminName(adminState.user);
+      await set(ref(db, "maintenance"), { active: Boolean(active), message: msg, updatedByName: myName, updatedAt: Date.now() });
+      showToast(active ? `Maintenance ON (${myName})` : `Maintenance OFF (${myName})`);
     };
 
     window.addHomeBanner = async function() {
@@ -1187,13 +1306,19 @@
       if (!sel) return;
       const keys = Object.keys(adminState.allChats || {});
       if (!keys.length) keys.push("guest_thread");
-      if (!keys.includes(adminState.selectedThread)) adminState.selectedThread = keys[0];
+      const savedTid = localStorage.getItem(getAdminStorageKey("chat_thread"));
+      if (savedTid && keys.includes(savedTid)) {
+        adminState.selectedThread = savedTid;
+      } else if (!keys.includes(adminState.selectedThread)) {
+        adminState.selectedThread = keys[0];
+      }
       sel.innerHTML = keys.map(k => `<option value="${escAttr(k)}" ${k === adminState.selectedThread ? "selected" : ""}>${esc(formatThreadLabel(k))}</option>`).join("");
       renderChatLog();
     }
 
     window.selectChatThread = function(tid) {
       adminState.selectedThread = tid;
+      localStorage.setItem(getAdminStorageKey("chat_thread"), tid);
       renderChatLog();
     };
 
@@ -1204,7 +1329,8 @@
       const msgs = Object.values(threadObj).filter(x => x && typeof x === "object").sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
       log.innerHTML = msgs.map(m => {
         const isAdmin = String(m.sender || "").toLowerCase() === "admin";
-        return `<div class="bubble ${isAdmin ? "admin" : "customer"}">${esc(m.text || m.message || "")}</div>`;
+        const senderBadge = isAdmin ? `<div class="bubble-meta">${esc(m.adminName || getAdminName(m.adminEmail || ""))}</div>` : "";
+        return `<div class="bubble ${isAdmin ? "admin" : "customer"}">${senderBadge}${esc(m.text || m.message || "")}</div>`;
       }).join("");
       log.scrollTop = log.scrollHeight;
     }
@@ -1214,10 +1340,12 @@
       const inp = document.getElementById("chatReplyInput");
       const text = inp?.value.trim() || "";
       if (!text || !adminState.selectedThread) return;
+      const myName = getAdminName(adminState.user);
       inp.value = "";
       await push(ref(db, `chats/${adminState.selectedThread}`), {
         sender: "admin",
         adminEmail: adminState.user.email,
+        adminName: myName,
         text,
         createdAt: Date.now()
       });
@@ -1294,7 +1422,9 @@
     onAuthStateChanged(auth, u => {
       if (u && isAllowedAdmin(u)) {
         adminState.user = u;
-        document.getElementById("adminEmailLabel").textContent = u.email;
+        applySavedThemeForCurrentAdmin();
+        const myName = getAdminName(u);
+        document.getElementById("adminEmailLabel").textContent = `${myName} (${u.email})`;
         document.getElementById("logoutBtn").style.display = "inline-flex";
         document.getElementById("loginGate").style.display = "none";
         document.getElementById("adminWorkspace").style.display = "block";
