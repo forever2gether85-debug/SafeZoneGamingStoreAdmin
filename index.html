@@ -210,7 +210,7 @@
     }
 
     .chat-log {
-      height: 240px; overflow-y: auto; background: var(--bg-card-2);
+      height: 220px; overflow-y: auto; background: var(--bg-card-2);
       border: 1px solid var(--border-subtle); border-radius: 11px; padding: 9px;
       margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px;
     }
@@ -489,6 +489,7 @@
             <select id="chatThreadSelect" class="ctrl" onchange="selectChatThread(this.value)"></select>
           </div>
           <div id="chatLog" class="chat-log"></div>
+          <div id="quickReplyBox" class="quick-reason-row" style="margin-bottom:8px;"></div>
           <div style="display:flex; gap:7px;">
             <input id="chatReplyInput" type="text" class="ctrl" placeholder="Reply to customer..." onkeydown="if(event.key==='Enter')sendAdminReply()" />
             <button type="button" class="btn btn-primary" onclick="sendAdminReply()">Send</button>
@@ -512,6 +513,13 @@
       "ID / Server ID မှားယွင်းနေပါသည်",
       "ငွေလွှဲ Slip မပြတ်သားပါ",
       "ယာယီ Package Out of Stock ဖြစ်နေပါသည်"
+    ];
+
+    const QUICK_CHAT_TEMPLATES = [
+      "Order ပြီးပါပြီခင်ဗျာ၊ ဂိမ်းထဲ ပြန်စစ်ပေးပါဦး။",
+      "ID / Server ID ပြန်စစ်ပေးပါခင်ဗျာ။",
+      "Wallet Top-up ဝင်ပါပြီခင်ဗျာ။",
+      "ငွေလွှဲ Slip လေး ထပ်ပို့ပေးပါခင်ဗျာ။"
     ];
 
     const firebaseConfig = {
@@ -572,7 +580,7 @@
       return Boolean(o?.paidViaWallet) || String(o?.paymentMethod || "").toLowerCase().includes("wallet");
     }
 
-    function getDuplicateMatches(order) {
+    function getDuplicateOrderMatches(order) {
       const refKey = String(order.slipRef || "").trim().toLowerCase();
       const urlKey = String(order.slipUrl || "").trim();
       const matches = [];
@@ -583,6 +591,20 @@
         const otherUrl = String(other.slipUrl || "").trim();
         if ((refKey && otherRef && refKey === otherRef) || (urlKey && otherUrl && urlKey === otherUrl)) {
           matches.push(other.orderId);
+        }
+      });
+      return matches;
+    }
+
+    function getDuplicateTopupMatches(tx) {
+      const urlKey = String(tx.slipUrl || "").trim();
+      if (!urlKey) return [];
+      const matches = [];
+      adminState.topups.forEach(other => {
+        if (String(other.txId) === String(tx.txId) && String(other.userUid) === String(tx.userUid)) return;
+        const otherUrl = String(other.slipUrl || "").trim();
+        if (otherUrl && otherUrl === urlKey) {
+          matches.push(other.txId);
         }
       });
       return matches;
@@ -599,6 +621,24 @@
 
     window.copyVal = function(val) {
       navigator.clipboard?.writeText(String(val || "")).then(() => showToast("Copied ✓")).catch(() => showToast(String(val || "")));
+    };
+
+    window.copyOrderSummary = function(orderId) {
+      const o = adminState.orders.find(x => String(x.orderId) === String(orderId));
+      if (!o) return;
+      const amt = Number(o.finalPrice ?? o.price ?? 0);
+      const idLine = `${o.playerId || "-"}${o.serverId && o.serverId !== "-" ? ` (${o.serverId})` : ""}${o.ign ? ` - ${o.ign}` : ""}`;
+      const reasonLine = o.reason || o.rejectReason || o.doneReason || "";
+      const lines = [
+        `Order ID: #${o.orderId}`,
+        `Game: ${o.game || "-"}${o.server ? ` (${o.server})` : ""}`,
+        `Package: ${o.packageName || "-"}`,
+        `Player: ${idLine}`,
+        `Amount: ${fmtMmk(amt)} (${o.paymentMethod || "-"})`,
+        `Status: ${o.status || "Pending"}`
+      ];
+      if (reasonLine) lines.push(`Note: ${reasonLine}`);
+      window.copyVal(lines.join("\n"));
     };
 
     window.toggleTheme = function() {
@@ -659,6 +699,22 @@
         inp.focus();
       }
     };
+
+    window.useChatTemplate = function(msgText) {
+      const inp = document.getElementById("chatReplyInput");
+      if (inp) {
+        inp.value = msgText;
+        inp.focus();
+      }
+    };
+
+    function renderQuickChatTemplates() {
+      const box = document.getElementById("quickReplyBox");
+      if (!box) return;
+      box.innerHTML = QUICK_CHAT_TEMPLATES.map(t =>
+        `<button type="button" class="reason-chip" onclick="useChatTemplate('${escAttr(t)}')">${esc(t)}</button>`
+      ).join("");
+    }
 
     window.saveOrderCost = async function(orderId) {
       if (!isAllowedAdmin(adminState.user)) return;
@@ -803,7 +859,7 @@
         const costVal = Number(o.cost || 0);
         const reasonVal = o.reason || o.rejectReason || o.doneReason || "";
         const slipHtml = isSafeMediaUrl(o.slipUrl) ? `<img class="slip-thumb" src="${escAttr(o.slipUrl)}" alt="Slip" />` : "";
-        const dups = getDuplicateMatches(o);
+        const dups = getDuplicateOrderMatches(o);
         const dupHtml = dups.length
           ? `<div class="dup-alert">⚠ DUPLICATE SLIP: Matches ${dups.map(id => `#${esc(id)}`).join(", ")}</div>`
           : "";
@@ -850,6 +906,7 @@
             <div class="item-actions">
               <button type="button" class="btn btn-success btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Done')">Done</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Rejected')">Reject</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyOrderSummary('${escAttr(o.orderId)}')">Copy Summary</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyVal('${escAttr(`${o.playerId || ""} ${o.serverId && o.serverId !== "-" ? o.serverId : ""}`.trim())}')">Copy ID</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="deleteOrderItem('${escAttr(o.orderId)}')">Delete</button>
             </div>
@@ -869,8 +926,13 @@
 
       box.innerHTML = pend.map(tx => {
         const slipHtml = isSafeMediaUrl(tx.slipUrl) ? `<img class="slip-thumb" src="${escAttr(tx.slipUrl)}" alt="Topup Slip" />` : "";
+        const dups = getDuplicateTopupMatches(tx);
+        const dupHtml = dups.length
+          ? `<div class="dup-alert">⚠ DUPLICATE SLIP: Matches ${dups.map(id => `#${esc(id)}`).join(", ")}</div>`
+          : "";
+
         return `
-          <div class="item-card">
+          <div class="item-card ${dups.length ? "dup-warn" : ""}">
             <div class="item-top">
               <div>
                 <strong>#${esc(tx.txId)}</strong> • <span style="color:#4ade80;font-weight:800;">+${esc(fmtMmk(tx.amount))}</span>
@@ -878,6 +940,7 @@
               </div>
               <span class="pill p-pending">Pending</span>
             </div>
+            ${dupHtml}
             <div class="item-meta">
               <div><strong>Method:</strong> ${esc(tx.paymentMethod || "Wallet")}</div>
               <div><strong>UID:</strong> ${esc(tx.userUid)}</div>
@@ -1119,6 +1182,7 @@
     function attachAdminListeners() {
       if (listenersAttached) return;
       listenersAttached = true;
+      renderQuickChatTemplates();
 
       onValue(ref(db, "orders"), snap => {
         const v = snap.val() || {};
