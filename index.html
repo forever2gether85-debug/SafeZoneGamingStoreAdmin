@@ -675,6 +675,7 @@
       expandAllTopups: false,
       users: [],
       usersByUid: {},
+      walletTxByUid: {},
       banners: [],
       inboxNotices: [],
       allChats: {},
@@ -769,21 +770,46 @@
       return "pending";
     }
 
-    function getUserDoneSpent(uid) {
+    function getUserDoneSpent(uid, userObj = null) {
       const targetUid = String(uid || "").trim();
-      if (!targetUid) return 0;
+      const u = userObj || adminState.usersByUid[targetUid] || {};
+      const targetEmail = String(u.email || "").trim().toLowerCase();
+
+      const explicitSpent = Number(
+        u.totalSpent ?? u.spentTotal ?? u.cardSpent ?? u.totalOrderAmount ?? u.orderSpent ?? 0
+      );
+      if (explicitSpent > 0) return explicitSpent;
+
       let total = 0;
+      const seenOrderIds = new Set();
+
       adminState.orders.forEach(o => {
-        if (String(o.userUid || "").trim() === targetUid && getOrderBucket(o.status) === "done") {
+        const oUid = String(o.userUid || "").trim();
+        const oEmail = String(o.userEmail || "").trim().toLowerCase();
+        const matchUser = (targetUid && oUid === targetUid) || (targetEmail && oEmail === targetEmail);
+        if (matchUser && getOrderBucket(o.status) === "done") {
+          const oid = String(o.orderId || "");
+          if (oid) seenOrderIds.add(oid);
           total += Number(o.finalPrice ?? o.price ?? 0);
         }
       });
+
+      const txMap = adminState.walletTxByUid[targetUid] || {};
+      Object.values(txMap).forEach(tx => {
+        if (!tx || typeof tx !== "object") return;
+        const tType = String(tx.type || "").toUpperCase();
+        const oid = String(tx.orderId || "");
+        if (tType === "SPEND" && getOrderBucket(tx.status || "Approved") === "done" && (!oid || !seenOrderIds.has(oid))) {
+          total += Number(tx.amount || 0);
+        }
+      });
+
       return total;
     }
 
     function getSafeZoneCardRank(uid, userObj = null) {
       const u = userObj || adminState.usersByUid[uid] || {};
-      const explicitRaw = String(u.cardRank || u.rank || u.tier || u.cardLevel || "").trim();
+      const explicitRaw = String(u.cardRank || u.rank || u.tier || u.cardLevel || u.memberCard || "").trim();
       if (explicitRaw) {
         const up = explicitRaw.toUpperCase();
         if (up.includes("GOLD")) return { label: "SZ Gold", cls: "rank-gold" };
@@ -792,7 +818,7 @@
         return { label: explicitRaw, cls: "rank-member" };
       }
 
-      const doneSpent = getUserDoneSpent(uid);
+      const doneSpent = getUserDoneSpent(uid, u);
       if (doneSpent >= GOLD_THRESHOLD) return { label: "SZ Gold", cls: "rank-gold" };
       if (doneSpent >= SILVER_THRESHOLD) return { label: "SZ Silver", cls: "rank-silver" };
       return { label: "SZ Member", cls: "rank-member" };
@@ -862,11 +888,13 @@
       const targetUid = String(uid || "").trim();
       const targetPid = String(playerId || "").trim().toLowerCase();
       const uObj = targetUid ? adminState.usersByUid[targetUid] : null;
+      const targetEmail = String(uObj?.email || "").trim().toLowerCase();
 
       const matches = adminState.orders.filter(o => {
         const byUid = targetUid && String(o.userUid || "").trim() === targetUid;
+        const byEmail = targetEmail && String(o.userEmail || "").trim().toLowerCase() === targetEmail;
         const byPid = targetPid && String(o.playerId || "").trim().toLowerCase() === targetPid;
-        return Boolean(byUid || byPid);
+        return Boolean(byUid || byEmail || byPid);
       });
 
       const sampleOrder = matches[0] || {};
@@ -874,6 +902,7 @@
       const email = uObj?.email || sampleOrder.userEmail || "-";
       const bal = Math.max(0, Number(uObj?.walletBalance ?? uObj?.balance ?? 0));
       const rankBadgeHtml = targetUid ? renderCardRankBadge(targetUid, uObj) : "";
+      const spentAmt = targetUid ? getUserDoneSpent(targetUid, uObj) : 0;
 
       document.getElementById("historyModalTitle").textContent = `History • ${displayName}`;
       document.getElementById("historyProfileBox").innerHTML = `
@@ -885,7 +914,7 @@
         <div class="muted">${esc(email)}</div>
         ${targetUid ? `<div class="muted" style="font-size:10.5px;">UID: ${esc(targetUid)}</div>` : ""}
         ${targetPid ? `<div class="muted" style="font-size:10.5px;">Player ID: ${esc(playerId)}</div>` : ""}
-        ${targetUid ? `<div style="margin-top:4px;font-size:11.5px;"><strong>Wallet:</strong> <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span></div>` : ""}
+        ${targetUid ? `<div style="margin-top:4px;font-size:11.5px;"><strong>Wallet:</strong> <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span> • <strong>Card Spent:</strong> <span class="amt-nowrap" style="color:#fbbf24;font-weight:800;">${esc(fmtMmk(spentAmt))}</span></div>` : ""}
       `;
 
       let doneCount = 0;
@@ -900,7 +929,7 @@
 
       document.getElementById("histTotalOrders").textContent = String(matches.length);
       document.getElementById("histDoneOrders").textContent = String(doneCount);
-      document.getElementById("histTotalSpent").textContent = fmtMmk(totalSpent);
+      document.getElementById("histTotalSpent").textContent = fmtMmk(Math.max(totalSpent, spentAmt));
 
       const listEl = document.getElementById("historyOrdersList");
       if (!matches.length) {
@@ -1556,6 +1585,7 @@
 
       box.innerHTML = list.map(u => {
         const bal = Math.max(0, Number(u.walletBalance ?? u.balance ?? 0));
+        const spent = getUserDoneSpent(u.uid, u);
         const rankBadgeHtml = renderCardRankBadge(u.uid, u);
         return `
           <div class="item-card">
@@ -1572,6 +1602,7 @@
             </div>
             <div class="item-meta">
               <strong>Wallet:</strong> <span class="amt-nowrap" style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span>
+              • <strong>Card Spent:</strong> <span class="amt-nowrap" style="color:#fbbf24;font-weight:800;">${esc(fmtMmk(spent))}</span>
             </div>
             <div class="item-actions">
               <button type="button" class="btn btn-primary btn-sm" onclick="openCustomerHistory('${escAttr(u.uid)}', '')">History</button>
@@ -1779,6 +1810,11 @@
         adminState.topups = arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderStats();
         renderTopups();
+      });
+
+      onValue(ref(db, "walletTransactions"), snap => {
+        adminState.walletTxByUid = snap.val() || {};
+        renderUsers();
       });
 
       onValue(ref(db, "users"), snap => {
