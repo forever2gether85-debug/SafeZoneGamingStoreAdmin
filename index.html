@@ -327,7 +327,7 @@
           <label class="label">Password</label>
           <input id="loginPass" type="password" class="ctrl" placeholder="••••••••" />
         </div>
-        <button id="loginBtn" type="button" class="btn btn-primary btn-block" onclick="loginAdmin()">Sign In</button>
+        <button id="loginBtn" type="button" class="btn btn-primary btn-block" onclick="loginAdmin(event)">Sign In</button>
       </div>
     </div>
 
@@ -397,9 +397,9 @@
           <div class="field">
             <input id="orderSearch" type="search" class="ctrl" placeholder="Search Order ID, Player ID, Server ID, IGN, Slip Ref..." oninput="renderOrders()" />
           </div>
-          <div class="row-2" style="margin-bottom:8px;">
+          <div class="row-3" style="margin-bottom:8px;">
             <div>
-              <label class="label">Game Filter</label>
+              <label class="label">Game</label>
               <select id="gameFilter" class="ctrl" onchange="renderOrders()">
                 <option value="all">All Games</option>
                 <option value="mlbb">MLBB</option>
@@ -407,11 +407,18 @@
               </select>
             </div>
             <div>
-              <label class="label">Payment Filter</label>
+              <label class="label">Payment</label>
               <select id="payFilter" class="ctrl" onchange="renderOrders()">
                 <option value="all">All Payments</option>
                 <option value="wallet">Wallet</option>
                 <option value="slip">Slip / Bank / Pay</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Date Range</label>
+              <select id="dateRangeFilter" class="ctrl" onchange="renderOrders()">
+                <option value="all">All Dates</option>
+                <option value="today">Today Only</option>
               </select>
             </div>
           </div>
@@ -458,10 +465,10 @@
             <input id="manualNote" type="text" class="ctrl" placeholder="Admin adjustment note" />
           </div>
           <div class="row-2">
-            <button type="button" class="btn btn-success" onclick="applyManualWallet()">Apply Wallet</button>
-            <button type="button" class="btn btn-danger" onclick="toggleBanUser(true)">Ban User</button>
+            <button type="button" class="btn btn-success" onclick="applyManualWallet(event)">Apply Wallet</button>
+            <button type="button" class="btn btn-danger" onclick="toggleBanUser(true, event)">Ban User</button>
           </div>
-          <button type="button" class="btn btn-secondary btn-block btn-sm" style="margin-top:7px;" onclick="toggleBanUser(false)">Unban User</button>
+          <button type="button" class="btn btn-secondary btn-block btn-sm" style="margin-top:7px;" onclick="toggleBanUser(false, event)">Unban User</button>
         </div>
       </section>
 
@@ -485,8 +492,8 @@
             <input id="maintMsg" type="text" class="ctrl" placeholder="ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။" />
           </div>
           <div class="row-2">
-            <button type="button" class="btn btn-danger" onclick="setMaintenance(true)">Turn ON Pause</button>
-            <button type="button" class="btn btn-success" onclick="setMaintenance(false)">Turn OFF Pause</button>
+            <button type="button" class="btn btn-danger" onclick="setMaintenance(true, event)">Turn ON Pause</button>
+            <button type="button" class="btn btn-success" onclick="setMaintenance(false, event)">Turn OFF Pause</button>
           </div>
         </div>
 
@@ -508,7 +515,7 @@
             <label class="label">Image URL (`https://...` or `./img.jpg`)</label>
             <input id="bnImg" type="text" class="ctrl" placeholder="./MLBB.jpg" />
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="addHomeBanner()">Publish Banner</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="addHomeBanner(event)">Publish Banner</button>
           <div id="bannersList" style="margin-top:10px;"></div>
         </div>
 
@@ -522,7 +529,7 @@
             <label class="label">Detail</label>
             <textarea id="inDesc" rows="2" class="ctrl" placeholder="Notice message..."></textarea>
           </div>
-          <button type="button" class="btn btn-primary btn-block" onclick="addInboxNotice()">Send Inbox Notice</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="addInboxNotice(event)">Send Inbox Notice</button>
           <div id="inboxNoticesList" style="margin-top:10px;"></div>
         </div>
 
@@ -547,8 +554,8 @@
             <input id="popImg" type="text" class="ctrl" placeholder="https://..." />
           </div>
           <div class="row-2">
-            <button type="button" class="btn btn-success" onclick="savePopup(true)">Show Popup</button>
-            <button type="button" class="btn btn-secondary" onclick="savePopup(false)">Hide Popup</button>
+            <button type="button" class="btn btn-success" onclick="savePopup(true, event)">Show Popup</button>
+            <button type="button" class="btn btn-secondary" onclick="savePopup(false, event)">Hide Popup</button>
           </div>
         </div>
       </section>
@@ -563,8 +570,8 @@
           <div id="chatLog" class="chat-log"></div>
           <div id="quickReplyBox" class="quick-reason-row" style="margin-bottom:8px;"></div>
           <div style="display:flex; gap:7px;">
-            <input id="chatReplyInput" type="text" class="ctrl" placeholder="Reply to customer..." onkeydown="if(event.key==='Enter')sendAdminReply()" />
-            <button type="button" class="btn btn-primary" onclick="sendAdminReply()">Send</button>
+            <input id="chatReplyInput" type="text" class="ctrl" placeholder="Reply to customer..." onkeydown="if(event.key==='Enter')sendAdminReply(event)" />
+            <button type="button" class="btn btn-primary" onclick="sendAdminReply(event)">Send</button>
           </div>
         </div>
       </section>
@@ -621,6 +628,27 @@
       allChats: {},
       selectedThread: "guest_thread"
     };
+
+    const activeActionKeys = new Set();
+
+    async function runActionGuard(lockKey, btnEl, fn) {
+      if (activeActionKeys.has(lockKey)) return;
+      activeActionKeys.add(lockKey);
+      const origText = btnEl ? btnEl.textContent : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "Saving...";
+      }
+      try {
+        await fn();
+      } finally {
+        activeActionKeys.delete(lockKey);
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+      }
+    }
 
     function getAdminName(emailOrUser) {
       const em = String(typeof emailOrUser === "string" ? emailOrUser : emailOrUser?.email || "").trim().toLowerCase();
@@ -824,7 +852,7 @@
       if (!o) return;
       const amt = Number(o.finalPrice ?? o.price ?? 0);
       const idLine = `${o.playerId || "-"}${o.serverId && o.serverId !== "-" ? ` (${o.serverId})` : ""}${o.ign ? ` - ${o.ign}` : ""}`;
-      const reasonLine = o.reason || o.rejectReason || o.doneReason || "";
+      const reasonLine = o.reason || o.rejectReason || o.doneReason || o.note || "";
       const lines = [
         `Order ID: #${o.orderId}`,
         `Game: ${o.game || "-"}${o.server ? ` (${o.server})` : ""}`,
@@ -846,7 +874,7 @@
         const price = Number(o.finalPrice ?? o.price ?? 0);
         const cost = Number(o.cost || 0);
         const profit = price - cost;
-        const note = o.reason || o.rejectReason || o.doneReason || "";
+        const note = o.reason || o.rejectReason || o.doneReason || o.note || "";
         const byWho = o.updatedByName || getAdminName(o.updatedBy || "");
         return [
           o.orderId, o.game || "", o.server || "", o.packageName || "",
@@ -880,19 +908,21 @@
       });
     };
 
-    window.loginAdmin = async function() {
+    window.loginAdmin = async function(ev) {
       const email = document.getElementById("loginEmail")?.value.trim() || "";
       const pass = document.getElementById("loginPass")?.value || "";
       if (!email || !pass) return showToast("Enter email & password");
-      try {
-        const cred = await signInWithEmailAndPassword(auth, email, pass);
-        if (!isAllowedAdmin(cred.user)) {
-          await signOut(auth);
-          showToast("Access denied: Not an authorized admin");
+      await runActionGuard("login", ev?.currentTarget, async () => {
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          if (!isAllowedAdmin(cred.user)) {
+            await signOut(auth);
+            showToast("Access denied: Not an authorized admin");
+          }
+        } catch (e) {
+          showToast(e.message || "Login failed");
         }
-      } catch (e) {
-        showToast(e.message || "Login failed");
-      }
+      });
     };
 
     window.logoutAdmin = async function() {
@@ -908,29 +938,31 @@
       renderOrders();
     };
 
-    window.toggleClaimOrder = async function(orderId) {
+    window.toggleClaimOrder = async function(orderId, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
-      const o = adminState.orders.find(x => String(x.orderId) === String(orderId));
-      if (!o) return;
-      const myEmail = String(adminState.user.email || "").trim().toLowerCase();
-      const myName = getAdminName(myEmail);
-      const curClaimEmail = String(o.claimedByEmail || "").trim().toLowerCase();
+      await runActionGuard(`claim_${orderId}`, ev?.currentTarget, async () => {
+        const o = adminState.orders.find(x => String(x.orderId) === String(orderId));
+        if (!o) return;
+        const myEmail = String(adminState.user.email || "").trim().toLowerCase();
+        const myName = getAdminName(myEmail);
+        const curClaimEmail = String(o.claimedByEmail || "").trim().toLowerCase();
 
-      if (curClaimEmail && curClaimEmail === myEmail) {
-        await update(ref(db, `orders/${orderId}`), {
-          claimedByEmail: "",
-          claimedByName: "",
-          claimedAt: 0
-        });
-        showToast(`Unclaimed #${orderId}`);
-      } else {
-        await update(ref(db, `orders/${orderId}`), {
-          claimedByEmail: myEmail,
-          claimedByName: myName,
-          claimedAt: Date.now()
-        });
-        showToast(`Claimed #${orderId} (${myName}) ✓`);
-      }
+        if (curClaimEmail && curClaimEmail === myEmail) {
+          await update(ref(db, `orders/${orderId}`), {
+            claimedByEmail: "",
+            claimedByName: "",
+            claimedAt: 0
+          });
+          showToast(`Unclaimed #${orderId}`);
+        } else {
+          await update(ref(db, `orders/${orderId}`), {
+            claimedByEmail: myEmail,
+            claimedByName: myName,
+            claimedAt: Date.now()
+          });
+          showToast(`Claimed #${orderId} (${myName}) ✓`);
+        }
+      });
     };
 
     window.fillRejectReason = function(orderId, reasonText) {
@@ -957,79 +989,90 @@
       ).join("");
     }
 
-    window.saveOrderCost = async function(orderId) {
+    window.saveOrderCost = async function(orderId, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
-      const costVal = Math.max(0, Math.round(Number(document.getElementById("cost_" + orderId)?.value || 0)));
-      const myName = getAdminName(adminState.user);
-      await update(ref(db, `orders/${orderId}`), {
-        cost: costVal,
-        updatedAt: Date.now(),
-        updatedBy: adminState.user.email,
-        updatedByName: myName
-      });
-      showToast(`Cost saved by ${myName}: ${fmtMmk(costVal)}`);
-    };
-
-    window.updateOrderStatus = async function(orderId, newStatus) {
-      if (!isAllowedAdmin(adminState.user)) return;
-      const orderObj = adminState.orders.find(x => String(x.orderId) === String(orderId));
-      if (!orderObj) return;
-
-      const myName = getAdminName(adminState.user);
-      const noteEl = document.getElementById("note_" + orderId);
-      const costEl = document.getElementById("cost_" + orderId);
-      const reason = String(noteEl?.value || "").trim();
-      const costNum = costEl ? Math.max(0, Math.round(Number(costEl.value || 0))) : Math.max(0, Number(orderObj.cost || 0));
-
-      const patch = {
-        status: newStatus,
-        cost: costNum,
-        updatedAt: Date.now(),
-        updatedBy: adminState.user.email,
-        updatedByName: myName
-      };
-      if (newStatus === "Done" || newStatus === "Rejected") {
-        patch.claimedByEmail = "";
-        patch.claimedByName = "";
-        patch.claimedAt = 0;
-      }
-      if (reason) {
-        patch.reason = reason;
-        if (newStatus === "Rejected") patch.rejectReason = reason;
-        if (newStatus === "Done") patch.doneReason = reason;
-      }
-
-      const paidViaWallet = isWalletOrder(orderObj);
-      const refundAmt = Math.max(0, Number(orderObj.finalPrice ?? orderObj.price ?? 0));
-
-      if (newStatus === "Rejected" && paidViaWallet && refundAmt > 0 && orderObj.userUid && !orderObj.walletRefunded) {
-        const balSnap = await get(ref(db, `users/${orderObj.userUid}/walletBalance`));
-        const curBal = Math.max(0, Number(balSnap.val() || 0));
-        await update(ref(db, `users/${orderObj.userUid}`), { walletBalance: curBal + refundAmt });
-        await set(ref(db, `walletTransactions/${orderObj.userUid}/REFUND-${orderId}`), {
-          txId: "REFUND-" + orderId,
-          type: "REFUND",
-          amount: refundAmt,
-          orderId,
-          status: "Approved",
-          paymentMethod: "Wallet Refund",
-          note: reason || `Order rejected by ${myName} - refunded to wallet`,
-          userUid: orderObj.userUid,
-          createdAt: Date.now()
+      await runActionGuard(`cost_${orderId}`, ev?.currentTarget, async () => {
+        const costVal = Math.max(0, Math.round(Number(document.getElementById("cost_" + orderId)?.value || 0)));
+        const myName = getAdminName(adminState.user);
+        await update(ref(db, `orders/${orderId}`), {
+          cost: costVal,
+          updatedAt: Date.now(),
+          updatedBy: adminState.user.email,
+          updatedByName: myName
         });
-        patch.walletRefunded = true;
-        showToast(`${orderId} Rejected + Refunded ${fmtMmk(refundAmt)} (${myName}) ✓`);
-      } else {
-        showToast(`${orderId} -> ${newStatus} (${myName})`);
-      }
-
-      await update(ref(db, `orders/${orderId}`), patch);
+        showToast(`Cost saved by ${myName}: ${fmtMmk(costVal)}`);
+      });
     };
 
-    window.deleteOrderItem = async function(orderId) {
+    window.updateOrderStatus = async function(orderId, newStatus, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
-      await remove(ref(db, `orders/${orderId}`));
-      showToast(`Deleted ${orderId}`);
+      await runActionGuard(`status_${orderId}`, ev?.currentTarget, async () => {
+        const orderObj = adminState.orders.find(x => String(x.orderId) === String(orderId));
+        if (!orderObj) return;
+
+        const myName = getAdminName(adminState.user);
+        const noteEl = document.getElementById("note_" + orderId);
+        const costEl = document.getElementById("cost_" + orderId);
+        let reason = String(noteEl?.value || "").trim();
+        if (newStatus === "Rejected" && !reason) {
+          reason = orderObj.reason || orderObj.rejectReason || orderObj.note || QUICK_REJECT_REASONS[0];
+          if (noteEl) noteEl.value = reason;
+        }
+        const costNum = costEl ? Math.max(0, Math.round(Number(costEl.value || 0))) : Math.max(0, Number(orderObj.cost || 0));
+
+        const patch = {
+          status: newStatus,
+          cost: costNum,
+          updatedAt: Date.now(),
+          updatedBy: adminState.user.email,
+          updatedByName: myName
+        };
+        if (newStatus === "Done" || newStatus === "Rejected") {
+          patch.claimedByEmail = "";
+          patch.claimedByName = "";
+          patch.claimedAt = 0;
+        }
+        if (reason) {
+          patch.reason = reason;
+          patch.note = reason;
+          if (newStatus === "Rejected") patch.rejectReason = reason;
+          if (newStatus === "Done") patch.doneReason = reason;
+        }
+
+        const paidViaWallet = isWalletOrder(orderObj);
+        const refundAmt = Math.max(0, Number(orderObj.finalPrice ?? orderObj.price ?? 0));
+
+        if (newStatus === "Rejected" && paidViaWallet && refundAmt > 0 && orderObj.userUid && !orderObj.walletRefunded) {
+          const balSnap = await get(ref(db, `users/${orderObj.userUid}/walletBalance`));
+          const curBal = Math.max(0, Number(balSnap.val() || 0));
+          await update(ref(db, `users/${orderObj.userUid}`), { walletBalance: curBal + refundAmt });
+          await set(ref(db, `walletTransactions/${orderObj.userUid}/REFUND-${orderId}`), {
+            txId: "REFUND-" + orderId,
+            type: "REFUND",
+            amount: refundAmt,
+            orderId,
+            status: "Approved",
+            paymentMethod: "Wallet Refund",
+            note: reason || `Order rejected by ${myName} - refunded to wallet`,
+            userUid: orderObj.userUid,
+            createdAt: Date.now()
+          });
+          patch.walletRefunded = true;
+          showToast(`${orderId} Rejected + Refunded ${fmtMmk(refundAmt)} (${myName}) ✓`);
+        } else {
+          showToast(`${orderId} -> ${newStatus} (${myName})`);
+        }
+
+        await update(ref(db, `orders/${orderId}`), patch);
+      });
+    };
+
+    window.deleteOrderItem = async function(orderId, ev) {
+      if (!isAllowedAdmin(adminState.user)) return;
+      await runActionGuard(`del_ord_${orderId}`, ev?.currentTarget, async () => {
+        await remove(ref(db, `orders/${orderId}`));
+        showToast(`Deleted ${orderId}`);
+      });
     };
 
     function renderStats() {
@@ -1079,9 +1122,15 @@
       const q = String(document.getElementById("orderSearch")?.value || "").trim().toLowerCase();
       const gameF = String(document.getElementById("gameFilter")?.value || "all").toLowerCase();
       const payF = String(document.getElementById("payFilter")?.value || "all").toLowerCase();
+      const dateF = String(document.getElementById("dateRangeFilter")?.value || "all").toLowerCase();
       const myEmail = String(adminState.user?.email || "").trim().toLowerCase();
 
       const list = adminState.orders.filter(o => {
+        if (dateF === "today") {
+          const ts = Number(o.createdAt || o.updatedAt || 0);
+          if (!isSameLocalDay(ts)) return false;
+        }
+
         const b = getOrderBucket(o.status);
         const claimedEm = String(o.claimedByEmail || "").trim().toLowerCase();
 
@@ -1120,7 +1169,7 @@
         const pillCls = b === "done" ? "p-done" : b === "reject" ? "p-reject" : "p-pending";
         const amt = Number(o.finalPrice ?? o.price ?? 0);
         const costVal = Number(o.cost || 0);
-        const reasonVal = o.reason || o.rejectReason || o.doneReason || "";
+        const reasonVal = o.reason || o.rejectReason || o.doneReason || o.note || "";
         const slipHtml = isSafeMediaUrl(o.slipUrl) ? `<img class="slip-thumb" src="${escAttr(o.slipUrl)}" alt="Slip" />` : "";
         const dups = getDuplicateOrderMatches(o);
         const dupHtml = dups.length
@@ -1181,7 +1230,7 @@
                 <label class="label">Cost (MMK)</label>
                 <div style="display:flex; gap:4px;">
                   <input id="cost_${escAttr(o.orderId)}" type="number" class="ctrl" placeholder="0" value="${costVal || ""}" />
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="saveOrderCost('${escAttr(o.orderId)}')">Save</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="saveOrderCost('${escAttr(o.orderId)}', event)">Save</button>
                 </div>
               </div>
               <div class="field" style="margin-bottom:0;">
@@ -1191,14 +1240,14 @@
             </div>
             <div class="quick-reason-row">${reasonChipsHtml(o.orderId)}</div>
             <div class="item-actions">
-              <button type="button" class="btn ${isMine ? "btn-warn" : "btn-primary"} btn-sm" onclick="toggleClaimOrder('${escAttr(o.orderId)}')">${isMine ? "Unclaim" : "Claim"}</button>
-              <button type="button" class="btn btn-success btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Done')">Done</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Rejected')">Reject</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Pending')">Pending</button>
+              <button type="button" class="btn ${isMine ? "btn-warn" : "btn-primary"} btn-sm" onclick="toggleClaimOrder('${escAttr(o.orderId)}', event)">${isMine ? "Unclaim" : "Claim"}</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Done', event)">Done</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Rejected', event)">Reject</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Pending', event)">Pending</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="openCustomerHistory('${escAttr(o.userUid || "")}', '${escAttr(o.playerId || "")}')">History</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyOrderSummary('${escAttr(o.orderId)}')">Copy Summary</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyVal('${escAttr(`${o.playerId || ""} ${o.serverId && o.serverId !== "-" ? o.serverId : ""}`.trim())}')">Copy ID</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="deleteOrderItem('${escAttr(o.orderId)}')">Delete</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="deleteOrderItem('${escAttr(o.orderId)}', event)">Delete</button>
             </div>
             ${auditHtml}
           </div>
@@ -1231,8 +1280,8 @@
 
         const actionHtml = isPend
           ? `<div class="item-actions">
-               <button type="button" class="btn btn-success btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, true)">Approve (+Wallet)</button>
-               <button type="button" class="btn btn-danger btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, false)">Reject</button>
+               <button type="button" class="btn btn-success btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, true, event)">Approve (+Wallet)</button>
+               <button type="button" class="btn btn-danger btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, false, event)">Reject</button>
                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('manualUid').value='${escAttr(tx.userUid)}'; switchTab('wallet');">Fill UID</button>
              </div>`
           : "";
@@ -1259,30 +1308,32 @@
       }).join("");
     }
 
-    window.decideTopup = async function(uid, txId, amount, approved) {
+    window.decideTopup = async function(uid, txId, amount, approved, ev) {
       if (!isAllowedAdmin(adminState.user) || !uid || !txId) return;
-      const nextStatus = approved ? "Approved" : "Rejected";
-      const myName = getAdminName(adminState.user);
-      const now = Date.now();
+      await runActionGuard(`topup_${uid}_${txId}`, ev?.currentTarget, async () => {
+        const nextStatus = approved ? "Approved" : "Rejected";
+        const myName = getAdminName(adminState.user);
+        const now = Date.now();
 
-      if (approved && amount > 0) {
-        const snap = await get(ref(db, `users/${uid}/walletBalance`));
-        const curBal = Math.max(0, Number(snap.val() || 0));
-        await update(ref(db, `users/${uid}`), { walletBalance: curBal + Number(amount) });
-      }
+        if (approved && amount > 0) {
+          const snap = await get(ref(db, `users/${uid}/walletBalance`));
+          const curBal = Math.max(0, Number(snap.val() || 0));
+          await update(ref(db, `users/${uid}`), { walletBalance: curBal + Number(amount) });
+        }
 
-      const patch = {
-        status: nextStatus,
-        processedAt: now,
-        processedBy: adminState.user.email,
-        processedByName: myName
-      };
-      await update(ref(db, `walletTopups/${uid}/${txId}`), patch).catch(() => {});
-      await update(ref(db, `walletTransactions/${uid}/${txId}`), patch).catch(() => {});
-      showToast(`Top-up ${nextStatus} (${myName})`);
+        const patch = {
+          status: nextStatus,
+          processedAt: now,
+          processedBy: adminState.user.email,
+          processedByName: myName
+        };
+        await update(ref(db, `walletTopups/${uid}/${txId}`), patch).catch(() => {});
+        await update(ref(db, `walletTransactions/${uid}/${txId}`), patch).catch(() => {});
+        showToast(`Top-up ${nextStatus} (${myName})`);
+      });
     };
 
-    window.applyManualWallet = async function() {
+    window.applyManualWallet = async function(ev) {
       if (!isAllowedAdmin(adminState.user)) return;
       const uid = document.getElementById("manualUid")?.value.trim() || "";
       const amt = Math.round(Number(document.getElementById("manualAmt")?.value || 0));
@@ -1291,35 +1342,39 @@
       const note = document.getElementById("manualNote")?.value.trim() || `Wallet update by ${myName}`;
       if (!uid || isNaN(amt)) return showToast("Enter UID & valid amount");
 
-      const snap = await get(ref(db, `users/${uid}/walletBalance`));
-      const cur = Math.max(0, Number(snap.val() || 0));
-      let nextBal = cur;
-      if (mode === "add") nextBal = Math.max(0, cur + amt);
-      else if (mode === "sub") nextBal = Math.max(0, cur - amt);
-      else if (mode === "set") nextBal = Math.max(0, amt);
+      await runActionGuard(`manual_wlt_${uid}`, ev?.currentTarget, async () => {
+        const snap = await get(ref(db, `users/${uid}/walletBalance`));
+        const cur = Math.max(0, Number(snap.val() || 0));
+        let nextBal = cur;
+        if (mode === "add") nextBal = Math.max(0, cur + amt);
+        else if (mode === "sub") nextBal = Math.max(0, cur - amt);
+        else if (mode === "set") nextBal = Math.max(0, amt);
 
-      await update(ref(db, `users/${uid}`), { walletBalance: nextBal });
-      const txId = "ADJ-" + Date.now().toString().slice(-8);
-      await set(ref(db, `walletTransactions/${uid}/${txId}`), {
-        txId,
-        type: mode === "sub" ? "SPEND" : "TOPUP",
-        amount: Math.abs(nextBal - cur) || amt,
-        status: "Approved",
-        paymentMethod: `Admin (${myName})`,
-        note,
-        userUid: uid,
-        createdAt: Date.now()
+        await update(ref(db, `users/${uid}`), { walletBalance: nextBal });
+        const txId = "ADJ-" + Date.now().toString().slice(-8);
+        await set(ref(db, `walletTransactions/${uid}/${txId}`), {
+          txId,
+          type: mode === "sub" ? "SPEND" : "TOPUP",
+          amount: Math.abs(nextBal - cur) || amt,
+          status: "Approved",
+          paymentMethod: `Admin (${myName})`,
+          note,
+          userUid: uid,
+          createdAt: Date.now()
+        });
+        showToast(`Balance -> ${fmtMmk(nextBal)} (${myName})`);
       });
-      showToast(`Balance -> ${fmtMmk(nextBal)} (${myName})`);
     };
 
-    window.toggleBanUser = async function(banned) {
+    window.toggleBanUser = async function(banned, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
       const uid = document.getElementById("manualUid")?.value.trim() || "";
       if (!uid) return showToast("Enter Customer UID");
-      const myName = getAdminName(adminState.user);
-      await update(ref(db, `users/${uid}`), { banned: Boolean(banned), updatedByName: myName });
-      showToast(banned ? `User Banned (${myName})` : `User Unbanned (${myName})`);
+      await runActionGuard(`ban_${uid}`, ev?.currentTarget, async () => {
+        const myName = getAdminName(adminState.user);
+        await update(ref(db, `users/${uid}`), { banned: Boolean(banned), updatedByName: myName });
+        showToast(banned ? `User Banned (${myName})` : `User Unbanned (${myName})`);
+      });
     };
 
     function renderUsers() {
@@ -1361,15 +1416,17 @@
       }).join("");
     }
 
-    window.setMaintenance = async function(active) {
+    window.setMaintenance = async function(active, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
-      const msg = document.getElementById("maintMsg")?.value.trim() || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။";
-      const myName = getAdminName(adminState.user);
-      await set(ref(db, "maintenance"), { active: Boolean(active), message: msg, updatedByName: myName, updatedAt: Date.now() });
-      showToast(active ? `Maintenance ON (${myName})` : `Maintenance OFF (${myName})`);
+      await runActionGuard("maint", ev?.currentTarget, async () => {
+        const msg = document.getElementById("maintMsg")?.value.trim() || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။";
+        const myName = getAdminName(adminState.user);
+        await set(ref(db, "maintenance"), { active: Boolean(active), message: msg, updatedByName: myName, updatedAt: Date.now() });
+        showToast(active ? `Maintenance ON (${myName})` : `Maintenance OFF (${myName})`);
+      });
     };
 
-    window.addHomeBanner = async function() {
+    window.addHomeBanner = async function(ev) {
       if (!isAllowedAdmin(adminState.user)) return;
       const title = document.getElementById("bnTitle")?.value.trim() || "";
       const description = document.getElementById("bnDesc")?.value.trim() || "";
@@ -1378,17 +1435,21 @@
       if (!title && !description && !imageUrl) return showToast("Fill banner fields");
       if (imageUrl && !isSafeMediaUrl(imageUrl)) return showToast("Invalid image URL");
 
-      await push(ref(db, "homeBanners"), { title, description, tag, imageUrl, active: true, createdAt: Date.now() });
-      document.getElementById("bnTitle").value = "";
-      document.getElementById("bnDesc").value = "";
-      document.getElementById("bnImg").value = "";
-      showToast("Banner added ✓");
+      await runActionGuard("add_banner", ev?.currentTarget, async () => {
+        await push(ref(db, "homeBanners"), { title, description, tag, imageUrl, active: true, createdAt: Date.now() });
+        document.getElementById("bnTitle").value = "";
+        document.getElementById("bnDesc").value = "";
+        document.getElementById("bnImg").value = "";
+        showToast("Banner added ✓");
+      });
     };
 
-    window.deleteBanner = async function(id) {
+    window.deleteBanner = async function(id, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
-      await remove(ref(db, `homeBanners/${id}`));
-      showToast("Banner deleted");
+      await runActionGuard(`del_bn_${id}`, ev?.currentTarget, async () => {
+        await remove(ref(db, `homeBanners/${id}`));
+        showToast("Banner deleted");
+      });
     };
 
     function renderBanners() {
@@ -1401,27 +1462,32 @@
               <strong>${esc(b.title || b.tag || "Banner")}</strong>
               <div class="muted">${esc(b.description || "")}</div>
             </div>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteBanner('${escAttr(b.id)}')">Del</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteBanner('${escAttr(b.id)}', event)">Del</button>
           </div>
         </div>
       `).join("");
     }
 
-    window.addInboxNotice = async function() {
+    window.addInboxNotice = async function(ev) {
       if (!isAllowedAdmin(adminState.user)) return;
       const title = document.getElementById("inTitle")?.value.trim() || "";
       const description = document.getElementById("inDesc")?.value.trim() || "";
       if (!title && !description) return showToast("Enter notice title or detail");
-      await push(ref(db, "inboxNotices"), { title: title || "Notice", description, createdAt: Date.now() });
-      document.getElementById("inTitle").value = "";
-      document.getElementById("inDesc").value = "";
-      showToast("Inbox notice sent ✓");
+
+      await runActionGuard("add_notice", ev?.currentTarget, async () => {
+        await push(ref(db, "inboxNotices"), { title: title || "Notice", description, createdAt: Date.now() });
+        document.getElementById("inTitle").value = "";
+        document.getElementById("inDesc").value = "";
+        showToast("Inbox notice sent ✓");
+      });
     };
 
-    window.deleteInboxNotice = async function(id) {
+    window.deleteInboxNotice = async function(id, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
-      await remove(ref(db, `inboxNotices/${id}`));
-      showToast("Notice deleted");
+      await runActionGuard(`del_in_${id}`, ev?.currentTarget, async () => {
+        await remove(ref(db, `inboxNotices/${id}`));
+        showToast("Notice deleted");
+      });
     };
 
     function renderInboxNotices() {
@@ -1434,21 +1500,24 @@
               <strong>${esc(n.title || "Notice")}</strong>
               <div class="muted">${esc(n.description || "")}</div>
             </div>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteInboxNotice('${escAttr(n.id)}')">Del</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteInboxNotice('${escAttr(n.id)}', event)">Del</button>
           </div>
         </div>
       `).join("");
     }
 
-    window.savePopup = async function(active) {
+    window.savePopup = async function(active, ev) {
       if (!isAllowedAdmin(adminState.user)) return;
       const tag = document.getElementById("popTag")?.value.trim() || "UPDATE";
       const title = document.getElementById("popTitle")?.value.trim() || "";
       const description = document.getElementById("popDesc")?.value.trim() || "";
       const imageUrl = document.getElementById("popImg")?.value.trim() || "";
       if (imageUrl && !isSafeMediaUrl(imageUrl)) return showToast("Invalid image URL");
-      await set(ref(db, "popup"), { active: Boolean(active), tag, title, description, imageUrl, updatedAt: Date.now() });
-      showToast(active ? "Popup shown" : "Popup hidden");
+
+      await runActionGuard("save_popup", ev?.currentTarget, async () => {
+        await set(ref(db, "popup"), { active: Boolean(active), tag, title, description, imageUrl, updatedAt: Date.now() });
+        showToast(active ? "Popup shown" : "Popup hidden");
+      });
     };
 
     function formatThreadLabel(tid) {
@@ -1494,19 +1563,21 @@
       log.scrollTop = log.scrollHeight;
     }
 
-    window.sendAdminReply = async function() {
+    window.sendAdminReply = async function(ev) {
       if (!isAllowedAdmin(adminState.user)) return;
       const inp = document.getElementById("chatReplyInput");
       const text = inp?.value.trim() || "";
       if (!text || !adminState.selectedThread) return;
-      const myName = getAdminName(adminState.user);
-      inp.value = "";
-      await push(ref(db, `chats/${adminState.selectedThread}`), {
-        sender: "admin",
-        adminEmail: adminState.user.email,
-        adminName: myName,
-        text,
-        createdAt: Date.now()
+      await runActionGuard(`chat_${adminState.selectedThread}`, ev?.currentTarget, async () => {
+        const myName = getAdminName(adminState.user);
+        inp.value = "";
+        await push(ref(db, `chats/${adminState.selectedThread}`), {
+          sender: "admin",
+          adminEmail: adminState.user.email,
+          adminName: myName,
+          text,
+          createdAt: Date.now()
+        });
       });
     };
 
