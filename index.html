@@ -81,7 +81,10 @@
       border: 2px solid var(--accent-sky); background: var(--bg-card-2); flex-shrink: 0;
     }
     .brand-title { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
-    .brand-sub { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+    .brand-sub {
+      font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px;
+    }
 
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-warm); display: inline-block; }
     .dot.on { background: var(--accent-secondary); }
@@ -99,11 +102,11 @@
     .container { padding: 12px; }
 
     .nav-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 12px;
     }
     .tab-btn {
-      padding: 8px 6px; border-radius: 11px; border: 1px solid var(--border-subtle);
-      background: var(--bg-card); color: var(--text-muted); font-size: 11.5px; font-weight: 800;
+      padding: 8px 4px; border-radius: 11px; border: 1px solid var(--border-subtle);
+      background: var(--bg-card); color: var(--text-muted); font-size: 11px; font-weight: 800;
       cursor: pointer; font-family: inherit; position: relative; text-align: center;
     }
     .tab-btn.active {
@@ -111,9 +114,9 @@
       color: #ffffff; border-color: transparent;
     }
     .tab-badge {
-      display: none; position: absolute; top: -5px; right: 4px;
-      min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
-      background: var(--accent-danger); color: #fff; font-size: 10px; font-weight: 800;
+      display: none; position: absolute; top: -5px; right: 2px;
+      min-width: 16px; height: 16px; padding: 0 3px; border-radius: 999px;
+      background: var(--accent-danger); color: #fff; font-size: 9.5px; font-weight: 800;
       align-items: center; justify-content: center;
     }
     .tab-badge.show { display: inline-flex; }
@@ -125,13 +128,16 @@
       background: var(--bg-card); border: 1px solid var(--border-subtle);
       border-radius: 14px; padding: 12px; margin-bottom: 11px; box-shadow: var(--shadow-card);
     }
-    .sec-title { font-size: 13px; font-weight: 800; margin: 0 0 8px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sec-title {
+      font-size: 13px; font-weight: 800; margin: 0 0 8px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
     .muted { color: var(--text-muted); font-size: 11.5px; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px; }
-    .stat-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 9px 10px; }
-    .stat-lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; }
-    .stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; color: var(--accent-sky); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 11px; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px; }
+    .stat-lbl { font-size: 9.5px; color: var(--text-muted); font-weight: 700; }
+    .stat-val { font-size: 12.5px; font-weight: 800; margin-top: 2px; color: var(--accent-sky); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .chip-btn {
@@ -140,6 +146,13 @@
       cursor: pointer; font-family: inherit;
     }
     .chip-btn.active { background: var(--accent-primary); color: #fff; border-color: transparent; }
+
+    .quick-reason-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .reason-chip {
+      padding: 4px 8px; border-radius: 8px; border: 1px dashed var(--border-accent);
+      background: rgba(99, 102, 241, 0.1); color: var(--text-main); font-size: 10.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
 
     .field { margin-bottom: 9px; }
     .label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
@@ -178,6 +191,7 @@
     .p-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
     .p-done { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
     .p-reject { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    .p-ban { background: rgba(244, 63, 94, 0.25); color: #fb7185; }
 
     .slip-thumb {
       width: 100%; max-height: 220px; object-fit: contain; border-radius: 10px;
@@ -250,6 +264,9 @@
           Wallet
           <span id="badgeWallet" class="tab-badge">0</span>
         </button>
+        <button id="tabCustomers" type="button" class="tab-btn" onclick="switchTab('customers')">
+          Users
+        </button>
         <button id="tabPromo" type="button" class="tab-btn" onclick="switchTab('promo')">
           Promo
         </button>
@@ -271,7 +288,11 @@
           </div>
           <div class="stat-box">
             <div class="stat-lbl">Done Sales</div>
-            <div id="statDoneSales" class="stat-val" style="color:#fbbf24;">0</div>
+            <div id="statDoneSales" class="stat-val" style="color:#38bdf8;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">Net Profit</div>
+            <div id="statNetProfit" class="stat-val" style="color:#fbbf24;">0</div>
           </div>
         </div>
 
@@ -289,7 +310,7 @@
         </div>
       </section>
 
-      <!-- 2. WALLET & USER TAB -->
+      <!-- 2. WALLET & ADJUST TAB -->
       <section id="panel-wallet" class="panel">
         <div class="card">
           <div class="sec-title">Pending Wallet Top-Up Requests</div>
@@ -328,7 +349,18 @@
         </div>
       </section>
 
-      <!-- 3. PROMO & MAINTENANCE TAB -->
+      <!-- 3. CUSTOMERS / USERS TAB -->
+      <section id="panel-customers" class="panel">
+        <div class="card">
+          <div class="sec-title">Registered Customers (`users`)</div>
+          <div class="field">
+            <input id="userSearch" type="search" class="ctrl" placeholder="Search name, email, or UID..." oninput="renderUsers()" />
+          </div>
+          <div id="usersContainer"></div>
+        </div>
+      </section>
+
+      <!-- 4. PROMO & MAINTENANCE TAB -->
       <section id="panel-promo" class="panel">
         <div class="card">
           <div class="sec-title">Store Maintenance (`maintenance`)</div>
@@ -405,7 +437,7 @@
         </div>
       </section>
 
-      <!-- 4. CHAT TAB -->
+      <!-- 5. CHAT TAB -->
       <section id="panel-chat" class="panel">
         <div class="card">
           <div class="field">
@@ -432,6 +464,12 @@
       "forever2gether85@gmail.com"
     ];
 
+    const QUICK_REJECT_REASONS = [
+      "ID / Server ID မှားယွင်းနေပါသည်",
+      "ငွေလွှဲ Slip မပြတ်သားပါ",
+      "ယာယီ Package Out of Stock ဖြစ်နေပါသည်"
+    ];
+
     const firebaseConfig = {
       apiKey: "AIzaSyBUEwgRmtusopMstEQQPwW3mD9GoLfA75g",
       authDomain: "safezone-topup-v1.firebaseapp.com",
@@ -451,6 +489,7 @@
       orders: [],
       orderFilter: "all",
       topups: [],
+      users: [],
       banners: [],
       inboxNotices: [],
       allChats: {},
@@ -483,7 +522,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove("show"), 2300);
+      window.__t = setTimeout(() => el.classList.remove("show"), 2400);
     };
 
     window.copyVal = function(val) {
@@ -499,12 +538,10 @@
     document.documentElement.setAttribute("data-theme", localStorage.getItem("sz_admin_theme") || "dark");
 
     window.switchTab = function(tab) {
-      ["orders", "wallet", "promo", "chat"].forEach(t => {
-        document.getElementById("tab-" + t)?.classList.toggle("active", t === tab);
+      ["orders", "wallet", "customers", "promo", "chat"].forEach(t => {
         document.getElementById("panel-" + t)?.classList.toggle("active", t === tab);
-      });
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.id === "tab" + tab.charAt(0).toUpperCase() + tab.slice(1));
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("tab" + cap)?.classList.toggle("active", t === tab);
       });
     };
 
@@ -543,12 +580,34 @@
       renderOrders();
     };
 
+    window.fillRejectReason = function(orderId, reasonText) {
+      const inp = document.getElementById("note_" + orderId);
+      if (inp) {
+        inp.value = reasonText;
+        inp.focus();
+      }
+    };
+
+    window.saveOrderCost = async function(orderId) {
+      if (!isAllowedAdmin(adminState.user)) return;
+      const costVal = Math.max(0, Math.round(Number(document.getElementById("cost_" + orderId)?.value || 0)));
+      await update(ref(db, `orders/${orderId}`), { cost: costVal, updatedAt: Date.now() });
+      showToast(`Cost saved: ${fmtMmk(costVal)}`);
+    };
+
     window.updateOrderStatus = async function(orderId, newStatus) {
       if (!isAllowedAdmin(adminState.user)) return;
+      const orderObj = adminState.orders.find(x => String(x.orderId) === String(orderId));
+      if (!orderObj) return;
+
       const noteEl = document.getElementById("note_" + orderId);
+      const costEl = document.getElementById("cost_" + orderId);
       const reason = String(noteEl?.value || "").trim();
+      const costNum = costEl ? Math.max(0, Math.round(Number(costEl.value || 0))) : Math.max(0, Number(orderObj.cost || 0));
+
       const patch = {
         status: newStatus,
+        cost: costNum,
         updatedAt: Date.now(),
         updatedBy: adminState.user.email
       };
@@ -557,8 +616,33 @@
         if (newStatus === "Rejected") patch.rejectReason = reason;
         if (newStatus === "Done") patch.doneReason = reason;
       }
+
+      // Auto-refund to customer wallet if paid via wallet & rejected
+      const paidViaWallet = Boolean(orderObj.paidViaWallet) || String(orderObj.paymentMethod || "").toLowerCase().includes("wallet");
+      const refundAmt = Math.max(0, Number(orderObj.finalPrice ?? orderObj.price ?? 0));
+
+      if (newStatus === "Rejected" && paidViaWallet && refundAmt > 0 && orderObj.userUid && !orderObj.walletRefunded) {
+        const balSnap = await get(ref(db, `users/${orderObj.userUid}/walletBalance`));
+        const curBal = Math.max(0, Number(balSnap.val() || 0));
+        await update(ref(db, `users/${orderObj.userUid}`), { walletBalance: curBal + refundAmt });
+        await set(ref(db, `walletTransactions/${orderObj.userUid}/REFUND-${orderId}`), {
+          txId: "REFUND-" + orderId,
+          type: "REFUND",
+          amount: refundAmt,
+          orderId,
+          status: "Approved",
+          paymentMethod: "Wallet Refund",
+          note: reason || "Order rejected - refunded to wallet",
+          userUid: orderObj.userUid,
+          createdAt: Date.now()
+        });
+        patch.walletRefunded = true;
+        showToast(`${orderId} Rejected + Refunded ${fmtMmk(refundAmt)} ✓`);
+      } else {
+        showToast(`${orderId} -> ${newStatus}`);
+      }
+
       await update(ref(db, `orders/${orderId}`), patch);
-      showToast(`${orderId} -> ${newStatus}`);
     };
 
     window.deleteOrderItem = async function(orderId) {
@@ -568,18 +652,22 @@
     };
 
     function renderStats() {
-      let pendingCnt = 0, doneCnt = 0, doneSales = 0;
+      let pendingCnt = 0, doneCnt = 0, doneSales = 0, doneCost = 0;
       adminState.orders.forEach(o => {
         const b = getOrderBucket(o.status);
         if (b === "pending") pendingCnt++;
         if (b === "done") {
           doneCnt++;
           doneSales += Number(o.finalPrice ?? o.price ?? 0);
+          doneCost += Number(o.cost || 0);
         }
       });
+      const netProfit = doneSales - doneCost;
+
       document.getElementById("statPendingCount").textContent = String(pendingCnt);
       document.getElementById("statDoneCount").textContent = String(doneCnt);
       document.getElementById("statDoneSales").textContent = fmtMmk(doneSales);
+      document.getElementById("statNetProfit").textContent = fmtMmk(netProfit);
 
       const bOrd = document.getElementById("badgeOrders");
       if (bOrd) { bOrd.textContent = String(pendingCnt); bOrd.classList.toggle("show", pendingCnt > 0); }
@@ -607,10 +695,15 @@
         return;
       }
 
+      const reasonChipsHtml = orderId => QUICK_REJECT_REASONS.map(r =>
+        `<button type="button" class="reason-chip" onclick="fillRejectReason('${escAttr(orderId)}', '${escAttr(r)}')">${esc(r)}</button>`
+      ).join("");
+
       box.innerHTML = list.map(o => {
         const b = getOrderBucket(o.status);
         const pillCls = b === "done" ? "p-done" : b === "reject" ? "p-reject" : "p-pending";
         const amt = Number(o.finalPrice ?? o.price ?? 0);
+        const costVal = Number(o.cost || 0);
         const reasonVal = o.reason || o.rejectReason || o.doneReason || "";
         const slipHtml = isSafeMediaUrl(o.slipUrl) ? `<img class="slip-thumb" src="${escAttr(o.slipUrl)}" alt="Slip" />` : "";
 
@@ -625,7 +718,11 @@
             </div>
             <div class="item-meta">
               <div><strong>Package:</strong> ${esc(o.packageName || "-")}</div>
-              <div><strong>Price:</strong> <span style="color:#4ade80;font-weight:800;">${esc(fmtMmk(amt))}</span> (${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""})</div>
+              <div>
+                <strong>Price:</strong> <span style="color:#4ade80;font-weight:800;">${esc(fmtMmk(amt))}</span>
+                • <strong>Cost:</strong> <span style="color:#fbbf24;font-weight:800;">${esc(fmtMmk(costVal))}</span>
+                (${esc(o.paymentMethod || "-")}${o.slipRef ? ` • Ref: ${esc(o.slipRef)}` : ""}${o.walletRefunded ? " • Refunded ✓" : ""})
+              </div>
               <div>
                 <strong>ID:</strong> ${esc(o.playerId || "-")}
                 ${o.serverId && o.serverId !== "-" ? `(${esc(o.serverId)})` : ""}
@@ -634,9 +731,20 @@
               </div>
             </div>
             ${slipHtml}
-            <div class="field" style="margin-top:8px; margin-bottom:6px;">
-              <input id="note_${escAttr(o.orderId)}" type="text" class="ctrl" placeholder="Note / Reason (optional)" value="${escAttr(reasonVal)}" />
+            <div class="row-2" style="margin-top:8px;">
+              <div class="field" style="margin-bottom:0;">
+                <label class="label">Cost (MMK)</label>
+                <div style="display:flex; gap:4px;">
+                  <input id="cost_${escAttr(o.orderId)}" type="number" class="ctrl" placeholder="0" value="${costVal || ""}" />
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="saveOrderCost('${escAttr(o.orderId)}')">Save</button>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label class="label">Note / Reject Reason</label>
+                <input id="note_${escAttr(o.orderId)}" type="text" class="ctrl" placeholder="Reason..." value="${escAttr(reasonVal)}" />
+              </div>
             </div>
+            <div class="quick-reason-row">${reasonChipsHtml(o.orderId)}</div>
             <div class="item-actions">
               <button type="button" class="btn btn-success btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Done')">Done</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="updateOrderStatus('${escAttr(o.orderId)}', 'Rejected')">Reject</button>
@@ -736,6 +844,44 @@
       await update(ref(db, `users/${uid}`), { banned: Boolean(banned) });
       showToast(banned ? "User Banned" : "User Unbanned");
     };
+
+    function renderUsers() {
+      const box = document.getElementById("usersContainer");
+      if (!box) return;
+      const q = String(document.getElementById("userSearch")?.value || "").trim().toLowerCase();
+      const list = adminState.users.filter(u => {
+        if (!q) return true;
+        return [u.displayName, u.email, u.uid].join(" ").toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        box.innerHTML = `<div class="muted">No customers found.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(u => {
+        const bal = Math.max(0, Number(u.walletBalance ?? u.balance ?? 0));
+        return `
+          <div class="item-card">
+            <div class="item-top">
+              <div>
+                <strong>${esc(u.displayName || "User")}</strong>
+                <div class="muted">${esc(u.email || "-")}</div>
+                <div class="muted" style="font-size:10.5px;">UID: ${esc(u.uid)}</div>
+              </div>
+              <span class="pill ${u.banned ? "p-ban" : "p-done"}">${u.banned ? "BANNED" : "ACTIVE"}</span>
+            </div>
+            <div class="item-meta">
+              <strong>Wallet:</strong> <span style="color:#4ade80;font-weight:800;">${esc(fmtMmk(bal))}</span>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('manualUid').value='${escAttr(u.uid)}'; switchTab('wallet');">Select UID</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyVal('${escAttr(u.uid)}')">Copy UID</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     window.setMaintenance = async function(active) {
       if (!isAllowedAdmin(adminState.user)) return;
@@ -896,6 +1042,15 @@
         adminState.topups = arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderStats();
         renderTopups();
+      });
+
+      onValue(ref(db, "users"), snap => {
+        const v = snap.val() || {};
+        adminState.users = Object.entries(v)
+          .map(([uid, val]) => (val && typeof val === "object" ? { uid, ...val } : null))
+          .filter(Boolean)
+          .sort((a, b) => (b.lastSeenAt || b.createdAt || 0) - (a.lastSeenAt || a.createdAt || 0));
+        renderUsers();
       });
 
       onValue(ref(db, "homeBanners"), snap => {
