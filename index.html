@@ -199,6 +199,11 @@
       background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45);
       color: #fda4af; font-size: 11px; font-weight: 700;
     }
+    .risk-alert {
+      margin-top: 6px; padding: 6px 8px; border-radius: 8px;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d; font-size: 11px; font-weight: 700;
+    }
     .claim-banner {
       margin-top: 6px; padding: 5px 8px; border-radius: 8px;
       font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -383,7 +388,7 @@
       <!-- 2. WALLET & ADJUST TAB -->
       <section id="panel-wallet" class="panel">
         <div class="card">
-          <div class="sec-title">Pending Wallet Top-Up Requests</div>
+          <div class="sec-title">Wallet Top-Up Requests</div>
           <div id="topupsContainer"></div>
         </div>
 
@@ -629,6 +634,13 @@
       return Boolean(o?.paidViaWallet) || String(o?.paymentMethod || "").toLowerCase().includes("wallet");
     }
 
+    function getOrderBucket(statusRaw) {
+      const low = String(statusRaw || "Pending").trim().toLowerCase();
+      if (low.includes("done") || low.includes("approv") || low.includes("complet") || low.includes("success")) return "done";
+      if (low.includes("reject") || low.includes("cancel") || low.includes("fail") || low.includes("deny")) return "reject";
+      return "pending";
+    }
+
     function getDuplicateOrderMatches(order) {
       const refKey = String(order.slipRef || "").trim().toLowerCase();
       const urlKey = String(order.slipUrl || "").trim();
@@ -641,6 +653,26 @@
         if ((refKey && otherRef && refKey === otherRef) || (urlKey && otherUrl && urlKey === otherUrl)) {
           matches.push(other.orderId);
         }
+      });
+      return matches;
+    }
+
+    function getPastRejectedIdMatches(order) {
+      const pid = String(order.playerId || "").trim().toLowerCase();
+      if (!pid) return [];
+      const sid = String(order.serverId || "").trim().toLowerCase();
+      const hasSid = sid && sid !== "-";
+      const matches = [];
+
+      adminState.orders.forEach(other => {
+        if (String(other.orderId) === String(order.orderId)) return;
+        if (getOrderBucket(other.status) !== "reject") return;
+        const oPid = String(other.playerId || "").trim().toLowerCase();
+        if (!oPid || oPid !== pid) return;
+        const oSid = String(other.serverId || "").trim().toLowerCase();
+        const oHasSid = oSid && oSid !== "-";
+        if (hasSid && oHasSid && sid !== oSid) return;
+        matches.push(other.orderId);
       });
       return matches;
     }
@@ -751,13 +783,6 @@
     window.logoutAdmin = async function() {
       await signOut(auth);
     };
-
-    function getOrderBucket(statusRaw) {
-      const low = String(statusRaw || "Pending").trim().toLowerCase();
-      if (low.includes("done") || low.includes("approv") || low.includes("complet") || low.includes("success")) return "done";
-      if (low.includes("reject") || low.includes("cancel") || low.includes("fail") || low.includes("deny")) return "reject";
-      return "pending";
-    }
 
     window.setOrderFilter = function(f) {
       adminState.orderFilter = f;
@@ -987,6 +1012,11 @@
           ? `<div class="dup-alert">⚠ DUPLICATE SLIP: Matches ${dups.map(id => `#${esc(id)}`).join(", ")}</div>`
           : "";
 
+        const pastRejects = getPastRejectedIdMatches(o);
+        const riskHtml = (o.isRiskId || pastRejects.length)
+          ? `<div class="risk-alert">⚠ RISK ID CHECK: ${o.isRiskId ? "Flagged ID " : ""}${pastRejects.length ? `Rejected before in ${pastRejects.map(id => `#${esc(id)}`).join(", ")}` : ""}</div>`
+          : "";
+
         const claimedEm = String(o.claimedByEmail || "").trim().toLowerCase();
         const claimedName = o.claimedByName || (claimedEm ? getAdminName(claimedEm) : "");
         const isMine = Boolean(claimedEm && claimedEm === myEmail);
@@ -1016,6 +1046,7 @@
             </div>
             ${claimBannerHtml}
             ${dupHtml}
+            ${riskHtml}
             <div class="item-meta">
               <div><strong>Package:</strong> ${esc(o.packageName || "-")}</div>
               <div>
@@ -1027,7 +1058,6 @@
                 <strong>ID:</strong> ${esc(o.playerId || "-")}
                 ${o.serverId && o.serverId !== "-" ? `(${esc(o.serverId)})` : ""}
                 ${o.ign ? ` • <strong>IGN:</strong> ${esc(o.ign)}` : ""}
-                ${o.isRiskId ? ` • <span style="color:#fbbf24;font-weight:800;">RISK ID</span>` : ""}
               </div>
             </div>
             ${slipHtml}
@@ -1063,17 +1093,32 @@
     function renderTopups() {
       const box = document.getElementById("topupsContainer");
       if (!box) return;
-      const pend = adminState.topups.filter(t => String(t.status || "Pending").toLowerCase() === "pending");
-      if (!pend.length) {
-        box.innerHTML = `<div class="muted">No pending wallet top-up requests.</div>`;
+      if (!adminState.topups.length) {
+        box.innerHTML = `<div class="muted">No wallet top-up requests.</div>`;
         return;
       }
 
-      box.innerHTML = pend.map(tx => {
-        const slipHtml = isSafeMediaUrl(tx.slipUrl) ? `<img class="slip-thumb" src="${escAttr(tx.slipUrl)}" alt="Topup Slip" />` : "";
-        const dups = getDuplicateTopupMatches(tx);
+      box.innerHTML = adminState.topups.slice(0, 25).map(tx => {
+        const stLow = String(tx.status || "Pending").toLowerCase();
+        const isPend = stLow === "pending";
+        const pillCls = stLow.includes("approv") || stLow.includes("done") ? "p-done" : stLow.includes("reject") ? "p-reject" : "p-pending";
+        const slipHtml = (isPend && isSafeMediaUrl(tx.slipUrl)) ? `<img class="slip-thumb" src="${escAttr(tx.slipUrl)}" alt="Topup Slip" />` : "";
+        const dups = isPend ? getDuplicateTopupMatches(tx) : [];
         const dupHtml = dups.length
           ? `<div class="dup-alert">⚠ DUPLICATE SLIP: Matches ${dups.map(id => `#${esc(id)}`).join(", ")}</div>`
+          : "";
+
+        const procBy = tx.processedByName || (tx.processedBy ? getAdminName(tx.processedBy) : "");
+        const procHtml = procBy
+          ? `<div class="audit-line">Last processed by <strong>${esc(procBy)}</strong> ${tx.processedAt ? `at ${esc(fmtShortTime(tx.processedAt))}` : ""}</div>`
+          : "";
+
+        const actionHtml = isPend
+          ? `<div class="item-actions">
+               <button type="button" class="btn btn-success btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, true)">Approve (+Wallet)</button>
+               <button type="button" class="btn btn-danger btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, false)">Reject</button>
+               <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('manualUid').value='${escAttr(tx.userUid)}'; switchTab('wallet');">Fill UID</button>
+             </div>`
           : "";
 
         return `
@@ -1083,7 +1128,7 @@
                 <strong>#${esc(tx.txId)}</strong> • <span style="color:#4ade80;font-weight:800;">+${esc(fmtMmk(tx.amount))}</span>
                 <div class="muted">${esc(tx.customerName || "")} (${esc(tx.userEmail || tx.userUid)})</div>
               </div>
-              <span class="pill p-pending">Pending</span>
+              <span class="pill ${pillCls}">${esc(tx.status || "Pending")}</span>
             </div>
             ${dupHtml}
             <div class="item-meta">
@@ -1091,11 +1136,8 @@
               <div><strong>UID:</strong> ${esc(tx.userUid)}</div>
             </div>
             ${slipHtml}
-            <div class="item-actions">
-              <button type="button" class="btn btn-success btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, true)">Approve (+Wallet)</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="decideTopup('${escAttr(tx.userUid)}', '${escAttr(tx.txId)}', ${Number(tx.amount || 0)}, false)">Reject</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('manualUid').value='${escAttr(tx.userUid)}'; switchTab('wallet');">Fill UID</button>
-            </div>
+            ${actionHtml}
+            ${procHtml}
           </div>
         `;
       }).join("");
